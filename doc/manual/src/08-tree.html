@@ -1,0 +1,162 @@
+<!-- ============================================================ CH8 OPENER : FRONT FACES -->
+<section class="page opener" data-ch="8" data-ch-title="Tree &amp; baseplate" id="ch8">
+  <div class="side">
+    <div class="no">08</div>
+    <h1>The tree accessory <span style="color:var(--accent)">LO-003 · LO-004</span></h1>
+    <p>Two 1.6&nbsp;mm boards slot together into a cross, 140&nbsp;mm tall, with a star cut into board A's outline. It is the simplest possible P1 board: one chain of <b style="color:#fff">38 WS2812B-MINI-V3J</b> pixels, one decoupling capacitor per pixel, one bulk capacitor and the ID resistor <span class="req" style="background:#22302a;color:#6ee7a8">TREE-05</span>.</p>
+    <p>Numbers on these pages are <b style="color:#fff">pixel numbers</b>: the position in the chain, counted from 1. Pixel <i>n</i> is always reference D<i>n</i>.</p>
+    <div class="legend" style="color:#b9c8c0;margin-top:2mm">
+      <span><span class="dot" style="background:#17b26a"></span>front, 1–21</span><span><span class="dot" style="background:#2f6fe4"></span>back, 22–38</span><span><span class="dot" style="background:#e0a100"></span>star, 16 and 26</span>
+    </div>
+    <nav class="toc-mini"></nav>
+  </div>
+  <div class="body" id="pixel-map">
+    <div class="c12"><h2>Pixel map: front faces</h2></div>
+    <figure class="c5" style="display:flex;flex-direction:column;align-items:center">
+      <figure class="pcbfig" data-img="tree_a_top" data-mode="pixels" data-wmm="70"></figure>
+      <figcaption style="text-align:center"><b>Tree A · LO-003 · side 1 (front)</b><br>pixels 11–21; star front = 16</figcaption>
+    </figure>
+    <figure class="c7" style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end">
+      <figure class="pcbfig" data-img="tree_b_top" data-mode="pixels" data-wmm="96"></figure>
+      <figcaption style="text-align:center"><b>Tree B · LO-004 · side 1 (front)</b><br>pixels 1–10; J1 is on the back face, bottom left as seen here</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ BACK FACES -->
+<section class="page" id="pixel-map-back">
+  <div class="body">
+    <div class="c12"><h2>Pixel map: back faces, and the chain</h2></div>
+    <figure class="c4" style="display:flex;flex-direction:column;align-items:center">
+      <figure class="pcbfig" data-img="tree_a_bottom" data-mode="pixels" data-wmm="62"></figure>
+      <figcaption style="text-align:center"><b>Tree A · side 2 (back)</b>, seen from the back<br>pixels 22–30; star back = 26</figcaption>
+    </figure>
+    <figure class="c4" style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end">
+      <figure class="pcbfig" data-img="tree_b_bottom" data-mode="pixels" data-wmm="74"></figure>
+      <figcaption style="text-align:center"><b>Tree B · side 2 (back)</b>, seen from the back<br>pixels 31–38 (end of chain); J1 bottom right</figcaption>
+    </figure>
+    <div class="c4 small stack">
+      <h3>Chain order <span class="req">TREE-02</span></h3>
+      <table class="zebra tight">
+        <thead><tr><th>Pixels</th><th>Where</th><th>Path</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1–10</td><td>B front</td><td>5 up the left, 5 down the right</td></tr>
+          <tr><td class="num">11–15</td><td>A front</td><td>up the left</td></tr>
+          <tr><td class="num"><b>16</b></td><td>A star, front</td><td></td></tr>
+          <tr><td class="num">17–21</td><td>A front</td><td>down the right</td></tr>
+          <tr><td class="num">22–25</td><td>A back</td><td>up the left (seen from the back)</td></tr>
+          <tr><td class="num"><b>26</b></td><td>A star, back</td><td></td></tr>
+          <tr><td class="num">27–30</td><td>A back</td><td>down the right</td></tr>
+          <tr><td class="num">31–38</td><td>B back</td><td>end of the chain</td></tr>
+        </tbody>
+      </table>
+      <p>DATA crosses between the boards twice, through the JP1 joint: B → A after pixel 10, and A → B after pixel 30.</p>
+      <p>Each half of a front face carries 5 LEDs and each half of a back face 4. They are kept to the outside of the tree: no LED centre is within 13&nbsp;mm of the centre line, where the other board would shade it.</p>
+      <p class="muted">The whole tree is hand-assembled. A WS2812 chain stops at the first bad joint, so fit and test in chain order: one dead pixel blacks out every pixel after it.</p>
+      <div class="ref"><h4>Check the order at bring-up</h4>Step a single pixel through the chain with <code>PIX CLR</code> then <code>PIX n 0 60 0</code>, n = 1…38, and compare against these pages.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ ELECTRICAL -->
+<section class="page" data-ref>
+  <div class="body">
+    <div class="c12"><h2>Tree electrical design</h2></div>
+    <figure class="c12">
+<svg class="dg" viewBox="0 0 960 150">
+  <rect class="blk-d" x="0" y="40" width="96" height="70" rx="6"/>
+  <text class="t-h t-w" x="10" y="60">B · J1</text><text class="t-s" x="10" y="74" style="fill:#a9b8b0">ANC_5V 15/16</text><text class="t-s" x="10" y="86" style="fill:#a9b8b0">DATA 11 · ID 9</text><text class="t-s" x="10" y="98" style="fill:#a9b8b0">GND ×5</text>
+  <path class="w data" d="M96 75H124" style="stroke-width:2"/><use href="#arrow-r" x="124" y="75" style="color:var(--n-data)"/>
+  <rect x="126" y="40" width="160" height="70" rx="6" style="fill:var(--accent-wash);stroke:var(--accent)"/>
+  <text class="t-h" x="136" y="60">B front · 1–10</text><text class="t-s" x="136" y="76">side 1</text><text class="t-s" x="136" y="90">C1–C10 below each LED</text>
+  <path class="w data" d="M286 75H330" style="stroke-width:2"/>
+  <rect x="300" y="58" width="24" height="34" rx="3" style="fill:#d9b44a"/><text class="t-m mid" x="312" y="104">JP1-2</text><text class="t-s mid" x="312" y="50">B→A</text>
+  <use href="#arrow-r" x="340" y="75" style="color:var(--n-data)"/><path class="w data" d="M324 75H338" style="stroke-width:2"/>
+  <rect x="342" y="40" width="190" height="70" rx="6" style="fill:var(--accent-wash);stroke:var(--accent)"/>
+  <text class="t-h" x="352" y="60">A front · 11–21</text><text class="t-s" x="352" y="76">star front = 16</text><text class="t-s" x="352" y="90">C11–C21</text>
+  <path class="w data" d="M532 75H556" style="stroke-width:2"/><use href="#arrow-r" x="558" y="75" style="color:var(--n-data)"/>
+  <rect x="560" y="40" width="170" height="70" rx="6" style="fill:#e8f0fd;stroke:var(--n-data)"/>
+  <text class="t-h" x="570" y="60">A back · 22–30</text><text class="t-s" x="570" y="76">star back = 26</text><text class="t-s" x="570" y="90">C22–C30 on side 2</text>
+  <path class="w data" d="M730 75H756" style="stroke-width:2"/>
+  <rect x="740" y="58" width="24" height="34" rx="3" style="fill:#d9b44a"/><text class="t-m mid" x="752" y="104">JP1-4</text><text class="t-s mid" x="752" y="50">A→B</text>
+  <path class="w data" d="M764 75H776" style="stroke-width:2"/><use href="#arrow-r" x="778" y="75" style="color:var(--n-data)"/>
+  <rect x="780" y="40" width="178" height="70" rx="6" style="fill:#e8f0fd;stroke:var(--n-data)"/>
+  <text class="t-h" x="790" y="60">B back · 31–38</text><text class="t-s" x="790" y="76">C31–C38 on side 2</text><text class="t-s" x="790" y="90">D38 DOUT unconnected</text>
+  <path class="w v5" d="M48 130H900" style="stroke-width:2"/><text class="t-mb tv5" x="48" y="146">ANC_5V and GND to every LED. Board A gets both through JP1-3 (5V) and JP1-1 (GND)</text>
+  <path class="w v5" d="M48 110V130"/>
+  <text class="t-mb tid" x="10" y="28">R1 1.10 kΩ: ID → GND (ID1)  ·  C39 10 µF: ANC_5V bulk  ·  both on B front, above J1</text>
+</svg>
+    </figure>
+    <div class="c4 small stack">
+      <h3>Board-to-board joint JP1</h3>
+      <p>Four right-angle pad pairs on the two back faces, beside the slot, so they can't be seen from the front. Solder each pad on A to its partner on B once the boards are slotted together. The joint carries power as well as data, so do it well.</p>
+      <table class="tight zebra">
+        <thead><tr><th>Pad</th><th>Net</th><th>Silk</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td><span class="net gnd">GND</span></td><td class="mono">G</td></tr>
+          <tr><td class="num">2</td><td><span class="net data">DATA B→A</span> (after D10)</td><td class="mono">DBA</td></tr>
+          <tr><td class="num">3</td><td><span class="net v5">ANC_5V</span></td><td class="mono">5V</td></tr>
+          <tr><td class="num">4</td><td><span class="net data">DATA A→B</span> (after D30)</td><td class="mono">DAB</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Footprint <code>tree:Joint_AB_4Pad</code>: board-only, not a part. JP1 sits at x 147.8 on A and 152.2 on B, at y 144–156.</p>
+    </div>
+    <div class="c4 small stack">
+      <h3>Interface use <span class="req">TREE-05 · IF-P1-03</span></h3>
+      <p>The tree uses ANC_5V, GND, DATA and ID only. ANC_3V3, I²C and AUX1–4 are not connected. There is no loopback, EEPROM or active logic. The WS2812B-MINI-V3J takes the host's 5&nbsp;V DATA directly.</p>
+      <h3>Current</h3>
+      <p>38 pixels × 3 channels at an estimated 12&nbsp;mA each would draw about 1.4&nbsp;A at full white. The host limiter scales that to 300&nbsp;mA (<a href="#p{{page:ch3}}">chapter 3</a>), so the tree relies on the profile limit <span class="req">IF-E01</span>. Bulk capacitance is 10&nbsp;µF + 38 × 100&nbsp;nF ≈ 13.8&nbsp;µF, well under the 100&nbsp;µF limit.</p>
+      <h3>Track widths</h3>
+      <p>Power runs to every LED on both faces. JP1-3 and JP1-1 carry board A's share of the current: up to about 160&nbsp;mA at the limit.</p>
+    </div>
+    <div class="c4 small">
+      <h3>Tree parts per set <span class="muted" style="text-transform:none;letter-spacing:0;font-weight:400">· full BOM page {{page:p-bom-tree}}</span></h3>
+      <table class="tight zebra">
+        <thead><tr><th>Ref</th><th>Part</th><th>LCSC</th><th class="num">Qty</th></tr></thead>
+        <tbody>
+          <tr><td>D1–D38</td><td>Worldsemi WS2812B-MINI-V3J, 3.5 × 3.5 mm</td><td class="mono">C22371519</td><td class="num">38</td></tr>
+          <tr><td>C1–C38</td><td>100 nF X7R 0805, YAGEO CC0805KRX7R9BB104</td><td class="mono">C49678</td><td class="num">38</td></tr>
+          <tr><td>C39 (B)</td><td>10 µF 0805, Samsung CL21A106KAYNNNE</td><td class="mono">C15850</td><td class="num">1</td></tr>
+          <tr><td>R1 (B)</td><td>1.10 kΩ 1 % 0805, UNI-ROYAL 0805W8F1101T5E</td><td class="mono">C17375</td><td class="num">1</td></tr>
+          <tr><td>J1 (B)</td><td>HCTL PZ200-2-08-W 2×8 2.0 mm RA header</td><td class="mono">C2906014</td><td class="num">1</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:1.4mm">Each Cn sits 3.3&nbsp;mm below its Dn on the same face. It sits above instead where the board edge is too close (C1, C10, C11, C21). Passives use KiCad's HandSolder footprints, so hand rework is easy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ MECHANICS + BASEPLATE -->
+<section class="page">
+  <div class="body">
+    <div class="c12"><h2>Tree mechanics and the baseplate <span class="chip o" style="vertical-align:middle">LO-005</span></h2></div>
+    <div class="c12 center">
+      <figure class="pcbfig" data-img="plate_top" data-mode="callouts" data-wmm="150"
+        data-items="H1|H1|M2.5, Ø2.7 NPTH|L;@140.975,107.75|J1 S100-Mini socket|2×8 2.0 mm, vertical|L;@199.4,89.4|Leg slot|8.0 × 2.0 mm obround|R;@220.6,110.6|Leg slot|tree A's second leg|R;@196.9,108.1|J2 tree socket|at 135°, for tree B's J1|L;H3|H3|M2.5|L;H2|H2|M2.5|R"></figure>
+    </div>
+    <div class="c4 small stack">
+      <h3>Tree mechanics <span class="req">TREE-07</span></h3>
+      <ul>
+        <li><b>Height 140&nbsp;mm</b> from the plate to the star tip; each board about 84&nbsp;mm wide.</li>
+        <li><b>Star:</b> part of A's outline. R14 outer, R6 inner, centred 126&nbsp;mm up, on a 9&nbsp;mm neck. An LED sits at its centre on both faces, with a silkscreen outline 0.8&nbsp;mm inside the edge.</li>
+        <li><b>Slots:</b> 1.8&nbsp;mm wide for the 1.6&nbsp;mm board (±10&nbsp;% thickness). A's slot is cut up from the bottom, which makes two legs. B's slot is cut down from the top, ending in two shoulders at 104&nbsp;mm.</li>
+        <li><b>Router radius:</b> every inside corner is ≥ R1.0. The slot ends are R0.9 by construction. The leg roots have R1.2 relief notches so the fillet can't hold the legs off the plate.</li>
+      </ul>
+    </div>
+    <div class="c4 small stack">
+      <h3>Baseplate</h3>
+      <ul>
+        <li>Passive strip, 110.7 × 41.8&nbsp;mm, with no other components <span class="req">BASE-01/02</span>. The two receptacles are wired pin for pin <b>by function</b>. The physical pin map follows each footprint's orientation; it is not assumed to be 1:1.</li>
+        <li>The leg slots locate tree A, so the tree doesn't rest on the connector alone <span class="req">IF-M04</span>. The header offset and the slots together mean the tree fits only one way round.</li>
+        <li>It sits in the 3D-printed enclosure, which gives the model its stability. It is fixed with M2.5 screws through H1–H3 (Ø2.7 NPTH) <span class="req">BASE-03</span>.</li>
+        <li>Receptacles: HanElectricity 2005FV-2x8P (C18722940), straight THT. Confirm the mating height with the PZ200 pins by test fit <span class="req">BASE-04</span>.</li>
+      </ul>
+    </div>
+    <div class="c4 small stack">
+      <h3>Silkscreen and marking</h3>
+      <p>All four tree faces carry tinsel garlands and seven candy canes, drawn in 0.15&nbsp;mm lines. They are kept 0.6&nbsp;mm from the edge and 0.4&nbsp;mm from pads and text. Each face's art is one KiCad group, so it can be moved or deleted as a unit.</p>
+      <p>Every board carries its ID and issue ("LO-003 Issue&nbsp;0"), with "Side&nbsp;1" on the top face and "Side&nbsp;2" (mirrored) on the bottom.</p>
+      <div class="note"><h4>Display angle</h4>Stand the tree at 45° to the viewer, as the baseplate does, so both lit front faces are seen at once. Effects that use geometry assume this.</div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,189 @@
+<!-- ============================================================ CH1 OPENER -->
+<section class="page opener" data-ch="1" data-ch-title="System at a glance" id="ch1">
+  <div class="side">
+    <div class="no">01</div>
+    <h1>System at a glance</h1>
+    <p>The S100-Mini is a miniature model of a motor inverter (commonly known as a drive) with a working controller inside. It has a two-digit display and two keys, like a real drive's keypad. Its USB port gives power and two serial channels.</p>
+    <p>A 16-way <b style="color:#fff">accessory port</b> (ANC) feeds a switched, current-limited supply and a set of protected signals to a plug-in board. The first accessory is a 140&nbsp;mm PCB Christmas tree with 38 addressable RGB LEDs.</p>
+    <nav class="toc-mini"></nav>
+  </div>
+  <div class="body">
+    <figure class="c7 stage" style="height:178mm"><img class="img-fit" src="img/assembly_hero.jpg" alt="Assembled system"></figure>
+    <div class="c5 cards" style="grid-template-rows:repeat(4,1fr);height:178mm">
+      <div class="card h"><div class="im"><img src="img/controller_top.jpg" alt=""></div><div><h4><span class="chip g">LO-002</span>S100-Mini controller</h4>
+        <p>30 × 70&nbsp;mm carrier for a XIAO RP2040, with the display, keys, power switching and the ANC host circuits. Stands upright inside the S100 model.</p></div></div>
+      <div class="card h"><div class="im"><img src="img/tree_a_top.jpg" alt=""></div><div><h4><span class="chip">LO-003</span>Tree A</h4>
+        <p>Front and back faces, a star with an LED on each side, and two legs that locate in the baseplate. 20 pixels: 11–21 front, 22–30 back.</p></div></div>
+      <div class="card h"><div class="im"><img src="img/tree_b_top.jpg" alt=""></div><div><h4><span class="chip">LO-004</span>Tree B</h4>
+        <p>Slots over A to form the cross. It carries the plug (J1), the ID resistor and bulk capacitance. 18 pixels: 1–10 front, 31–38 back.</p></div></div>
+      <div class="card h"><div class="im"><img src="img/plate_top.jpg" alt=""></div><div><h4><span class="chip o">LO-005</span>Baseplate</h4>
+        <p>A passive strip with two 2×8 sockets wired by function: one for the controller, one for the tree. It also has the leg slots and three M2.5 fixing holes.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ ARCHITECTURE -->
+<section class="page">
+  <div class="body">
+    <div class="c12"><h2>System architecture</h2></div>
+    <figure class="c12">
+<svg class="dg" viewBox="0 0 960 400" style="width:94%;margin:0 auto">
+  <rect class="zone" x="170" y="14" width="545" height="378" rx="10"/>
+  <text class="t-h" x="182" y="30">LO-002 S100-Mini controller</text>
+  <text class="t-s" x="182" y="41">carrier PCB inside the S100 model; all host circuits sit between the MCU and the connector</text>
+
+  <!-- PC -->
+  <rect class="blk-d" x="18" y="180" width="124" height="92" rx="7"/>
+  <text class="t-h t-w" x="30" y="202">PC / USB host</text>
+  <text class="t-s" x="30" y="216" style="fill:#a9b8b0">5 V, ≤ 480 mA budget</text>
+  <text class="t-s" x="30" y="228" style="fill:#a9b8b0">CDC#1 REPL</text>
+  <text class="t-s" x="30" y="240" style="fill:#a9b8b0">CDC#2 commands</text>
+  <text class="t-s" x="30" y="252" style="fill:#a9b8b0">WebSerial / pyserial</text>
+  <path class="w" d="M142 226H190" style="stroke-width:2.6"/>
+  <text class="t-m mid" x="166" y="219">USB-C</text>
+
+  <!-- buttons + display -->
+  <rect class="ic-f" x="190" y="52" width="140" height="44" rx="6"/>
+  <text class="t-h" x="200" y="70">S6 Keys</text><text class="t-s" x="200" y="84">2 keys on one ADC ladder</text>
+  <rect class="ic-f" x="380" y="52" width="150" height="44" rx="6"/>
+  <text class="t-h" x="390" y="70">S5 Display</text><text class="t-s" x="390" y="84">XL9555 @ 0x20 · 16 red LEDs</text>
+
+  <!-- MCU -->
+  <rect class="ic" x="190" y="120" width="150" height="212" rx="7" style="fill:var(--accent-wash);stroke:var(--accent)"/>
+  <text class="t-h" x="202" y="140">S1 MCU</text>
+  <text class="t-s" x="202" y="153">Seeed XIAO RP2040</text>
+  <text class="t-s" x="202" y="164">MicroPython v1.29.0</text>
+  <text class="t-s" x="202" y="175">PIO: WS2812 / UART</text>
+  <text class="t-m end" x="334" y="142" style="fill:var(--n-i2c)">GP6/7</text>
+  <text class="t-m end" x="334" y="172" style="fill:var(--n-ctl)">GP1</text>
+  <text class="t-m end" x="334" y="202" style="fill:var(--n-data)">GP0</text>
+  <text class="t-m end" x="334" y="252" style="fill:var(--n-5v)">5V pin</text>
+  <text class="t-m end" x="334" y="287" style="fill:var(--n-ctl)">GP26</text>
+  <text class="t-m end" x="334" y="317" style="fill:var(--n-aux)">GP2-4,29</text>
+  <text class="t-m" x="218" y="114" style="fill:var(--n-ctl)">GP28</text>
+  <text class="t-m" x="270" y="345" style="fill:var(--n-id)">GP27</text>
+
+  <!-- host blocks -->
+  <rect class="ic-f" x="380" y="122" width="140" height="44" rx="6"/>
+  <text class="t-h" x="390" y="140">S4 I²C buffer</text><text class="t-s" x="390" y="154">TCA9517A · EN = ANC_EN</text>
+  <rect class="ic-f" x="380" y="182" width="140" height="44" rx="6"/>
+  <text class="t-h" x="390" y="200">S3 DATA buffer</text><text class="t-s" x="390" y="214">AHCT1G126 · 3.3 → 5 V · OE</text>
+  <rect class="ic-f" x="380" y="242" width="140" height="58" rx="6"/>
+  <text class="t-h" x="390" y="260">S2 ANC power</text><text class="t-s" x="390" y="274">TPS2553 limit 330–420 mA</text><text class="t-s" x="390" y="286">XC6206 → ANC_3V3</text>
+  <rect class="ic-f" x="380" y="316" width="140" height="40" rx="6"/>
+  <text class="t-h" x="390" y="333">AUX series R</text><text class="t-s" x="390" y="346">4 × 1 kΩ</text>
+  <rect class="ic" x="585" y="122" width="115" height="234" rx="7"/>
+  <text class="t-h" x="595" y="142">S7 ANC connector</text>
+  <text class="t-s" x="595" y="155">J1 2×8, 2.0 mm, RA</text>
+  <text class="t-s" x="595" y="166">ESD: U8, U9 SRV05-4</text>
+  <text class="t-s" x="595" y="177">ID pull-up 10 kΩ</text>
+
+  <!-- I2C -->
+  <path class="w i2c" d="M340 145H380M358 145V74H380"/><use href="#jn" x="358" y="145" style="color:var(--n-i2c)"/>
+  <path class="w i2c" d="M520 145H585"/>
+  <!-- buttons -->
+  <path class="w ctl" d="M240 96V120"/>
+  <!-- ANC_EN bus -->
+  <path class="w ctl" d="M340 175H368M368 156V272M368 156H380M368 216H380M368 272H380"/><use href="#jn" x="368" y="175" style="color:var(--n-ctl)"/><use href="#jn" x="368" y="216" style="color:var(--n-ctl)"/>
+  <!-- DATA -->
+  <path class="w data" d="M340 205H380M520 204H585"/>
+  <!-- VBUS -->
+  <path class="w v5" d="M340 255H380"/>
+  <!-- FAULT -->
+  <path class="w ctl dash" d="M380 290H340"/>
+  <!-- AUX -->
+  <path class="w aux" d="M340 322H380M520 336H585"/>
+  <!-- outputs of S2 -->
+  <path class="w v5" d="M520 256H585" style="stroke-width:2.4"/>
+  <path class="w v3" d="M520 284H585"/>
+  <!-- ID -->
+  <path class="w id" d="M640 356V376H265V332"/>
+
+  <text class="t-m" x="526" y="140" style="fill:var(--n-i2c)">SDA/SCL</text>
+  <text class="t-m" x="526" y="199" style="fill:var(--n-data)">DATA</text>
+  <text class="t-m" x="526" y="251" style="fill:var(--n-5v)">ANC_5V</text>
+  <text class="t-m" x="526" y="297" style="fill:var(--n-3v3)">ANC_3V3</text>
+  <text class="t-m" x="526" y="330" style="fill:var(--n-aux)">AUX1–4</text>
+  <text class="t-m" x="343" y="284" style="fill:var(--n-ctl)">FAULT_n</text>
+  <text class="t-m" x="420" y="389" style="fill:var(--n-id)">ID (analogue, ratiometric)</text>
+  <text class="t-m" x="372" y="113" style="fill:var(--n-ctl)">ANC_EN gates S2, S3, S4 together</text>
+
+  <!-- 16-way to baseplate -->
+  <path class="w" d="M700 238H735" style="stroke-width:5;stroke:#9aa6ad"/>
+  <text class="t-s mid" x="717" y="230">16-way</text>
+  <rect class="ic-f" x="735" y="150" width="75" height="176" rx="7"/>
+  <text class="t-h" x="745" y="170">LO-005</text>
+  <text class="t-s" x="745" y="184">Baseplate</text>
+  <text class="t-s" x="745" y="202">J1 socket</text>
+  <text class="t-s" x="745" y="213">→ J2 socket</text>
+  <text class="t-s" x="745" y="231">wired by</text>
+  <text class="t-s" x="745" y="242">function,</text>
+  <text class="t-s" x="745" y="253">passive</text>
+  <path class="w" d="M810 238H838" style="stroke-width:5;stroke:#9aa6ad"/>
+  <rect class="blk-d" x="838" y="122" width="114" height="234" rx="7"/>
+  <text class="t-h t-w" x="849" y="142">Tree</text>
+  <text class="t-s" x="849" y="155" style="fill:#a9b8b0">LO-003 + LO-004</text>
+  <text class="t-s" x="849" y="174" style="fill:#e6efe9">38 × WS2812B-MINI</text>
+  <text class="t-s" x="849" y="186" style="fill:#e6efe9">one chain, GRB</text>
+  <text class="t-s" x="849" y="204" style="fill:#e6efe9">R_ID 1.10 kΩ → ID1</text>
+  <text class="t-s" x="849" y="216" style="fill:#e6efe9">profile P1</text>
+  <text class="t-s" x="849" y="234" style="fill:#e6efe9">10 µF bulk</text>
+  <text class="t-s" x="849" y="246" style="fill:#e6efe9">+ 100 nF per LED</text>
+  <text class="t-s" x="849" y="268" style="fill:#a9b8b0">uses ANC_5V, GND,</text>
+  <text class="t-s" x="849" y="280" style="fill:#a9b8b0">DATA, ID only</text>
+  <g transform="translate(862,300)">
+    <circle cx="0" cy="18" r="6" fill="#ff3b30"/><circle cx="16" cy="18" r="6" fill="#18c964"/><circle cx="32" cy="18" r="6" fill="#2f6fe4"/><circle cx="48" cy="18" r="6" fill="#ffb000"/><circle cx="64" cy="18" r="6" fill="#b44cff"/>
+  </g>
+</svg>
+      <figcaption><span class="fig-num">Figure 1.1</span> Functional blocks. S1–S7 are the controller's hierarchical schematic sheets (<a href="#p{{page:appB}}">Appendix B</a>). No RP2040 pin reaches the connector directly <span class="req">CTL-06</span>: every signal passes a buffer or a series resistor, and is clamped by an ESD array at J1.</figcaption>
+    </figure>
+    <div class="c12 stats" style="grid-template-columns:repeat(6,1fr)">
+      <div class="stat dark"><b>480<small>mA</small></b><span>total system budget from one USB port <span class="req" style="background:#22302a;color:#6ee7a8">PWR-02</span></span></div>
+      <div class="stat"><b>300<small>mA</small></b><span>continuous for the accessory, ANC_5V + ANC_3V3</span></div>
+      <div class="stat"><b>330–420<small>mA</small></b><span>hardware trip window of the TPS2553 current limit</span></div>
+      <div class="stat"><b>16<small>pins</small></b><span>2×8, 2.0 mm accessory port: power, DATA, I²C, 4 × AUX, ID</span></div>
+      <div class="stat"><b>38<small>pixels</small></b><span>on the tree; the accessory budget allows 40</span></div>
+      <div class="stat acc"><b>2<small>× CDC</small></b><span>USB serial: REPL plus a line-based command port</span></div>
+    </div>
+    <div class="c4 small"><h3>Power path</h3><p>USB VBUS feeds the XIAO, which makes +3V3 for the MCU, display, keys and buffers. VBUS also feeds U2, the TPS2553 switch. U2 gives <span class="net v5">ANC_5V</span>, limited to 330–420&nbsp;mA, and U4 makes <span class="net v3">ANC_3V3</span> from it. Both accessory rails are <b>off</b> until firmware raises <span class="net ctl">ANC_EN</span>. <a href="#p{{page:ch3}}">Chapter 3</a>.</p></div>
+    <div class="c4 small"><h3>Signal path</h3><p>Each accessory signal has its own protection. <span class="net data">DATA</span> is level-shifted to 5&nbsp;V and tri-stated with the supply. <span class="net i2c">I²C</span> passes an isolating buffer. <span class="net aux">AUX1–4</span> each carry 1&nbsp;kΩ in series. All of them are clamped by TVS arrays at J1. <span class="net id">ID</span> is a plain resistor divider read by the ADC. <a href="#p{{page:ch5}}">Chapter 5</a>.</p></div>
+    <div class="c4 small"><h3>Control path</h3><p>MicroPython runs one cooperative tick every 10&nbsp;ms. It reads the keys and the ID, watches <span class="net ctl">FAULT_n</span>, renders LED frames at 50&nbsp;fps through a current limiter, drives the display over I²C, and serves the CDC#2 command port. Chapters <a href="#p{{page:ch6}}">6</a> and <a href="#p{{page:ch7}}">7</a>.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================ MECHANICAL ARRANGEMENT -->
+<section class="page">
+  <div class="body">
+    <figure class="c4 stage" style="height:178mm;grid-row:span 3"><img class="img-fit" src="img/assembly_exploded.jpg" alt="Exploded assembly"><figcaption style="position:absolute;left:4mm;right:4mm;bottom:3mm"><span class="fig-num">Figure 1.3</span> Exploded view: the controller (LO-002) and the tree (A over B) lifted off the baseplate.</figcaption></figure>
+    <div class="c8"><h2>Mechanical arrangement</h2>
+      <p class="lede">Three plug-together layers on one passive strip. No cables: the controller and the tree each plug straight into a socket on the baseplate.</p></div>
+    <figure class="c8">
+      <div class="stage"><img src="img/assembly_top.jpg" style="width:100%" alt="Plan view"></div>
+      <figcaption><span class="fig-num">Figure 1.2</span> Plan view from above. The tree's cross stands at 45° to the baseplate. Seen from the front, both lit faces (A front and B front) face the viewer <span class="req">TREE-07</span>.</figcaption>
+    </figure>
+    <div class="c4 small stack">
+      <h3>Order of assembly</h3>
+      <ol>
+        <li>Fix the baseplate (LO-005) into the printed enclosure with two M2.5 screws.</li>
+        <li>Stand tree B up, then lower tree A onto it. A's slot (cut up from the bottom) slides down over B's slot (cut down from the top). Solder the four JP1 joint pads where the back faces meet.</li>
+        <li>Lower the tree so A's two legs drop into the plate's leg slots and B's J1 header enters socket J2.</li>
+        <li>Plug the controller's right-angle J1 into socket J1. The board stands upright, display towards the viewer. A rib in the S100 enclosure engages the locator notch.</li>
+      </ol>
+    </div>
+    <div class="c4 small stack">
+      <h3>Key dimensions</h3>
+      <table class="tight">
+        <tbody>
+          <tr><td>Tree height, plate to star tip</td><td class="num">140 mm</td></tr>
+          <tr><td>Tree width (each board)</td><td class="num">84 mm</td></tr>
+          <tr><td>Star: outer / inner radius</td><td class="num">R14 / R6</td></tr>
+          <tr><td>Controller (LO-002)</td><td class="num">30 × 70 mm</td></tr>
+          <tr><td>Baseplate (LO-005)</td><td class="num">110.7 × 41.8 mm</td></tr>
+          <tr><td>Plate fixings H1–H3</td><td class="num">Ø2.7 NPTH, M2.5</td></tr>
+          <tr><td>All boards</td><td class="num">2-layer, 1.6 mm, green</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Fully dimensioned data for the enclosure designer is in <a href="#p{{page:appA}}">Appendix A</a>.</p>
+    </div>
+  </div>
+</section>

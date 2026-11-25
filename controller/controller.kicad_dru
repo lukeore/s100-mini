@@ -1,0 +1,3 @@
+(version 1)
+
+# No local clearance exceptions: every copper item keeps the default 0.2 mm clearance (see layoutnotes.md).

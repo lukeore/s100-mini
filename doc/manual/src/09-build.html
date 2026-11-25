@@ -1,0 +1,177 @@
+<!-- ============================================================ CH9 OPENER: PANELS -->
+<section class="page opener" data-ch="9" data-ch-title="Build &amp; bring-up" id="ch9">
+  <div class="side">
+    <div class="no">09</div>
+    <h1>Build &amp; bring-up</h1>
+    <p>All four boards are made by JLCPCB on two panels. The controller and baseplate share one V-scored panel. The two tree boards share a routed panel with mouse bites. Both panels are generated with KiKit from the separate board projects, so each board stays an independent KiCad project <span class="req" style="background:#22302a;color:#6ee7a8">PNL-05</span>.</p>
+    <p>The boards were submitted for order on 18&nbsp;Nov&nbsp;2026. This chapter covers the panels, the parts, and the steps from first power to a calibrated system.</p>
+    <nav class="toc-mini"></nav>
+  </div>
+  <div class="body">
+    <div class="c12"><h2>Production panels</h2></div>
+    <figure class="c5">
+      <div class="stage center" style="height:112mm;padding:3mm;background:#fff;border:.3mm solid var(--line)"><img class="img-fit" src="img/panel_ctrl_plate.jpg" alt=""></div>
+      <figcaption><b>Panel 1</b> · <code>panel/controller_plate_panel.kicad_pcb</code><br>LO-002 + LO-005, about 89 × 125&nbsp;mm. <span style="color:#0891b2;font-weight:600">- - -</span> V-score lines.</figcaption>
+    </figure>
+    <figure class="c7">
+      <div class="stage center" style="height:112mm;padding:3mm;background:#fff;border:.3mm solid var(--line)"><img class="img-fit" src="img/panel_tree.jpg" alt=""></div>
+      <figcaption><b>Panel 2</b> · <code>tree/tree_panel.kicad_pcb</code><br>LO-003 + LO-004, about 154 × 150&nbsp;mm.</figcaption>
+    </figure>
+    <div class="c5 small"><p>KiKit <code>:jlcTooling</code> + <code>:jlcVcuts</code>. 5&nbsp;mm rails, three 1.152&nbsp;mm tooling holes, 1&nbsp;mm fiducials. The boards sit in a 2&nbsp;mm routed slot, held by ten 12–20&nbsp;mm breakaway tabs that are V-scored along the board edges, so there are no mouse bites. The controller notch, the rounded corners and the space beyond J1's overhanging pins are routed. KiCad DRC flags the V-cut lines on Edge.Cuts; that is expected.</p></div>
+    <div class="c7 small"><p>KiKit tight frame, 5&nbsp;mm rails, 2&nbsp;mm milled slot, JLCPCB mouse-bite rules (0.5&nbsp;mm bites, 0.25&nbsp;mm gap). Eleven 5&nbsp;mm tabs sit on edges that can't be seen (base rears, tier undersides). Two 6&nbsp;mm board-to-board bridges join the facing tiers in the middle. This panel is ordered as <b>bare boards</b>: every tree part is hand-fitted (BOM page {{page:p-bom-tree}}). Regenerate with <code>tools\build_tree_panel.py</code> and <code>tools\build_controller_panel.py</code> (KiCad Python).</p></div>
+  </div>
+</section>
+
+<!-- ============================================================ CONTROLLER BOM -->
+<section class="page" data-ref id="p-bom">
+  <div class="body">
+    <div class="c12"><h2>Bill of materials: controller and baseplate (panel 1)</h2>
+      <p class="small muted" style="margin:0">Parts as ordered on 18&nbsp;Nov&nbsp;2026. The <b>Fit</b> column shows who fits each part: <span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span> placed by JLC from <code>panel/production/s100_fob_iss0_rev1_bom.csv</code>, <span class="chip o" style="font-size:6pt;padding:0 1mm">HAND</span> fitted by hand after delivery, <span class="chip " style="font-size:6pt;padding:0 1mm">DNP</span> footprint left empty. Re-check JLC stock before re-ordering.</p></div>
+    <div class="c8">
+      <table class="zebra tight">
+        <thead><tr><th>Ref</th><th>Value / part</th><th>Package</th><th>LCSC</th><th>Fit</th><th class="num">Qty</th><th>Function</th></tr></thead>
+        <tbody>
+          <tr><td>U1</td><td>Seeed XIAO RP2040</td><td>SMD-14 castellated</td><td class="mono">C9900177322</td><td><span class="chip o" style="font-size:6pt;padding:0 1mm">HAND</span></td><td class="num">1</td><td>MCU module, side 2</td></tr>
+          <tr><td>U2</td><td>TI TPS2553DBVR</td><td>SOT-23-6</td><td class="mono">C55266</td><td><span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span></td><td class="num">1</td><td>ANC_5V switch, current limit</td></tr>
+          <tr><td>U4</td><td>Torex XC6206P332MR</td><td>SOT-23-3</td><td class="mono">C5446</td><td><span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span></td><td class="num">1</td><td>ANC_3V3 LDO</td></tr>
+          <tr><td>U5</td><td>TI SN74AHCT1G126DBVR</td><td>SOT-23-5</td><td class="mono">C163712</td><td><span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span></td><td class="num">1</td><td>DATA buffer</td></tr>
+          <tr><td>U6</td><td>TI TCA9517ADGKR</td><td>VSSOP-8 (0.45 pads)</td><td class="mono">C201698</td><td><span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span></td><td class="num">1</td><td>I²C buffer</td></tr>
+          <tr><td>U7</td><td>XINLUDA XL9555 (alt. TCA9555PWR C465732)</td><td>TSSOP-24</td><td class="mono">C609791</td><td><span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span></td><td class="num">1</td><td>Display expander</td></tr>
+          <tr><td>U8, U9</td><td>Semtech SRV05-4.TCT</td><td>SOT-23-6</td><td class="mono">C13612</td><td><span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span></td><td class="num">2</td><td>ESD arrays</td></tr>
+          <tr><td>LED1–16</td><td>TUOZHAN TZ-P2-0402RTIA1-0.45T, red</td><td>0402</td><td class="mono">C779449</td><td><span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span></td><td class="num">16</td><td>Display segments</td></tr>
+          <tr><td>SW1, SW2</td><td>XUNPU TS-1088-AR02016</td><td>3.9 × 2.9 SMD</td><td class="mono">C720477</td><td><span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span></td><td class="num">2</td><td>Keys</td></tr>
+          <tr><td>J1</td><td>HCTL PZ200-2-08-W</td><td>2×8 2.0 RA THT</td><td class="mono">C2906014</td><td><span class="chip o" style="font-size:6pt;padding:0 1mm">HAND</span></td><td class="num">1</td><td>ANC header</td></tr>
+          <tr><td>C1–C7</td><td>100 nF X7R</td><td>0603</td><td class="mono">C14663</td><td><span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span></td><td class="num">7</td><td>Decoupling, C7 key filter</td></tr>
+          <tr><td>C8–C10</td><td>1 µF X5R</td><td>0603</td><td class="mono">C15849</td><td><span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span></td><td class="num">3</td><td>VBUS in, LDO in/out</td></tr>
+          <tr><td>C11</td><td>10 µF X5R</td><td>0603</td><td class="mono">C19702</td><td><span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span></td><td class="num">1</td><td>ANC_5V bulk</td></tr>
+          <tr><td>R1</td><td>71.5 kΩ 1 %</td><td>0603</td><td class="mono">C23103</td><td><span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span></td><td class="num">1</td><td>TPS2553 R<sub>ILIM</sub></td></tr>
+          <tr><td>R2, R3, R5</td><td>10 kΩ</td><td>0603</td><td class="mono">C25804</td><td><span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span></td><td class="num">3</td><td>EN PD, FAULT PU, DATA PD</td></tr>
+          <tr><td>R26, R27, R29</td><td>10 kΩ 1 %</td><td>0603</td><td class="mono">C25804</td><td><span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span></td><td class="num">3</td><td>Ladder PU, BTN1, ID PU</td></tr>
+          <tr><td>R4</td><td>220 Ω</td><td>0603</td><td class="mono">C22962</td><td><span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span></td><td class="num">1</td><td>DATA series</td></tr>
+          <tr><td>R6–R9</td><td>4.7 kΩ</td><td>0603</td><td class="mono">C23162</td><td><span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span></td><td class="num">4</td><td>I²C pull-ups</td></tr>
+          <tr><td>R28</td><td>4.7 kΩ 1 %</td><td>0603</td><td class="mono">C23162</td><td><span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span></td><td class="num">1</td><td>BTN2 ladder</td></tr>
+          <tr><td>R10–R25</td><td>820 Ω</td><td>0603</td><td class="mono">C23253</td><td><span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span></td><td class="num">16</td><td>Segment resistors</td></tr>
+          <tr><td>R30–R33</td><td>1 kΩ</td><td>0603</td><td class="mono">C21190</td><td><span class="chip g" style="font-size:6pt;padding:0 1mm">PCBA</span></td><td class="num">4</td><td>AUX series</td></tr>
+          <tr><td>R34–R37</td><td>4.7 kΩ</td><td>0603</td><td class="mono">(C23162)</td><td><span class="chip " style="font-size:6pt;padding:0 1mm">DNP</span></td><td class="num">0</td><td>RP2350 A2 option only</td></tr>
+          <tr><td>PLATE J1, J2</td><td>HanElectricity 2005FV-2x8P</td><td>2×8 2.0 THT socket</td><td class="mono">C18722940</td><td><span class="chip o" style="font-size:6pt;padding:0 1mm">HAND</span></td><td class="num">2</td><td>Baseplate receptacles</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="c4 small stack">
+      <h3>Six resistor values <span class="req">CTL-08</span></h3>
+      <p>220&nbsp;Ω, 820&nbsp;Ω, 1&nbsp;kΩ, 4.7&nbsp;kΩ, 10&nbsp;kΩ and 71.5&nbsp;kΩ. Use 1&nbsp;% parts where the threshold depends on it: R1 (trip window), R29 (ID), R26–R28 (key ladder). JLC Basic 0603 resistors are 1&nbsp;% anyway.</p>
+      <div class="warn"><h4>RP2350 option</h4>Fit R34–R37 (4.7&nbsp;kΩ) <b>only</b> if you fit a XIAO RP2350 with an <b>A2-stepping</b> chip. Erratum RP2350-E9: an input with only the internal pull-down can latch at about 2&nbsp;V <span class="req">CTL-09</span>. Leave them off for the RP2040, or for A4 stepping or later.</div>
+      <div class="note"><h4>Sourcing the XIAO</h4>U1 is hand-fitted and not bought through JLC. Order the Seeed Studio XIAO RP2040 (Seeed part 102010428) from Seeed or a distributor. The LCSC number C9900177322 is a JLC-only listing and can't be bought from LCSC.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ TREE BOM -->
+<section class="page" data-ref id="p-bom-tree">
+  <div class="body">
+    <div class="c12"><h2>Bill of materials: tree A and tree B (panel 2)</h2>
+      <p class="small muted" style="margin:0">The tree panel is ordered as <b>bare boards</b>, so every part is fitted by hand <span class="chip o" style="font-size:6pt;padding:0 1mm">HAND</span> after delivery. Reference designators are per board, so the order list prefixes them (TREEA_, TREEB_). Pixel <i>n</i> is always D<i>n</i>, and C<i>n</i> decouples D<i>n</i>. Side 1 is the front face, side 2 the back.</p></div>
+    <div class="c8">
+      <table class="zebra tight ref1">
+        <thead><tr><th>Ref</th><th>Board · face</th><th>Value / part</th><th>Package</th><th>LCSC</th><th>Fit</th><th class="num">Qty</th><th>Function</th></tr></thead>
+        <tbody>
+          <tr><td>D1–D10</td><td>B · side 1</td><td rowspan="4">Worldsemi WS2812B-MINI-V3J</td><td rowspan="4">3.5 × 3.5 mm PLCC4</td><td rowspan="4" class="mono">C22371519</td><td rowspan="4"><span class="chip o" style="font-size:6pt;padding:0 1mm">HAND</span></td><td class="num">10</td><td>Pixels 1–10</td></tr>
+          <tr><td>D11–D21</td><td>A · side 1</td><td class="num">11</td><td>Pixels 11–21; D16 star front</td></tr>
+          <tr><td>D22–D30</td><td>A · side 2</td><td class="num">9</td><td>Pixels 22–30; D26 star back</td></tr>
+          <tr><td>D31–D38</td><td>B · side 2</td><td class="num">8</td><td>Pixels 31–38, end of chain</td></tr>
+          <tr><td>C1–C10</td><td>B · side 1</td><td rowspan="4">100 nF X7R, YAGEO CC0805KRX7R9BB104</td><td rowspan="4">0805 HandSolder</td><td rowspan="4" class="mono">C49678</td><td rowspan="4"><span class="chip o" style="font-size:6pt;padding:0 1mm">HAND</span></td><td class="num">10</td><td rowspan="4">LED decoupling, 3.3&nbsp;mm below each LED on the same face (above it for C1, C10, C11 and C21)</td></tr>
+          <tr><td>C11–C21</td><td>A · side 1</td><td class="num">11</td></tr>
+          <tr><td>C22–C30</td><td>A · side 2</td><td class="num">9</td></tr>
+          <tr><td>C31–C38</td><td>B · side 2</td><td class="num">8</td></tr>
+          <tr><td>C39</td><td>B · side 1</td><td>10 µF, Samsung CL21A106KAYNNNE</td><td>0805 HandSolder</td><td class="mono">C15850</td><td><span class="chip o" style="font-size:6pt;padding:0 1mm">HAND</span></td><td class="num">1</td><td>ANC_5V bulk, above J1</td></tr>
+          <tr><td>R1</td><td>B · side 1</td><td>1.10 kΩ 1 %, UNI-ROYAL 0805W8F1101T5E</td><td>0805 HandSolder</td><td class="mono">C17375</td><td><span class="chip o" style="font-size:6pt;padding:0 1mm">HAND</span></td><td class="num">1</td><td>Board ID → ID1, "Tree v1"</td></tr>
+          <tr><td>J1</td><td>B · side 2</td><td>HCTL PZ200-2-08-W</td><td>2×8 2.0 mm RA THT</td><td class="mono">C2906014</td><td><span class="chip o" style="font-size:6pt;padding:0 1mm">HAND</span></td><td class="num">1</td><td>ANC plug into baseplate J2</td></tr>
+          <tr class="sum"><td colspan="6">Parts per set</td><td class="num">79</td><td>tree A 40 · tree B 39</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" style="margin-top:1.4mm">Not parts: JP1 (four A–B joint pad pairs on each board, soldered together at assembly) and the silkscreen art. Each bare PCB: 2-layer, 1.6&nbsp;mm FR-4, 1&nbsp;oz, green mask, white silk.</p>
+    </div>
+    <div class="c4 small stack">
+      <div class="ref"><h4>Where each part goes</h4>The pixel maps on pages {{page:pixel-map}}–{{page:pixel-map-back}} show every LED by number. The part maps in <code>assembly/tree/</code> show pads, pin&nbsp;1 and each face as you hold it.</div>
+      <div class="warn"><h4>Fit in chain order</h4>Fit and test the LEDs from D1 upward. One bad LED or joint blacks out every pixel after it, so a fault found early is a fault found in the right place.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ ASSEMBLY ROUTES -->
+<section class="page">
+  <div class="body">
+    <div class="c12"><h2>Assembly: who fits what</h2></div>
+    <div class="c5 small stack">
+      <table class="tight zebra">
+        <thead><tr><th>Panel</th><th>Assembly</th><th>Data</th></tr></thead>
+        <tbody>
+          <tr><td><b>Panel 1</b><br>controller + plate</td><td>JLC PCBA, <b>top-side SMD only</b> (page {{page:p-bom}}). Hand-fit after delivery: U1 XIAO on side 2, J1 header, plate sockets J1 and J2</td><td class="mono">panel/production/s100_fob_iss0_rev1_*</td></tr>
+          <tr><td><b>Panel 2</b><br>tree A + tree B</td><td><b>Bare boards; entirely hand-assembled</b> (BOM page {{page:p-bom-tree}}). All 38 LEDs on both faces, C1–C39, R1 and J1</td><td class="mono">assembly/tree/*, tree/production/* (reference)</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><h4>Ordering hand-fit parts</h4><code>assembly/handfit_order.csv</code> lists every hand-fit part per set, with spares for hand-soldering losses: the XIAO, both PZ200 headers, the plate sockets and the whole tree (38 LEDs, 39 capacitors, R1). It is in LCSC BOM-tool format; regenerate it with <code>tools/assembly_maps.py --sets N</code>.</div>
+      <p>Per set: 38 × WS2812B-MINI-V3J, 38 × 100&nbsp;nF 0805, 1 × 10&nbsp;µF 0805, 1 × 1.10&nbsp;kΩ 1&nbsp;% 0805, 1 × PZ200-2-08-W header, and the four JP1 joint pairs: 79 parts and 4 joints. Fit the 0805 passives first, then the LEDs, then J1. Join A and B last.</p>
+      <h3>Hand-fit aids</h3>
+      <p><code>tools/assembly_maps.py</code> draws one locator page per part number. It shows the courtyard, pads in gold with pad&nbsp;1 in red, and the reference. Side&nbsp;2 views are mirrored, the way you hold the board when soldering. For the tree, and for U1, J1 and the plate sockets, they are the assembly drawings.</p>
+      <ul>
+        <li>WS2812B-MINI-V3J: pin&nbsp;1 is marked on the silk. A rotated LED breaks the chain after it. Keep within the datasheet soldering profile: they are heat-sensitive.</li>
+        <li>XIAO by hand: tack two opposite corners, check alignment against the silk outline, then drag-solder the castellations.</li>
+        <li>JP1 tree joint: solder all four pad pairs, power first.</li>
+      </ul>
+    </div>
+    <div class="c7 small stack">
+    <figure>
+      <div class="stage" style="padding:2mm;background:#fff;border:.3mm solid var(--line)"><img src="../../assembly/tree/02_HAND_WS2812B_MINI_V3J_C22371519.png" style="width:100%" alt=""></div>
+      <figcaption>Part map generated by <code>tools/assembly_maps.py</code>: all 38 LEDs, on all four faces. Back faces are drawn as seen from the back. Find all the maps in <code>assembly/controller/</code> and <code>assembly/tree/</code>.</figcaption>
+    </figure>
+      <h3>Soldering the 0805 passives</h3>
+      <p>KiCad <i>HandSolder</i> 0805 footprints: the pads extend past the part to give the iron room. No passive is polarised.</p>
+      <ul>
+        <li><b>Kit:</b> a 1.5–2&nbsp;mm chisel or bevel tip, about 330&nbsp;°C for lead-free or 300&nbsp;°C for leaded solder, 0.5&nbsp;mm wire, flux pen, fine tweezers and a magnifier.</li>
+        <li><b>Tin, tack, finish:</b> tin one pad, slide the part in while that pad is molten and press it flat, solder the other pad, then reflow the first with flux. Look for a concave fillet up the end cap.</li>
+        <li><b>Ceramic caps crack.</b> Heat the pad, not the body. Don't lever or twist a part that's already soldered: a cracked MLCC can fail as a short later.</li>
+        <li><b>Keep the values apart.</b> The capacitors are unmarked. C39 (10&nbsp;µF, tree B side&nbsp;1 above J1) looks the same as the 100&nbsp;nF parts, so fit it from its own strip. R1 is marked <code>1101</code>.</li>
+        <li><b>Test before the LEDs:</b> with the passives fitted, measure across C39 or any capacitor: ANC_5V to GND must not be a short. After J1, J1-9 (ID) to J1-10 (GND) reads 1.10&nbsp;kΩ ±1&nbsp;%.</li>
+      </ul>
+      <div class="warn"><h4>Tree A side 1 pads soak up heat</h4>The ANC_5V pour on tree A side 1 connects to its pads solidly, without thermal reliefs. So the 5V pads of C11–C21 and D11–D21 draw heat into the pour. Tack on the GND pad first, then give the 5V pad a bigger tip and longer dwell until the solder wets the whole pad. Other faces have thermal reliefs.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ BRING-UP -->
+<section class="page" data-ref>
+  <div class="body">
+    <div class="c12"><h2>Bring-up checklist</h2>
+      <p class="small muted" style="margin:0">Do these in order on the first board. Steps 5–10 are the semi-automatic <code>tests/hw/</code> scripts planned in the simulator plan, phase 4 (not written yet). Record each result, then feed the measured values back into <code>board_constants.py</code>.</p></div>
+    <div class="c6 small">
+      <table class="zebra">
+        <thead><tr><th>#</th><th>Step</th><th>Pass when</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td><b>Inspect.</b> U1 orientation and joints, U6/U7 fine pitch, J1 seated, no bridges on U8/U9.</td><td>No visible faults</td></tr>
+          <tr><td class="num">2</td><td><b>Power, no accessory,</b> through a USB meter with a current limit.</td><td>Steady current; XIAO enumerates</td></tr>
+          <tr><td class="num">3</td><td><b>Flash</b> MicroPython v1.29.0 (BOOT + UF2) and confirm the REPL on CDC#1.</td><td><code>&gt;&gt;&gt;</code> prompt</td></tr>
+          <tr><td class="num">4</td><td><b>Deploy</b> the application (<a href="#p{{page:ch7}}">chapter 7</a>) and reset.</td><td>"88." → "0.1" → "--"; two COM ports</td></tr>
+          <tr><td class="num">5</td><td><b>Port off:</b> measure ANC_5V (J1-15) and DATA (J1-11) to GND.</td><td>0 V on both</td></tr>
+          <tr><td class="num">6</td><td><b>Walk the segments</b> one at a time through U7.</td><td>Matches the S5 map, page {{page:ch4}}</td></tr>
+          <tr><td class="num">7</td><td><b>Keys:</b> print <code>adc_buttons()</code> for none, BTN1, BTN2, both.</td><td>≈ 3.30 / 1.65 / 1.06 / 0.80 V, inside the windows</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="c6 small">
+      <table class="zebra">
+        <thead><tr><th>#</th><th>Step</th><th>Pass when</th></tr></thead>
+        <tbody>
+          <tr><td class="num">8</td><td><b>ID:</b> read the ratio with no tree, then with the tree fitted (host unpowered while plugging).</td><td>≈ 1.00 (NONE); ≈ 0.099 (ID1)</td></tr>
+          <tr><td class="num">9</td><td><b>Chain order:</b> port on, step one pixel through 1…38.</td><td>Matches the pixel map, page {{page:pixel-map}}</td></tr>
+          <tr><td class="num">10</td><td><b>Current calibration:</b> full-white steps on 1, 10 and 38 pixels at a few levels; measure the ANC current (meter in series with the USB, minus the idle reading).</td><td>Fit <code>LED_MA_PER_CH</code> and <code>LED_IDLE_MA</code>; <code>STAT?</code> MA within ≈ 10 % of measured</td></tr>
+          <tr><td class="num">11</td><td><b>Overcurrent</b> (optional): bench load of about 0.5 A on ANC_5V.</td><td>FAULT_n low, "F1", 3 retries, then latched; a key press recovers</td></tr>
+          <tr><td class="num">12</td><td><b>Scope DATA</b> at the first tree LED (D1).</td><td>Clean edges, V<sub>OH</sub> ≥ 4.0 V</td></tr>
+          <tr><td class="num">13</td><td><b>Display brightness</b> at 820&nbsp;Ω behind the mask.</td><td>Even, readable; change R10–R25 if not</td></tr>
+          <tr><td class="num">14</td><td><b>Soak:</b> run every function for 10 minutes; check U2 and U4 temperatures.</td><td>No resets, no F-codes, U4 &lt; 70 °C</td></tr>
+        </tbody>
+      </table>
+      <div class="ref small" style="margin-top:3mm"><h4>Probe points</h4>TP1 SDA · TP2 SCL · TP3 GND · TP4 +3V3 on side 2 (host I²C, before the buffer). Accessory signals are easiest to reach on the baseplate sockets' solder side.</div>
+    </div>
+  </div>
+</section>

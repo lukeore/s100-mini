@@ -1,0 +1,13 @@
+controller/controller-backups/
+*.lck
+
+/plate/.history
+/controller/.history
+/tree/.history
+/tree/tree_a-backups
+/tree/tree_b-backups
+
+__pycache__/
+
+# project manual build cache
+doc/manual/.cache/

@@ -1,0 +1,88 @@
+<!-- ============================================================ APPENDIX D: TOOLS -->
+<section class="page" data-ch="C" data-ch-title="Tools &amp; versions" data-ref id="appC">
+  <div class="body">
+    <div class="c12"><h2>Appendix C · Tools and versions</h2>
+      <p class="small muted" style="margin:0">Everything used to design, make, program and document the project, with the version in use when this issue was produced. Versions were read from the machine on 24&nbsp;Nov&nbsp;2026, or taken from the project records where marked †. If a tool was used but isn't installed now, its version is marked <b>not recorded</b>. Fill it in when the tool is next installed.</p></div>
+    <div class="c6 small">
+      <table class="zebra tight">
+        <thead><tr><th>Area / tool</th><th>Version</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td colspan="3"><b>Electronics CAD</b></td></tr>
+          <tr><td>KiCad</td><td class="mono">10.0.3</td><td>Schematics, PCB layout, 3D renders, GLB/STEP/SVG export (file format 20260206)</td></tr>
+          <tr><td>KiCad Python (bundled)</td><td class="mono">3.11.5</td><td>Runs every <code>pcbnew</code> script (next page)</td></tr>
+          <tr><td>&nbsp;&nbsp;Pillow · numpy</td><td class="mono">12.2.0 · 2.4.2</td><td>Image output in those scripts</td></tr>
+          <tr><td>kicad-jlcimport (plugin manager)</td><td class="mono">1.7.1</td><td>Importing LCSC symbols, footprints and 3D models</td></tr>
+          <tr><td>pcb2blender (plugin manager)</td><td class="mono">2.17.1</td><td>KiCad → Blender export (<code>controller/blender/*.pcb3d</code>)</td></tr>
+          <tr><td colspan="3"><b>Panelisation and fabrication</b></td></tr>
+          <tr><td>KiKit</td><td>not recorded</td><td>Panels, through its Python API in KiCad's Python (<code>tools/build_*panel.py</code>)</td></tr>
+          <tr><td>Fabrication Toolkit (KiCad plugin)</td><td>not recorded</td><td>Gerber/BOM/CPL zips in <code>*/production/</code>; settings in <code>fabrication-toolkit-options.json</code></td></tr>
+          <tr><td colspan="3"><b>Firmware</b></td></tr>
+          <tr><td>MicroPython, rp2 port</td><td class="mono">v1.29.0 †</td><td>Runtime on the XIAO RP2040 <span class="req">SW-01</span></td></tr>
+          <tr><td>micropython-lib usb-device-cdc</td><td>latest via <code>mip</code></td><td>CDC#2. Not pinned: record the version installed at bring-up</td></tr>
+          <tr><td>mpremote</td><td>not recorded</td><td>Deploying files, REPL</td></tr>
+          <tr><td>mpy-cross</td><td class="mono">v1.29.0 †</td><td>Compile check of the target files</td></tr>
+          <tr><td colspan="3"><b>Simulation and tests</b></td></tr>
+          <tr><td>CPython</td><td class="mono">3.12.10</td><td><code>tests/run.py</code> (38 pass), <code>run_sim.py</code>, <code>serve.py</code></td></tr>
+          <tr><td>MicroPython unix port</td><td class="mono">v1.29.0 †</td><td>Alternative test runner</td></tr>
+          <tr><td>@micropython/micropython-webassembly-pyscript</td><td class="mono">1.29.0-6</td><td>Web simulator, loaded from jsDelivr by <code>sim.js</code></td></tr>
+          <tr><td>Chromium browser (WebSerial)</td><td>Edge 158 / Chrome</td><td>Simulator page, and WebSerial to the hardware <span class="req">COM-06</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="c6 small stack">
+      <table class="zebra tight">
+        <thead><tr><th>Area / tool</th><th>Version</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td colspan="3"><b>This manual</b></td></tr>
+          <tr><td>Blender</td><td class="mono">5.1.0</td><td>Assembly renders (Cycles, AgX), driven by <code>render_assembly.py</code></td></tr>
+          <tr><td>KiCad 3D renderer</td><td class="mono">10.0.3</td><td>Board renders (<code>kicad-cli pcb render</code>)</td></tr>
+          <tr><td>Microsoft Edge, headless</td><td class="mono">158.0.4370.33</td><td>HTML → PDF printing and the page overflow check</td></tr>
+          <tr><td>Python (system)</td><td class="mono">3.12.10</td><td><code>build_manual.py</code>, <code>preview.py</code></td></tr>
+          <tr><td>&nbsp;&nbsp;pypdf</td><td class="mono">7.1.1</td><td>PDF metadata, outline view, overflow report</td></tr>
+          <tr><td>&nbsp;&nbsp;PyMuPDF (MuPDF)</td><td class="mono">2.1 (1.28.6)</td><td>Page previews for review</td></tr>
+          <tr><td>&nbsp;&nbsp;Pillow</td><td class="mono">11.0.0</td><td>Image post-processing</td></tr>
+          <tr><td>Fonts: Space Grotesk, Inter, JetBrains Mono</td><td>google/fonts, 24 Nov 2026</td><td>Variable TTFs in <code>doc/manual/fonts/</code>, SIL OFL 1.1</td></tr>
+          <tr><td colspan="3"><b>General</b></td></tr>
+          <tr><td>Git</td><td class="mono">2.49.0</td><td>Version control</td></tr>
+          <tr><td>Windows 11 Pro</td><td class="mono">10.0.26300</td><td>Host OS for all of the above</td></tr>
+        </tbody>
+      </table>
+      <div class="warn"><h4>Change versions together</h4>Keep MicroPython at the same version on the target, the unix port and the webassembly build. If they drift apart, passing in the simulator no longer tells you the board will work. KiCad 10 files (format 20260206) don't open in KiCad 9 or earlier.</div>
+      <div class="note"><h4>Pinning the unpinned</h4>When you next install KiKit, the Fabrication Toolkit, mpremote or usb-device-cdc, record its version here. Run <code>pip show kikit</code> in KiCad's Python, and <code>mpremote --version</code>. KiCad's Plugin and Content Manager lists the plugin versions.</div>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-ref>
+  <div class="body">
+    <div class="c12"><h2>Repository scripts: which interpreter to use</h2>
+      <p class="small muted" style="margin:0">Run every script from the repository root. "KiCad Python" means <code>"C:\Program Files\KiCad\10.0\bin\python.exe"</code>, which provides <code>pcbnew</code>. Scripts that only call <code>kicad-cli</code> or parse files run on any Python 3.</p></div>
+    <div class="c12">
+      <table class="zebra tight">
+        <thead><tr><th>Script</th><th>Interpreter</th><th>Needs</th><th>What it does</th><th>Writes</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">tools/treedraft.py</td><td>KiCad Python</td><td>pcbnew, kicad-cli</td><td>Draws tree A, tree B and the baseplate: outlines, slots, part placement, netlist links. Uses <code>treeart.py</code> for the silkscreen</td><td class="mono">tree/*.kicad_pcb, plate/*</td></tr>
+          <tr><td class="mono">tools/treeart.py</td><td>KiCad Python</td><td>pcbnew</td><td>Garland and candy-cane silkscreen art; a module that treedraft imports</td><td>–</td></tr>
+          <tr><td class="mono">tools/schgen.py</td><td>any Python 3</td><td>–</td><td>Generates the KiCad 10 schematics for both tree boards and the baseplate, with deterministic UUIDs</td><td class="mono">tree/*.kicad_sch, plate/*.kicad_sch</td></tr>
+          <tr><td class="mono">tools/render.py</td><td>KiCad Python</td><td>kicad-cli, Pillow</td><td>Labelled side 1 / side 2 renders of each board (used in the README)</td><td class="mono">*-side1.png, *-side2.png</td></tr>
+          <tr><td class="mono">tools/export_steps.py</td><td>any Python 3</td><td>kicad-cli</td><td>STEP models of every board</td><td class="mono">*.step</td></tr>
+          <tr><td class="mono">tools/build_controller_panel.py</td><td>KiCad Python</td><td>pcbnew, KiKit</td><td>Panel 1: controller + baseplate, V-scored</td><td class="mono">panel/controller_plate_panel.*</td></tr>
+          <tr><td class="mono">tools/build_tree_panel.py</td><td>KiCad Python</td><td>pcbnew, KiKit</td><td>Panel 2: both trees, mouse bites</td><td class="mono">tree/tree_panel.*</td></tr>
+          <tr><td class="mono">tools/build_panel.py, panel_trial.py</td><td>KiCad Python</td><td>pcbnew, KiKit</td><td>Earlier single combined panel and layout trials. Superseded, kept for reference</td><td class="mono">panel/s100_panel.*, panel_trial*</td></tr>
+          <tr><td class="mono">tools/export_jlc_all.py</td><td>any Python 3</td><td>–</td><td>JLC BOM and CPL with every real part placed, ignoring the hand-fit flags. Prepared as an option; not used for the Issue 0 order</td><td class="mono">*/production/*_jlc_all_*.csv</td></tr>
+          <tr><td class="mono">tools/assembly_maps.py</td><td>KiCad Python</td><td>pcbnew, Pillow</td><td>One locator page per part number, plus the hand-fit order list</td><td class="mono">assembly/*</td></tr>
+          <tr><td class="mono">firmware/simulator/tools/export_layout.py</td><td>KiCad Python</td><td>pcbnew, kicad-cli</td><td>Board images and LED/key positions for the web simulator</td><td class="mono">simulator/assets/*</td></tr>
+          <tr><td class="mono">firmware/simulator/tools/make_manifest.py</td><td>any Python 3</td><td>–</td><td>The list of application files the web page loads</td><td class="mono">simulator/manifest.json</td></tr>
+          <tr><td class="mono">firmware/simulator/serve.py</td><td>any Python 3</td><td>–</td><td>Local web server for the simulator (wasm can't load from file://)</td><td>–</td></tr>
+          <tr><td class="mono">firmware/application/tests/run.py</td><td>CPython or MicroPython unix</td><td>–</td><td>Unit and scenario tests against <code>hal_sim</code></td><td>–</td></tr>
+          <tr><td class="mono">firmware/application/run_sim.py</td><td>CPython or MicroPython unix</td><td>–</td><td>Terminal simulator with bench commands</td><td>–</td></tr>
+          <tr><td class="mono">tools/manual/build_images.py</td><td>KiCad Python</td><td>pcbnew, kicad-cli, Blender, Pillow</td><td>Every image in this manual, plus the mm → pixel calibration for overlays</td><td class="mono">doc/manual/img/*</td></tr>
+          <tr><td class="mono">tools/manual/render_assembly.py</td><td>Blender's Python</td><td>bpy</td><td>Assembles the four GLB exports and renders the hero, night, exploded and plan views</td><td class="mono">doc/manual/.cache/raw/*</td></tr>
+          <tr><td class="mono">tools/manual/build_manual.py</td><td>any Python 3</td><td>pypdf, Edge</td><td>Assembles the pages, checks the layout, prints the PDF</td><td class="mono">doc/manual/*.pdf</td></tr>
+          <tr><td class="mono">tools/manual/shoot_simulator.py</td><td>any Python 3</td><td>Playwright, Pillow, Edge</td><td>The simulator screenshot and element boxes (start <code>serve.py 8765</code> first)</td><td class="mono">doc/manual/img/simulator.*</td></tr>
+          <tr><td class="mono">tools/manual/preview.py</td><td>any Python 3</td><td>PyMuPDF</td><td>Rasterises pages for review</td><td class="mono">doc/manual/.cache/preview/*</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

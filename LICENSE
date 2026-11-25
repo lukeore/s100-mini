@@ -1,0 +1,39 @@
+S100-Mini
+Copyright (c) 2026 Luke Orehawa
+
+This is a personal project. Different parts of the repository are licensed
+differently. The full licence texts are in LICENSES/.
+
+  Hardware      CERN-OHL-S-2.0   LICENSES/CERN-OHL-S-2.0.txt
+    controller/, plate/, tree/, panel/, assembly/: KiCad schematics, PCB
+    layouts, footprints, symbols, 3D exports, production and assembly data.
+
+  Software      MIT              LICENSES/MIT.txt
+    firmware/ (application and simulator) and tools/.
+
+  Documentation CC-BY-4.0        LICENSES/CC-BY-4.0.txt
+    doc/ (including the project manual and its sources), README.md and the
+    other markdown notes in the repository.
+
+Attribution for CC-BY-4.0 reuse: "S100-Mini by Luke Orehawa, CC BY 4.0".
+
+Source Location (CERN-OHL-S-2.0): https://github.com/lukeore/s100-mini
+Anyone who conveys products or modified designs made from the hardware must
+make their Complete Source available under CERN-OHL-S-2.0, as that licence
+sets out.
+
+The accessory port is meant to be built on. A new accessory board that only
+uses the ANC interface (doc/anc-interface-spec.md) is the designer's own work,
+and they choose its licence. Reusing circuits or layout from this repository
+in it brings CERN-OHL-S-2.0 with them.
+
+Third-party material, not covered by the licences above:
+
+  - controller/3dmodels/: component 3D models from their manufacturers or
+    distributors (Seeed Studio XIAO RP2040, XKB and XUNPU switches), under
+    their own terms.
+  - doc/manual/fonts/: Space Grotesk, Inter and JetBrains Mono, under the SIL
+    Open Font License 1.1 (doc/manual/fonts/OFL.txt).
+  - Footprints, symbols and 3D models taken from the KiCad libraries are under
+    the KiCad libraries licence (CC-BY-SA-4.0 with an exception that lets them
+    be used in designs under any licence).

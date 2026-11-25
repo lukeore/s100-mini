@@ -1,0 +1,59 @@
+
+<!-- ============================================================ BACK PAGE: REVISION HISTORY -->
+<section class="page" data-ch="~" data-ch-title="Revision history" data-ref id="revisions">
+  <div class="body">
+    <div class="c12"><h2>Revision history</h2>
+      <p class="small muted" style="margin:0">Each released issue of this manual gets one row. Between releases, note changes here as you make them, under a row marked <i>draft</i>, so the next issue's row is already written when it ships. A printed copy can be marked up in the empty rows.</p></div>
+    <div class="c8">
+      <table class="tight revs">
+        <thead><tr><th style="width:12mm">Issue</th><th style="width:21mm">Date</th><th style="width:34mm">Pages / sections</th><th>Change and reason</th><th style="width:14mm">By</th></tr></thead>
+        <tbody>
+          <tr><td><b>0</b></td><td style="white-space:nowrap">24 Nov 2026</td><td>All</td><td>First issue. Covers the Issue 0 boards as ordered on 18 Nov 2026, firmware 0.1.0, ANC-IF rev 1.9, system spec v0.21 and controller BOM v0.9.</td><td>LO</td></tr>
+          <tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr class="blank"><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="small" style="margin-top:5mm" id="copyright">
+        <h3>Copyright and licences</h3>
+        <p>&copy; 2026 Luke Orehawa. A personal project. This manual is licensed under <b>CC BY 4.0</b>
+          (Creative Commons Attribution 4.0 International): you may copy, adapt and share it, also commercially,
+          if you credit "S100-Mini by Luke Orehawa, CC BY 4.0" and say what you changed.</p>
+        <table class="tight doc-ctl" style="margin:1.5mm 0">
+          <tbody>
+            <tr><td>Hardware</td><td>CERN-OHL-S-2.0: <code>controller/</code>, <code>plate/</code>, <code>tree/</code>, <code>panel/</code>, <code>assembly/</code></td></tr>
+            <tr><td>Software</td><td>MIT: <code>firmware/</code>, <code>tools/</code></td></tr>
+            <tr><td>Documentation</td><td>CC BY 4.0: <code>doc/</code>, this manual and the markdown notes</td></tr>
+          </tbody>
+        </table>
+        <p class="muted">An accessory board that only uses the ANC interface is your own design, under a licence of your choice. Reusing this project's circuits or layout brings CERN-OHL-S with them. Full texts are in <code>LICENSES/</code>. Third-party parts keep their own terms; the repository's <code>LICENSE</code> file lists them. The fonts are under the SIL Open Font License 1.1. Everything is provided as is, without warranty of any kind.</p>
+      </div>
+    </div>
+    <div class="c4 small stack">
+      <h3>Document control</h3>
+      <table class="tight doc-ctl">
+        <tbody>
+          <tr><td>Document</td><td>S100-Mini Project Manual</td></tr>
+          <tr><td>This issue</td><td>Issue 0 · 24 Nov 2026</td></tr>
+          <tr><td>Author</td><td>Luke Orehawa (LO)</td></tr>
+          <tr><td>Licence</td><td>CC BY 4.0, page {{page:copyright}}</td></tr>
+          <tr><td>Sources</td><td><code>doc/manual/src/</code></td></tr>
+          <tr><td>Covers</td><td>System spec v0.21 · ANC-IF rev 1.9 · controller BOM v0.9 · firmware 0.1.0 · boards LO-002 to LO-005 Issue 0</td></tr>
+        </tbody>
+      </table>
+      <h3>Releasing a new issue</h3>
+      <ol>
+        <li>Complete this issue's row: date, pages, what changed and why. Name sections rather than page numbers when pages move.</li>
+        <li>Set <code>ISSUE</code> and <code>DATE</code> in <code>tools/manual/build_manual.py</code>, the cover line in <code>00-front.html</code>, and the <i>Document control</i> table above.</li>
+        <li>Rebuild: <code>build_images.py</code> with KiCad's Python if the boards changed, then <code>python tools\manual\build_manual.py</code>. The build must report <code>overflow: none</code>.</li>
+        <li>Commit the PDF and its sources together and tag the commit, e.g. <code>manual-issue-1</code>.</li>
+      </ol>
+      <div class="note"><h4>Issue numbers</h4>A new issue is needed when hardware, firmware or an interface changes, or when a reader could build or program something wrongly from the old text. Typos and layout fixes can wait for the next issue.</div>
+    </div>
+  </div>
+</section>

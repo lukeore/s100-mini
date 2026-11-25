@@ -1,0 +1,199 @@
+<!-- ============================================================ CH4 OPENER -->
+<section class="page opener" data-ch="4" data-ch-title="Display &amp; keys" id="ch4">
+  <div class="side">
+    <div class="no">04</div>
+    <h1>Display &amp; keys</h1>
+    <p>The S100's keypad display is rebuilt from 16 discrete 0402 red LEDs behind a printed segment mask. They make two seven-segment digits plus the "Hz" and "%" unit indicators. They are driven <b style="color:#fff">statically</b> by an I²C port expander, so there is no multiplexing and no flicker on camera <span class="req" style="background:#22302a;color:#6ee7a8">DSP-02</span>.</p>
+    <p>The two real keys share a single ADC pin through a resistor ladder.</p>
+    <nav class="toc-mini"></nav>
+  </div>
+  <div class="body">
+    <div class="c12"><h2>Segment map</h2></div>
+    <figure class="c6">
+<svg class="dg" viewBox="0 0 450 300">
+  <rect x="0" y="0" width="450" height="300" rx="10" fill="#141b1f"/>
+  <text class="t-s" x="16" y="22" style="fill:#7f9a8d">viewed from the front · LED centres to scale (4.8 mm digit pitch)</text>
+  <!-- unit row -->
+  <circle cx="74" cy="52" r="7" fill="#ff3b30"/><text class="t-mb" x="86" y="49" style="fill:#fff">Hz</text><text class="t-m" x="86" y="60" style="fill:#9fb3a9">DP1 · P0 bit 7 · LED8</text>
+  <circle cx="324" cy="52" r="7" fill="#ff3b30"/><text class="t-mb" x="336" y="49" style="fill:#fff">%</text><text class="t-m" x="336" y="60" style="fill:#9fb3a9">DP2 · P1 bit 7</text><text class="t-m" x="336" y="71" style="fill:#9fb3a9">LED16</text>
+  <!-- digit 1 at x 110-190, digit 2 at 230-310 -->
+  <g fill="#5a1d1a"><path d="M122 92h56l-8 10h-40z"/><path d="M182 96l8 8v62l-8 8-8-10v-58z"/><path d="M182 182l8 8v62l-8 8-8-10v-58z"/><path d="M122 268h56l-8-10h-40z"/><path d="M118 182l8 10v58l-8 10-8-8v-62z"/><path d="M118 96l8 10v58l-8 10-8-8v-62z"/><path d="M128 172h44l6 6-6 6h-44l-6-6z"/><g transform="translate(150,0)"><path d="M122 92h56l-8 10h-40z"/><path d="M182 96l8 8v62l-8 8-8-10v-58z"/><path d="M182 182l8 8v62l-8 8-8-10v-58z"/><path d="M122 268h56l-8-10h-40z"/><path d="M118 182l8 10v58l-8 10-8-8v-62z"/><path d="M118 96l8 10v58l-8 10-8-8v-62z"/><path d="M128 172h44l6 6-6 6h-44l-6-6z"/></g></g>
+  <g><text class="t-mb" x="150" y="100" text-anchor="middle" style="fill:#fff">a·2</text><text class="t-m" x="150" y="111" text-anchor="middle" style="fill:#f3a29b">LED1</text><text class="t-mb" x="196" y="138" text-anchor="start" style="fill:#fff">b·5</text><text class="t-m" x="196" y="149" text-anchor="start" style="fill:#f3a29b">LED2</text><text class="t-mb" x="196" y="224" text-anchor="start" style="fill:#fff">c·6</text><text class="t-m" x="196" y="235" text-anchor="start" style="fill:#f3a29b">LED3</text><text class="t-mb" x="150" y="266" text-anchor="middle" style="fill:#fff">d·4</text><text class="t-m" x="150" y="277" text-anchor="middle" style="fill:#f3a29b">LED4</text><text class="t-mb" x="104" y="224" text-anchor="end" style="fill:#fff">e·1</text><text class="t-m" x="104" y="235" text-anchor="end" style="fill:#f3a29b">LED5</text><text class="t-mb" x="104" y="138" text-anchor="end" style="fill:#fff">f·0</text><text class="t-m" x="104" y="149" text-anchor="end" style="fill:#f3a29b">LED6</text><text class="t-mb" x="150" y="181" text-anchor="middle" style="fill:#fff">g·3</text><text class="t-m" x="150" y="192" text-anchor="middle" style="fill:#f3a29b">LED7</text><text class="t-mb" x="300" y="100" text-anchor="middle" style="fill:#fff">a·2</text><text class="t-m" x="300" y="111" text-anchor="middle" style="fill:#f3a29b">LED9</text><text class="t-mb" x="346" y="138" text-anchor="start" style="fill:#fff">b·5</text><text class="t-m" x="346" y="149" text-anchor="start" style="fill:#f3a29b">LED10</text><text class="t-mb" x="346" y="224" text-anchor="start" style="fill:#fff">c·6</text><text class="t-m" x="346" y="235" text-anchor="start" style="fill:#f3a29b">LED11</text><text class="t-mb" x="300" y="266" text-anchor="middle" style="fill:#fff">d·4</text><text class="t-m" x="300" y="277" text-anchor="middle" style="fill:#f3a29b">LED12</text><text class="t-mb" x="254" y="224" text-anchor="end" style="fill:#fff">e·1</text><text class="t-m" x="254" y="235" text-anchor="end" style="fill:#f3a29b">LED13</text><text class="t-mb" x="254" y="138" text-anchor="end" style="fill:#fff">f·0</text><text class="t-m" x="254" y="149" text-anchor="end" style="fill:#f3a29b">LED14</text><text class="t-mb" x="300" y="181" text-anchor="middle" style="fill:#fff">g·3</text><text class="t-m" x="300" y="192" text-anchor="middle" style="fill:#f3a29b">LED15</text></g>
+  <text class="t-h mid" x="150" y="292" style="fill:#fff">Digit 1 · port 0</text>
+  <text class="t-h mid" x="300" y="292" style="fill:#fff">Digit 2 · port 1</text>
+</svg>
+      <figcaption><span class="fig-num">Figure 4.1</span> Segment letter · port bit. Both ports use the <b>same bit order</b>, which was chosen to make routing easier, so one 8-entry table serves both digits <span class="req">DSP v0.18</span>. The "decimal points" are really the unit indicators above the digits: a <code>.</code> in display text lights Hz (digit 1) or % (digit 2).</figcaption>
+    </figure>
+    <div class="c6 small">
+      <table class="zebra tight">
+        <thead><tr><th class="num">Bit</th><th>Seg</th><th>Digit 1: pin, LED</th><th>Digit 2: pin, LED</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0</td><td class="mono">f</td><td class="mono">P0_0 = 4, LED6</td><td class="mono">P1_0 = 13, LED14</td></tr>
+          <tr><td class="num">1</td><td class="mono">e</td><td class="mono">P0_1 = 5, LED5</td><td class="mono">P1_1 = 14, LED13</td></tr>
+          <tr><td class="num">2</td><td class="mono">a</td><td class="mono">P0_2 = 6, LED1</td><td class="mono">P1_2 = 15, LED9</td></tr>
+          <tr><td class="num">3</td><td class="mono">g</td><td class="mono">P0_3 = 7, LED7</td><td class="mono">P1_3 = 16, LED15</td></tr>
+          <tr><td class="num">4</td><td class="mono">d</td><td class="mono">P0_4 = 8, LED4</td><td class="mono">P1_4 = 17, LED12</td></tr>
+          <tr><td class="num">5</td><td class="mono">b</td><td class="mono">P0_5 = 9, LED2</td><td class="mono">P1_5 = 18, LED10</td></tr>
+          <tr><td class="num">6</td><td class="mono">c</td><td class="mono">P0_6 = 10, LED3</td><td class="mono">P1_6 = 19, LED11</td></tr>
+          <tr><td class="num">7</td><td class="mono">DP</td><td class="mono">P0_7 = 11, LED8 (Hz)</td><td class="mono">P1_7 = 20, LED16 (%)</td></tr>
+        </tbody>
+      </table>
+      <h3 style="margin-top:3.6mm">One segment</h3>
+<svg class="dg" viewBox="0 0 300 64">
+  <text class="t-m tv3" x="0" y="26">+3V3</text>
+  <path class="w v3" d="M24 30H36"/>
+  <use href="#res-h" x="50" y="30"/><path class="w" d="M64 30H76"/>
+  <use href="#led-v" transform="translate(88,30) rotate(-90)"/><path class="w" d="M100 30H170"/>
+  <text class="t-m mid" x="50" y="18">R10–R25</text><text class="t-s mid" x="50" y="46">820 Ω 0603</text>
+  <text class="t-m mid" x="88" y="50">LED1–16</text><text class="t-s mid" x="88" y="60">0402 red</text>
+  <text class="t-s" x="118" y="24">to Pxx</text>
+  <rect class="ic" x="170" y="12" width="120" height="38" rx="4"/>
+  <text class="t-h" x="178" y="28">U7 XL9555</text><text class="t-s" x="178" y="41">pin sinks, 0 = lit</text>
+</svg>
+      <p>About 1.8&nbsp;mA per lit segment. All 16 lit would draw about 28&nbsp;mA, over the 25&nbsp;mA display budget. Firmware therefore lights <b>no more than 14 segments</b> while ANC_EN is high, dropping the unit indicators first <span class="req">DSP-03</span>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ DISPLAY DRIVER -->
+<section class="page" data-ref>
+  <div class="body">
+    <div class="c12"><h2>Driving the display</h2></div>
+    <div class="c4 small stack">
+      <h3>XL9555 at 0x20</h3>
+      <p>U7 is a PCA9555-compatible 16-bit expander, with A0–A2 tied to GND and INT unconnected. A TI TCA9555PWR fits the same TSSOP-24 footprint and register map with no changes <span class="req">DSP-B1</span>. At power-up every pin is an input, so <b>all segments are off</b> until firmware configures the chip <span class="req">DSP-B3</span>.</p>
+      <table class="tight">
+        <thead><tr><th>Reg</th><th>Name</th><th>Firmware writes</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">0x00/01</td><td>Input P0/P1</td><td>not used</td></tr>
+          <tr><td class="mono">0x02/03</td><td>Output P0/P1</td><td><code>~d1, ~d2</code> on each change</td></tr>
+          <tr><td class="mono">0x04/05</td><td>Polarity</td><td><code>00 00</code> at init</td></tr>
+          <tr><td class="mono">0x06/07</td><td>Config</td><td><code>00 00</code> = all outputs</td></tr>
+        </tbody>
+      </table>
+      <p>Init order (<code>app/display.py</code>): output <code>FF FF</code> (all off), then polarity, then config. The pins come out of high-Z already driving "off".</p>
+      <h3>Bus rules</h3>
+      <ul>
+        <li>I²C1 at 400&nbsp;kHz, 4.7&nbsp;kΩ pull-ups (R6, R7), timeout on every transaction.</li>
+        <li>Write only when the content changes <span class="req">DSP-B5</span>.</li>
+        <li>On an error: 9 SCL pulses, STOP, re-create the bus, re-initialise the chip. After 3 consecutive failures, report <b>F4</b> and retry every 1&nbsp;s. The tree and USB keep running.</li>
+        <li>0x20 and 0x21 are reserved for the host. Accessory boards must not use them.</li>
+      </ul>
+    </div>
+    <div class="c4 small">
+      <h3>What the display shows <span class="req">DSP-05</span></h3>
+      <table class="tight zebra">
+        <thead><tr><th></th><th>Text</th><th>When</th></tr></thead>
+        <tbody>
+          <tr><td style="white-space:nowrap">{{seg:0x7F:7}}{{seg:0xFF:7}}</td><td class="mono">88.</td><td>Lamp test, first 1&nbsp;s after boot</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0xF7:7}}{{seg:0x60:7}}</td><td class="mono">0.1</td><td>Firmware version, next 1&nbsp;s (major.minor)</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0xF7:7}}{{seg:0x3E:7}}</td><td class="mono">0.2</td><td>Function 02, output running (Hz lit)</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0x77:7}}{{seg:0x3E:7}}</td><td class="mono">02</td><td>Function 02, output not running</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0x08:7}}{{seg:0x08:7}}</td><td class="mono">--</td><td>No accessory fitted (ID NONE)</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0x0F:7}}{{seg:0x60:7}}</td><td class="mono">F1</td><td>Active fault. Priority F1, F3, F5, F6, F4</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0x2F:7}}{{seg:0x17:7}}</td><td class="mono">PC</td><td>Live pixel mode (<code>PIX</code> commands)</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0x5B:7}}{{seg:0x5D:7}}</td><td class="mono">b5</td><td>1.5&nbsp;s after a brightness change (b1–b9; bF = 100&nbsp;%)</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0x5A:7}}{{seg:0x4A:7}}</td><td class="mono">on</td><td>1.5&nbsp;s after ANC on; <code>oF</code> after off</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="c4 small">
+      <h3>Glyph table <code>display.GLYPHS</code></h3>
+      <table class="tight">
+        <thead><tr><th></th><th>Char</th><th class="num">Mask</th><th class="num">Written</th><th></th><th>Char</th><th class="num">Mask</th><th class="num">Written</th></tr></thead>
+        <tbody>
+          <tr><td style="white-space:nowrap">{{seg:0x77:6}}</td><td class="mono">0</td><td class="num mono">0x77</td><td class="num mono">0x88</td><td>{{seg:0x6F:6}}</td><td class="mono">A</td><td class="num mono">0x6F</td><td class="num mono">0x90</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0x60:6}}</td><td class="mono">1</td><td class="num mono">0x60</td><td class="num mono">0x9F</td><td>{{seg:0x5B:6}}</td><td class="mono">b</td><td class="num mono">0x5B</td><td class="num mono">0xA4</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0x3E:6}}</td><td class="mono">2</td><td class="num mono">0x3E</td><td class="num mono">0xC1</td><td>{{seg:0x17:6}}</td><td class="mono">C</td><td class="num mono">0x17</td><td class="num mono">0xE8</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0x7C:6}}</td><td class="mono">3</td><td class="num mono">0x7C</td><td class="num mono">0x83</td><td>{{seg:0x7A:6}}</td><td class="mono">d</td><td class="num mono">0x7A</td><td class="num mono">0x85</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0x69:6}}</td><td class="mono">4</td><td class="num mono">0x69</td><td class="num mono">0x96</td><td>{{seg:0x1F:6}}</td><td class="mono">E</td><td class="num mono">0x1F</td><td class="num mono">0xE0</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0x5D:6}}</td><td class="mono">5</td><td class="num mono">0x5D</td><td class="num mono">0xA2</td><td>{{seg:0x0F:6}}</td><td class="mono">F</td><td class="num mono">0x0F</td><td class="num mono">0xF0</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0x5F:6}}</td><td class="mono">6</td><td class="num mono">0x5F</td><td class="num mono">0xA0</td><td>{{seg:0x6B:6}}</td><td class="mono">H</td><td class="num mono">0x6B</td><td class="num mono">0x94</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0x64:6}}</td><td class="mono">7</td><td class="num mono">0x64</td><td class="num mono">0x9B</td><td>{{seg:0x13:6}}</td><td class="mono">L</td><td class="num mono">0x13</td><td class="num mono">0xEC</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0x7F:6}}</td><td class="mono">8</td><td class="num mono">0x7F</td><td class="num mono">0x80</td><td>{{seg:0x4A:6}}</td><td class="mono">n</td><td class="num mono">0x4A</td><td class="num mono">0xB5</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0x7D:6}}</td><td class="mono">9</td><td class="num mono">0x7D</td><td class="num mono">0x82</td><td>{{seg:0x5A:6}}</td><td class="mono">o</td><td class="num mono">0x5A</td><td class="num mono">0xA5</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0x08:6}}</td><td class="mono">-</td><td class="num mono">0x08</td><td class="num mono">0xF7</td><td>{{seg:0x2F:6}}</td><td class="mono">P</td><td class="num mono">0x2F</td><td class="num mono">0xD0</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0x00:6}}</td><td class="mono">space</td><td class="num mono">0x00</td><td class="num mono">0xFF</td><td>{{seg:0x0A:6}}</td><td class="mono">r</td><td class="num mono">0x0A</td><td class="num mono">0xF5</td></tr>
+          <tr><td></td><td></td><td></td><td></td><td>{{seg:0x73:6}}</td><td class="mono">U</td><td class="num mono">0x73</td><td class="num mono">0x8C</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:1.4mm">Mask is active high in bit order f e a g d b c DP; Written is the inverted byte sent to the output register. A lower-case letter falls back to its upper-case glyph if there is one. Any other character is blank.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ KEYS -->
+<section class="page">
+  <div class="body">
+    <div class="c12"><h2>Keys: two buttons, one ADC pin <span class="req" style="font-size:7pt;vertical-align:middle">UI-02</span></h2></div>
+    <figure class="c4">
+<svg class="dg" viewBox="0 0 250 200">
+  <use href="#sup" x="60" y="22" style="color:var(--n-3v3)"/><text class="t-m tv3 mid" x="60" y="8">+3V3</text>
+  <path class="w" d="M60 22V30"/><use href="#res-v" x="60" y="44"/>
+  <text class="t-m" x="68" y="42">R26</text><text class="t-s" x="68" y="52">10 kΩ 1 %</text>
+  <path class="w" d="M60 58V80H230"/><use href="#jn" x="60" y="80"/><use href="#jn" x="120" y="80"/><use href="#jn" x="180" y="80"/>
+  <text class="t-mb tctl end" x="230" y="72">BTN_ADC → GP28</text>
+  <path class="w" d="M60 80V96"/><use href="#cap-v" x="60" y="106"/><use href="#gnd" x="60" y="116"/>
+  <text class="t-m" x="68" y="104">C7</text><text class="t-s" x="68" y="114">100 nF</text>
+  <path class="w" d="M120 80V96"/><use href="#res-v" x="120" y="110"/><path class="w" d="M120 124V132"/>
+  <text class="t-m" x="128" y="108">R27</text><text class="t-s" x="128" y="118">10 kΩ 1 %</text>
+  <use href="#sw-h" x="120" y="146" transform="rotate(90 120 146)"/><path class="w" d="M120 158V166"/><use href="#gnd" x="120" y="166"/>
+  <text class="t-mb" x="130" y="150">SW1</text><text class="t-s" x="130" y="160">BTN1</text>
+  <path class="w" d="M180 80V96"/><use href="#res-v" x="180" y="110"/><path class="w" d="M180 124V132"/>
+  <text class="t-m" x="188" y="108">R28</text><text class="t-s" x="188" y="118">4.7 kΩ 1 %</text>
+  <use href="#sw-h" x="180" y="146" transform="rotate(90 180 146)"/><path class="w" d="M180 158V166"/><use href="#gnd" x="180" y="166"/>
+  <text class="t-mb" x="190" y="150">SW2</text><text class="t-s" x="190" y="160">BTN2</text>
+</svg>
+      <figcaption><span class="fig-num">Figure 4.3</span> Sheet S6. The ADC pin's internal pulls are disabled. C7 filters the node, and firmware debounces it.</figcaption>
+    </figure>
+    <figure class="c8">
+<svg class="dg" viewBox="0 0 540 150">
+  <!-- 0..3.3 V over x 20..520 (151.5 px/V) -->
+  <rect x="20" y="40" width="140.9" height="36" rx="3" style="fill:#fde8e8"/>
+  <rect x="160.9" y="40" width="63.6" height="36" style="fill:#fff3e8"/>
+  <rect x="224.5" y="40" width="171.2" height="36" style="fill:#e8f0fd"/>
+  <rect x="395.7" y="40" width="124.3" height="36" rx="3" style="fill:var(--accent-wash)"/>
+  <g class="t-h mid" style="font-size:9px">
+    <text x="90" y="62">Both</text><text x="192" y="62">BTN2</text><text x="310" y="62">BTN1</text><text x="458" y="62">None</text>
+  </g>
+  <g style="stroke:var(--ink);stroke-width:2">
+    <line x1="141.2" y1="34" x2="141.2" y2="82"/><line x1="180.6" y1="34" x2="180.6" y2="82"/><line x1="270" y1="34" x2="270" y2="82"/><line x1="520" y1="34" x2="520" y2="82"/>
+  </g>
+  <g class="t-mb mid">
+    <text x="141.2" y="28">0.80 V</text><text x="180.6" y="18">1.06 V</text><text x="270" y="28">1.65 V</text><text x="512" y="28">3.30 V</text>
+  </g>
+  <g class="t-m mid tmut">
+    <text x="160.9" y="96">0.93</text><text x="224.5" y="96">1.35</text><text x="395.7" y="96">2.48</text>
+  </g>
+  <line x1="20" y1="84" x2="520" y2="84" style="stroke:var(--line);stroke-width:1"/>
+  <text class="t-s" x="20" y="96">0 V</text>
+  <text class="t-s" x="20" y="122">Bold marks: nominal voltage of each state. Shading: decode windows in <tspan class="t-m">buttons.decode()</tspan>.</text>
+  <text class="t-s" x="20" y="135">Closest pair, BTN2 and Both, is 0.26 V apart, well clear of 1 % resistor and ADC error.</text>
+</svg>
+    </figure>
+    <div class="c4 small stack">
+      <h3>Sampling and debounce <span class="req">UI-05</span></h3>
+      <p>The ADC is read every 10&nbsp;ms tick (100&nbsp;Hz) and decoded into NONE, BTN1, BTN2 or BOTH. A new state is accepted after <b>3 consecutive equal samples</b> (30&nbsp;ms).</p>
+      <p>As soon as both keys are seen together, a press becomes BOTH, whichever key went down first. Holding BOTH for more than 30&nbsp;s marks the input as stuck. It is then ignored until all keys are released <span class="req">FLT-04</span>.</p>
+    </div>
+    <div class="c4 small">
+      <h3>Key actions <span class="req">UI-03/04</span></h3>
+      <table class="tight zebra">
+        <thead><tr><th>Input</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>BTN1 short</td><td>Next function (wraps 12 → 1)</td></tr>
+          <tr><td>BTN2 short</td><td>Previous function</td></tr>
+          <tr><td>BTN2 long ≥ 1 s</td><td>Brightness step 10 → 25 → 50 → 75 → 100 → 10&nbsp;%</td></tr>
+          <tr><td>Both long ≥ 1 s</td><td>ANC output on / off</td></tr>
+          <tr><td>Any press with F1 latched or retrying</td><td>Clears F1 and retries; the press does nothing else</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:1.4mm">"Short" fires on release, unless a long-press event has already fired. "Long" fires once, while the key is still held.</p>
+    </div>
+    <div class="c4 small">
+      <h3>Settings persistence <span class="req">FW-02</span></h3>
+      <p>The function number and brightness are saved to <code>/settings.json</code> in flash, 10&nbsp;s after the last change. That limits flash wear when someone scrolls through functions. They are restored at the next boot.</p>
+      <div class="tip"><h4>Hardware view of the keys</h4>The real keys are XUNPU TS-1088 switches (2.0&nbsp;mm tall) in the right column of a 2 × 2 cluster on a 4.0&nbsp;mm pitch. The left column holds two dummy keys moulded into the cover, so the panel looks like a real drive's keypad.</div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,226 @@
+<!-- ============================================================ CH6 OPENER -->
+<section class="page opener" data-ch="6" data-ch-title="Firmware architecture" id="ch6">
+  <div class="side">
+    <div class="no">06</div>
+    <h1>Firmware architecture</h1>
+    <p>The controller runs plain <b style="color:#fff">MicroPython v1.29.0</b> on the official rp2 port, with no custom C modules. The application is written so that the same files run unchanged in three places: on the RP2040, on a PC for tests, and in a browser simulator.</p>
+    <p>That works because only a thin hardware abstraction layer (HAL) touches hardware. Everything above it is shared and testable.</p>
+    <nav class="toc-mini"></nav>
+  </div>
+  <div class="body">
+    <div class="c12"><h2>Layers</h2></div>
+    <figure class="c12">
+<svg class="dg" viewBox="0 0 640 260">
+  <rect class="blk-a" x="0" y="0" width="640" height="118" rx="8"/>
+  <text class="t-h" x="12" y="18">Application · app/ — identical on every platform</text>
+  <g class="t-s">
+    <rect class="ic" x="12" y="30" width="140" height="78" rx="6"/><text class="t-mb" x="22" y="46">controller.App</text><text x="22" y="60">tick(), keys, frames,</text><text x="22" y="71">display text, settings,</text><text x="22" y="82">CDC#2 command parser</text><text x="22" y="96" style="fill:var(--accent-ink)">the only entry point</text>
+    <rect class="ic" x="162" y="30" width="110" height="36" rx="6"/><text class="t-mb" x="170" y="45">anc.Anc</text><text x="170" y="58">state machine, P2</text>
+    <rect class="ic" x="162" y="72" width="110" height="36" rx="6"/><text class="t-mb" x="170" y="87">anc_id · boards</text><text x="170" y="100">ID decode, board table</text>
+    <rect class="ic" x="282" y="30" width="110" height="36" rx="6"/><text class="t-mb" x="290" y="45">effects</text><text x="290" y="58">12 lighting functions</text>
+    <rect class="ic" x="282" y="72" width="110" height="36" rx="6"/><text class="t-mb" x="290" y="87">power</text><text x="290" y="100">estimate + limiter</text>
+    <rect class="ic" x="402" y="30" width="110" height="36" rx="6"/><text class="t-mb" x="410" y="45">display</text><text x="410" y="58">XL9555 driver, glyphs</text>
+    <rect class="ic" x="402" y="72" width="110" height="36" rx="6"/><text class="t-mb" x="410" y="87">buttons</text><text x="410" y="100">ladder decode, events</text>
+    <rect class="ic" x="522" y="30" width="106" height="36" rx="6"/><text class="t-mb" x="530" y="45">faults</text><text x="530" y="58">register, events</text>
+    <rect class="ic" x="522" y="72" width="106" height="36" rx="6"/><text class="t-mb" x="530" y="87">board_constants</text><text x="530" y="100">shared with the sim</text>
+  </g>
+  <rect class="blk-d" x="0" y="128" width="640" height="34" rx="8"/>
+  <text class="t-h t-w" x="12" y="149">hal/api.py · class Hal</text>
+  <text class="t-s" x="190" y="149" style="fill:#a9b8b0">pins · ADC counts · I²C bytes · a GRB buffer · byte streams · ms clock · watchdog · settings</text>
+  <g class="t-s">
+    <rect class="ic-f" x="0" y="172" width="206" height="84" rx="8"/><text class="t-mb" x="12" y="190">hal/hal_rp2.py</text><text x="12" y="204">target: machine, rp2 PIO (WS2812,</text><text x="12" y="215">UART TX/RX), I2C1, ADC, WDT,</text><text x="12" y="226">usb.device CDC, /settings.json</text><text x="12" y="244" style="fill:var(--warn)">not yet run on hardware</text>
+    <rect class="ic-f" x="217" y="172" width="206" height="84" rx="8"/><text class="t-mb" x="229" y="190">hal/hal_sim.py</text><text x="229" y="204">PC: unix MicroPython or CPython.</text><text x="229" y="215">Models R29/R_ID, the key ladder,</text><text x="229" y="226">XL9555 registers, TPS2553 trip,</text><text x="229" y="237">buffers, WS2812 chain, virtual clock</text>
+    <rect class="ic-f" x="434" y="172" width="206" height="84" rx="8"/><text class="t-mb" x="446" y="190">simulator/hal_web.py</text><text x="446" y="204">browser: MicroPython webassembly.</text><text x="446" y="215">Reuses the hal_sim models; draws on</text><text x="446" y="226">the board renders; CDC console;</text><text x="446" y="237">optional WebSerial to real hardware</text>
+  </g>
+</svg>
+      <figcaption><span class="fig-num">Figure 6.1</span> Only <code>hal_*</code> modules may import <code>machine</code>, <code>rp2</code>, <code>neopixel</code>, <code>usb.device</code> or <code>js</code> <span class="req">SW-03</span>. Application modules receive the HAL object at start-up and never import a HAL themselves. The simulators model the <i>hardware</i>, not the application, so they exercise the same code paths as the board.</figcaption>
+    </figure>
+    <div class="c4 small"><h3>Status, 24 Nov 2026</h3><p>The application is complete for P1 and P2. <b>38 tests pass</b> on CPython, and the web simulator's <code>?selftest</code> passes its 12 checks. <code>hal_rp2</code>, <code>boot.py</code> and <code>main.py</code> are written and compile cleanly with <code>mpy-cross</code>. They are waiting for the boards for bring-up.</p></div>
+    <div class="c4 small"><h3>Rules that keep the three in step</h3><p>Same MicroPython version everywhere: change the target, unix and wasm builds together. Use only modules that exist on both rp2 and webassembly. Make no CPU timing assumptions: all timing comes from the HAL clock.</p></div>
+    <div class="c4 small"><h3>Dependencies</h3><p>MicroPython v1.29.0 rp2 firmware for the XIAO RP2040 (2&nbsp;MB flash), plus <code>usb-device-cdc</code> from micropython-lib, installed with <code>mpremote mip install usb-device-cdc</code>. That's all.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================ TICK MODEL -->
+<section class="page">
+  <div class="body">
+    <div class="c12"><h2>Scheduling: one cooperative tick <span class="req" style="font-size:7pt;vertical-align:middle">SW-06</span></h2></div>
+    <div class="c5 stack">
+      <p class="small">The platform calls <code>App.tick()</code> every 10&nbsp;ms. Application code never sleeps or blocks. Anything slower is done by comparing <code>hal.ticks_ms()</code> against a timestamp. On the target, <code>main.py</code> runs the loop under <code>asyncio</code> and resynchronises if a tick overruns.</p>
+<pre><span class="c"># main.py (target)</span>
+<span class="k">async def</span> <span class="n">run</span>():
+    hal = Rp2Hal(cdc=usbcdc.cdc, baud=K.P2_BAUD)
+    app = App(hal)
+    app.start()
+    due = time.ticks_ms()
+    <span class="k">while</span> <span class="k">True</span>:
+        app.tick()
+        due = time.ticks_add(due, K.TICK_MS)
+        wait = time.ticks_diff(due, time.ticks_ms())
+        <span class="k">if</span> wait &lt; <span class="s">0</span>:                     <span class="c"># overran: resync</span>
+            due, wait = time.ticks_ms(), <span class="s">0</span>
+        <span class="k">await</span> asyncio.sleep_ms(wait)
+
+<span class="k">try</span>:
+    asyncio.run(run())
+<span class="k">finally</span>:
+    Pin(<span class="s">1</span>, Pin.OUT, value=<span class="s">0</span>)   <span class="c"># ANC off on exit / Ctrl-C</span></pre>
+      <div class="note small"><h4>boot.py</h4>It runs before <code>main.py</code>. It drives GP1 (ANC_EN) low straight away, then imports <code>usbcdc</code>, which adds the second CDC interface to the USB descriptor. The descriptor can only be changed at boot, so CDC#2 must be set up here.</div>
+    </div>
+    <div class="c7 stack">
+      <h3>What one tick does, in order</h3>
+      <table class="zebra tight">
+        <thead><tr><th>#</th><th>Step</th><th>Rate</th><th>Code</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>During boot only: lamp test → version → <code>anc.power_up()</code>, watchdog start</td><td>once</td><td class="mono">_boot_tick</td></tr>
+          <tr><td>2</td><td>Feed the watchdog</td><td>10 ms</td><td class="mono">hal.wdt_feed</td></tr>
+          <tr><td>3</td><td>Sample the key ladder, debounce, act on events</td><td>10 ms</td><td class="mono">_buttons</td></tr>
+          <tr><td>4</td><td>ANC: FAULT_n check, ID poll, state machine, P2 serial</td><td>10 ms · ID 1 s</td><td class="mono">anc.tick</td></tr>
+          <tr><td>5</td><td>Render a frame, apply brightness and limit, send it to the PIO</td><td>20 ms</td><td class="mono">_frame</td></tr>
+          <tr><td>6</td><td>Save settings if they changed ≥ 10 s ago</td><td>on change</td><td class="mono">_settings</td></tr>
+          <tr><td>7</td><td>Read CDC#2 and run complete command lines</td><td>10 ms</td><td class="mono">_cdc</td></tr>
+          <tr><td>8</td><td>Choose the display text; write U7 if it changed</td><td>10 ms</td><td class="mono">_update_display</td></tr>
+          <tr><td>9</td><td>Send queued <code>ANC RX</code> lines and <code>FAULT</code> events to CDC#2</td><td>10 ms</td><td class="mono">tick</td></tr>
+        </tbody>
+      </table>
+      <h3 style="margin-top:3mm">Repository map</h3>
+      <table class="tight">
+        <tbody>
+          <tr><td class="mono">firmware/firmware_spec.md</td><td>Requirements SW-01…08, pin map, interfaces, faults</td></tr>
+          <tr><td class="mono">firmware/application/boot.py, main.py</td><td>Target entry points</td></tr>
+          <tr><td class="mono">…/application/usbcdc.py</td><td>The CDC#2 interface object (<code>usb-device-cdc</code>, timeout 0)</td></tr>
+          <tr><td class="mono">…/application/board_constants.py</td><td>Every electrical and timing constant (page {{page:constants}})</td></tr>
+          <tr><td class="mono">…/application/app/*.py</td><td>Application modules</td></tr>
+          <tr><td class="mono">…/application/hal/*.py</td><td>HAL interface and the target and PC implementations</td></tr>
+          <tr><td class="mono">…/application/tests/</td><td><code>run.py</code>: unit and scenario tests, 38 cases</td></tr>
+          <tr><td class="mono">…/application/run_sim.py</td><td>Terminal simulator with bench commands</td></tr>
+          <tr><td class="mono">firmware/simulator/</td><td>Web simulator: <code>index.html</code>, <code>hal_web.py</code>, assets, tools</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ HAL API -->
+<section class="page" data-ref>
+  <div class="body">
+    <div class="c12"><h2>HAL reference: <code style="font-size:13pt">hal/api.py</code></h2>
+      <p class="small muted" style="margin:0">Every HAL implements this method set. Rules: analogue values are raw <code>read_u16()</code> counts (0–65535). Stream reads return <code>bytes</code> or <code>None</code> and never block. I²C methods raise <code>OSError</code> on NACK, timeout or bus error.</p></div>
+    <div class="c6">
+      <table class="zebra tight">
+        <thead><tr><th>Method</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td colspan="2"><b>Clock</b></td></tr>
+          <tr><td class="mono">ticks_ms()</td><td>Monotonic milliseconds (wraps)</td></tr>
+          <tr><td class="mono">ticks_diff(a, b)</td><td><i>a − b</i>, wrap-safe. Always use this, never plain subtraction</td></tr>
+          <tr><td colspan="2"><b>ANC power</b></td></tr>
+          <tr><td class="mono">anc_en(on)</td><td>Drive ANC_EN (GP1): switch EN, DATA buffer OE and I²C buffer EN together</td></tr>
+          <tr><td class="mono">fault_n()</td><td>Read ANC_FAULT_n (GP26): 0 = overcurrent</td></tr>
+          <tr><td colspan="2"><b>Analogue</b></td></tr>
+          <tr><td class="mono">adc_id()</td><td>ANC_ID, GP27 / ADC1</td></tr>
+          <tr><td class="mono">adc_buttons()</td><td>Key ladder, GP28 / ADC2</td></tr>
+          <tr><td class="mono">adc_aux4()</td><td>AUX4, GP29 / ADC3 (P3 analogue input)</td></tr>
+          <tr><td colspan="2"><b>I²C1</b>: the host bus, plus the board side through U6 while ANC_EN is high</td></tr>
+          <tr><td class="mono">i2c</td><td>Object with <code>writeto_mem(addr, reg, buf)</code>, <code>readfrom_mem(addr, reg, n)</code>, <code>scan()</code></td></tr>
+          <tr><td class="mono">i2c_recover()</td><td>9 SCL pulses + STOP, then re-create the bus</td></tr>
+          <tr><td class="mono">i2c_lines_high()</td><td>True if SDA and SCL both read high (bus not held)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="c6">
+      <table class="zebra tight">
+        <thead><tr><th>Method</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td colspan="2"><b>DATA</b> (GP0)</td></tr>
+          <tr><td class="mono">data_mode(mode)</td><td><code>DATA_OFF</code> input + pull-down · <code>DATA_LOW</code> output low · <code>DATA_WS2812</code> PIO SM0 · <code>DATA_UART</code> PIO SM1 TX · <code>DATA_GPIO</code></td></tr>
+          <tr><td class="mono">data_write(grb)</td><td>WS2812 mode: send a GRB byte buffer (3 bytes per LED)</td></tr>
+          <tr><td class="mono">data_level(v)</td><td>GPIO mode: set the DATA level</td></tr>
+          <tr><td colspan="2"><b>AUX1–4</b> (index 1…4)</td></tr>
+          <tr><td class="mono">aux_mode(n, mode)</td><td><code>AUX_IN_PD</code> (default) · <code>AUX_IN</code> · <code>AUX_OUT</code> · <code>AUX_UART_RX</code> (AUX1, PIO SM2) · <code>AUX_SPI</code></td></tr>
+          <tr><td class="mono">aux_value(n, v=None)</td><td>Read the pin, or set it when <code>v</code> is given</td></tr>
+          <tr><td colspan="2"><b>P2 serial</b>: DATA = TX, AUX1 = RX, 115200 8N1</td></tr>
+          <tr><td class="mono">p2_write(data)</td><td>Queue bytes on the PIO TX</td></tr>
+          <tr><td class="mono">p2_read()</td><td>Received bytes, or None (256-byte buffer)</td></tr>
+          <tr><td colspan="2"><b>USB CDC#2</b></td></tr>
+          <tr><td class="mono">cdc_read()</td><td>Received bytes, or None. Never blocks</td></tr>
+          <tr><td class="mono">cdc_write(data)</td><td>Write; dropped silently if the port is not open</td></tr>
+          <tr><td colspan="2"><b>System</b></td></tr>
+          <tr><td class="mono">wdt_start(ms) / wdt_feed()</td><td>Hardware watchdog (<code>WDT_MS</code> = 2000)</td></tr>
+          <tr><td class="mono">settings_load() / settings_save(d)</td><td>Persisted dict (<code>/settings.json</code> on target)</td></tr>
+          <tr><td class="mono">onboard_leds_off()</td><td>XIAO RGB and NeoPixel off</td></tr>
+          <tr><td class="mono">reset()</td><td><code>machine.reset()</code></td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" style="margin-top:1.4mm">PIO state machines: 0 = WS2812 at 8&nbsp;MHz (10 cycles per bit = 800&nbsp;kHz), 1 = UART TX, 2 = UART RX with IRQ. A new board driver that needs PIO should start at SM3.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CONSTANTS -->
+<section class="page" data-ref id="constants">
+  <div class="body">
+    <div class="c12"><h2>Constants reference: <code style="font-size:13pt">board_constants.py</code></h2>
+      <p class="small muted" style="margin:0">Shared by the application and the simulators, so a measured value changed here changes everywhere. Values marked TBC are to be measured at bring-up.</p></div>
+    <div class="c4">
+      <table class="zebra tight">
+        <thead><tr><th>Name</th><th class="num">Value</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">VERSION</td><td class="num mono">'0.1.0'</td><td>Shown at boot, <code>VER?</code></td></tr>
+          <tr><td class="mono">ADC_FULL</td><td class="num mono">65535</td><td>read_u16 full scale</td></tr>
+          <tr><td class="mono">VREF</td><td class="num mono">3.3</td><td>V</td></tr>
+          <tr><td class="mono">R_ID_PULLUP</td><td class="num mono">10000</td><td>R29, Ω</td></tr>
+          <tr><td class="mono">ID_SAMPLES</td><td class="num mono">8</td><td>ADC averaging</td></tr>
+          <tr><td class="mono">ID_POLL_MS</td><td class="num mono">1000</td><td>ID re-read while running</td></tr>
+          <tr><td class="mono">ID_SETTLE_MS</td><td class="num mono">2000</td><td>F3 clears after stable ID</td></tr>
+          <tr><td class="mono">R_BTN_PULLUP</td><td class="num mono">10000</td><td>R26</td></tr>
+          <tr><td class="mono">R_BTN1 / R_BTN2</td><td class="num mono">10000 / 4700</td><td>R27 / R28</td></tr>
+          <tr><td class="mono">BTN_DEBOUNCE</td><td class="num mono">3</td><td>equal samples</td></tr>
+          <tr><td class="mono">BTN_LONG_MS</td><td class="num mono">1000</td><td>long-press time</td></tr>
+          <tr><td class="mono">BTN_STUCK_MS</td><td class="num mono">30000</td><td>FLT-04</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="c4">
+      <table class="zebra tight">
+        <thead><tr><th>Name</th><th class="num">Value</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">I2C_FREQ</td><td class="num mono">400000</td><td>Hz</td></tr>
+          <tr><td class="mono">XL9555_ADDR</td><td class="num mono">0x20</td><td>U7</td></tr>
+          <tr><td class="mono">HOST_RESERVED</td><td class="num mono">(0x20, 0x21)</td><td>hidden from scans</td></tr>
+          <tr><td class="mono">ANC_LIMIT_MA</td><td class="num mono">300</td><td>firmware limit</td></tr>
+          <tr><td class="mono">TRIP_MA_MIN/NOM/MAX</td><td class="num mono">330/370/420</td><td>TPS2553 window</td></tr>
+          <tr><td class="mono">F1_RETRIES</td><td class="num mono">3</td><td>auto retries</td></tr>
+          <tr><td class="mono">F1_RETRY_MS</td><td class="num mono">2000</td><td>retry interval</td></tr>
+          <tr><td class="mono">F1_CLEAR_MS</td><td class="num mono">5000</td><td>clean run to clear F1</td></tr>
+          <tr><td class="mono">DATA_HOLD_MS</td><td class="num mono">10</td><td>IF-E13</td></tr>
+          <tr><td class="mono">LED_MA_PER_CH</td><td class="num mono">12.0</td><td>mA per channel at 255 · <b>TBC</b></td></tr>
+          <tr><td class="mono">LED_IDLE_MA</td><td class="num mono">0.7</td><td>mA per dark LED · <b>TBC</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="c4">
+      <table class="zebra tight">
+        <thead><tr><th>Name</th><th class="num">Value</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">DISPLAY_MAX_SEGMENTS</td><td class="num mono">14</td><td>while ANC_EN high</td></tr>
+          <tr><td class="mono">DISPLAY_FAIL_LIMIT</td><td class="num mono">3</td><td>failures before F4</td></tr>
+          <tr><td class="mono">DISPLAY_RETRY_MS</td><td class="num mono">1000</td><td>retry after F4</td></tr>
+          <tr><td class="mono">P2_BAUD</td><td class="num mono">115200</td><td>8N1</td></tr>
+          <tr><td class="mono">P2_PING_DELAY_MS</td><td class="num mono">500</td><td>after RUN</td></tr>
+          <tr><td class="mono">P2_PONG_TIMEOUT_MS</td><td class="num mono">1000</td><td>then F5</td></tr>
+          <tr><td class="mono">TICK_MS</td><td class="num mono">10</td><td>main tick</td></tr>
+          <tr><td class="mono">FRAME_MS</td><td class="num mono">20</td><td>50 fps</td></tr>
+          <tr><td class="mono">WDT_MS</td><td class="num mono">2000</td><td>watchdog</td></tr>
+          <tr><td class="mono">SETTINGS_DELAY_MS</td><td class="num mono">10000</td><td>flash rate limit</td></tr>
+          <tr><td class="mono">BOOT_LAMP_MS</td><td class="num mono">1000</td><td>"88."</td></tr>
+          <tr><td class="mono">BOOT_VERSION_MS</td><td class="num mono">1000</td><td>version</td></tr>
+          <tr><td class="mono">MESSAGE_MS</td><td class="num mono">1500</td><td>b5 / on / oF</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="c12 two-col small" style="margin-top:2mm">
+      <div class="ref"><h4>Fault codes</h4>F1 overcurrent · F3 ID invalid, unknown or changed · F4 display I²C · F5 P2 handshake · F6 board-side I²C. F2 is not assigned. When several are active, the display shows the first in the order F1, F3, F5, F6, F4. <code>STAT?</code> lists them all.</div>
+      <div class="ref"><h4>After bring-up</h4>Measure the per-LED current and the ID and key ADC readings. Write the results here, then re-run <code>tests/run.py</code> and the simulator so the models match the hardware (simulator plan, phase 5).</div>
+    </div>
+  </div>
+</section>

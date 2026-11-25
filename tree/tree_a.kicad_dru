@@ -1,0 +1,7 @@
+(version 1)
+
+# JP1 board-to-board joint pads sit 0.4 mm from the edge on purpose (solder fillet to tree B).
+# JLCPCB routed-edge copper clearance minimum is 0.2 mm; hold these to 0.3 mm for margin.
+(rule "JP1 joint pads edge clearance"
+	(constraint edge_clearance (min 0.3mm))
+	(condition "A.memberOfFootprint('JP1') || B.memberOfFootprint('JP1')"))

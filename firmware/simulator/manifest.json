@@ -1,0 +1,19 @@
+{
+ "files": [
+  "board_constants.py",
+  "run_sim.py",
+  "app/__init__.py",
+  "app/anc.py",
+  "app/anc_id.py",
+  "app/boards.py",
+  "app/buttons.py",
+  "app/controller.py",
+  "app/display.py",
+  "app/effects.py",
+  "app/faults.py",
+  "app/power.py",
+  "hal/__init__.py",
+  "hal/api.py",
+  "hal/hal_sim.py"
+ ]
+}

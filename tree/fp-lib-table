@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "tree")(type "KiCad")(uri "${KIPRJMOD}/tree.pretty")(options "")(descr "S100-Mini tree footprints"))
+  (lib (name "controller")(type "KiCad")(uri "${KIPRJMOD}/../controller/controller.pretty")(options "")(descr ""))
+)

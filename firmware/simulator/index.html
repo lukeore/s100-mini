@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S100 Tree Simulator</title>
+<link rel="stylesheet" href="sim.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>S100 Tree Simulator</h1>
+    <span class="sub">Unchanged <code>application/</code> code on MicroPython <span id="mpver">1.29.0</span> (WebAssembly)</span>
+  </div>
+  <div class="chips" id="chips">
+    <span class="chip" id="chip-en"><i></i>ANC_EN</span>
+    <span class="chip" id="chip-5v"><i></i>ANC_5V</span>
+    <span class="chip" id="chip-fault"><i></i>FAULT_n</span>
+    <span class="chip plain" id="chip-state">–</span>
+    <span class="chip plain mono" id="chip-time">0.0 s</span>
+  </div>
+  <div class="run">
+    <label>Speed
+      <select id="speed">
+        <option value="0.25">0.25×</option><option value="1" selected>1×</option>
+        <option value="2">2×</option><option value="5">5×</option>
+      </select>
+    </label>
+    <button id="pause" class="btn">Pause</button>
+    <button id="cycle" class="btn" title="Unplug and replug USB">Power cycle</button>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="card" id="ctl-card">
+    <h2>Controller <small>LO-002</small></h2>
+    <div class="seg-wrap">
+      <svg id="seg" viewBox="0 0 240 150" aria-label="Display"></svg>
+    </div>
+    <div class="keys">
+      <button class="key" data-btn="1"><b>BTN1</b><span>next · <kbd>1</kbd></span></button>
+      <button class="key" data-btn="2"><b>BTN2</b><span>prev / hold: bright · <kbd>2</kbd></span></button>
+      <button class="key" data-btn="3"><b>Both</b><span>hold: ANC on/off · <kbd>3</kbd></span></button>
+    </div>
+    <p class="hint">Hold a button for 1 s for a long press. You can also press SW1/SW2 on the board.</p>
+    <div class="board" id="controller"></div>
+  </section>
+
+  <section class="card" id="tree-card">
+    <h2>Tree <small>LO-003 / LO-004</small>
+      <span class="tabs" role="tablist">
+        <button class="tab on" data-face="front">Front</button>
+        <button class="tab" data-face="back">Back</button>
+      </span>
+    </h2>
+    <div class="tree" id="tree"></div>
+    <p class="hint" id="fn-line">–</p>
+  </section>
+
+  <section class="card" id="side-card">
+    <h2>Bench</h2>
+    <div class="field">
+      <label for="board">Ancillary board</label>
+      <select id="board">
+        <option value="tree">Tree v1 (ID1, 1.10 kΩ)</option>
+        <option value="none">Nothing plugged in</option>
+        <option value="dev">DEV board (90.9 kΩ)</option>
+        <option value="reserved">Unknown board (ID2)</option>
+        <option value="short">Shorted ID line</option>
+      </select>
+    </div>
+    <fieldset>
+      <legend>Fault injection</legend>
+      <label class="tog"><input type="checkbox" id="f-oc"> Overcurrent on ANC_5V (+500 mA)</label>
+      <label class="tog"><input type="checkbox" id="f-disp"> Display I²C fails (XL9555)</label>
+      <label class="tog"><input type="checkbox" id="f-stuck"> Board holds I²C SDA low</label>
+      <label class="tog"><input type="checkbox" id="f-pong" checked> DEV board answers PING (P2)</label>
+      <label class="range">Trip current <output id="trip-v">370 mA</output>
+        <input type="range" id="trip" min="330" max="420" step="5" value="370"></label>
+    </fieldset>
+    <dl class="readout" id="readout"></dl>
+    <div class="meter"><div class="bar" id="ma-bar"></div><span class="lim" title="Firmware limit 300 mA"></span></div>
+    <p class="hint mono" id="ma-line">–</p>
+    <div class="meter"><div class="bar" id="usb-bar"></div><span class="lim" style="left:80%" title="USB budget 480 mA"></span></div>
+    <p class="hint mono" id="usb-line">–</p>
+  </section>
+
+  <section class="card wide" id="con-card">
+    <h2>CDC#2 console
+      <span class="target">
+        <label><input type="radio" name="tgt" value="sim" checked> Simulator</label>
+        <label><input type="radio" name="tgt" value="dev" id="tgt-dev" disabled> Device</label>
+        <button class="btn small" id="connect" title="WebSerial: connect to the real board's CDC#2 port">Connect device…</button>
+      </span>
+    </h2>
+    <pre id="log" aria-live="polite"></pre>
+    <form id="cmdform" autocomplete="off">
+      <input id="cmd" placeholder="STAT?  ·  FN 4  ·  BRI 80  ·  PIX 16 255 0 0  ·  ANC OFF  ·  HELP?" spellcheck="false">
+      <button class="btn" type="submit">Send</button>
+    </form>
+    <div class="quick">
+      <button class="btn small" data-cmd="STAT?">STAT?</button>
+      <button class="btn small" data-cmd="VER?">VER?</button>
+      <button class="btn small" data-cmd="FNS?">FNS?</button>
+      <button class="btn small" data-cmd="HELP?">HELP?</button>
+      <button class="btn small" data-cmd="ANC PROFILE 2">ANC PROFILE 2</button>
+      <button class="btn small" data-cmd="ANC I2C SCAN">ANC I2C SCAN</button>
+    </div>
+  </section>
+</main>
+
+<div id="loading"><div><b>Loading MicroPython…</b><p id="load-msg"></p></div></div>
+<script type="module" src="sim.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!-- ============================================================ APPENDIX A -->
+<section class="page" data-ch="A" data-ch-title="Mechanical reference" data-ref id="appA">
+  <div class="body">
+    <div class="c12"><h2>Appendix A · Controller mechanical data for the enclosure</h2>
+      <p class="small muted" style="margin:0">Source: <code>controller/controller.kicad_pcb</code> via <code>doc/enclosurenotes.md</code>. <b>Board coordinates:</b> origin at the top-left of the outline's bounding box, seen from side 1. +x right, +y down towards J1, mm. Add (100.425, 96.3) to get KiCad absolute coordinates. Z = 0 is the top copper; the bottom surface is at Z = −1.6.</p></div>
+    <figure class="c3">
+<svg class="dg" viewBox="0 0 150 330">
+  <g transform="translate(20,14) scale(3.6)">
+    <path d="M1.5 0H28.5A1.5 1.5 0 0 1 30 1.5V61.2H28.5V63.7H30V68.5A1.5 1.5 0 0 1 28.5 70H1.5A1.5 1.5 0 0 1 0 68.5V1.5A1.5 1.5 0 0 1 1.5 0Z" style="fill:#e7f2ea;stroke:#0d5c35;stroke-width:.3"/>
+    <circle cx="4.575" cy="2.7" r="1.25" style="fill:#fff;stroke:#111a1e;stroke-width:.2"/>
+    <circle cx="26.175" cy="12.2" r="1.25" style="fill:#fff;stroke:#111a1e;stroke-width:.2"/>
+    <rect x="8" y="68.4" width="16.2" height="1.7" style="fill:#33414a"/>
+    <rect x="9" y="70.1" width="14" height="4.2" style="fill:#d9b44a;opacity:.7"/>
+    <rect x="-0.34" y="37.15" width="21.09" height="17.9" style="fill:none;stroke:#2f6fe4;stroke-width:.25;stroke-dasharray:.8 .5"/>
+    <rect x="-0.6" y="42.6" width="1.2" height="7" style="fill:#9aa6ad"/>
+    <g fill="#ff3b30"><circle cx="13.305" cy="6.87" r=".35"/><circle cx="18.105" cy="6.87" r=".35"/><circle cx="7.105" cy="2.67" r=".35"/><circle cx="19.105" cy="2.67" r=".35"/></g>
+    <rect x="25.1" y="3.4" width="2.9" height="2.9" style="fill:#c7ccd0"/><rect x="25.1" y="7.4" width="2.9" height="2.9" style="fill:#c7ccd0"/>
+  </g>
+  <g class="t-s" style="font-size:7px">
+    <text x="20" y="10">0,0</text><text class="end" x="128" y="10">30</text>
+    <text x="46" y="30">H1</text><text x="96" y="68">H2</text>
+    <text x="34" y="200" style="fill:var(--n-data)">U1 (side 2)</text>
+    <text x="0" y="178">USB</text>
+    <text x="128" y="244">notch</text>
+    <text x="52" y="300">J1 pins → y 74.3</text>
+  </g>
+</svg>
+    </figure>
+    <div class="c5 small stack">
+      <h3>Outline and locating features</h3>
+      <table class="tight zebra">
+        <tbody>
+          <tr><td>Size</td><td>30.0 × 70.0 × 1.6 mm FR-4; corners R1.5. Pocket corners up to R1.5 clear it</td></tr>
+          <tr><td>Locator notch</td><td>Right edge, x 28.5 → 30.0 (1.5 deep), y 61.2 → 63.7 (2.5 tall), R0.5 corners. Rib on the enclosure 2.1–2.2 (y) × 1.3 (x), about 0.15 clearance per side. It takes the J1 insertion force, which acts along y</td></tr>
+          <tr><td>H1</td><td>Ø2.5 NPTH at (4.575, 2.700): mask/diffuser peg</td></tr>
+          <tr><td>H2</td><td>Ø2.5 NPTH at (26.175, 12.200)</td></tr>
+          <tr><td>H1–H2 spacing</td><td>21.600 × 9.500 = 23.597 mm. Hold it exactly; take up tolerance in the peg (≈ 2.2 mm, step to 2.3 if loose)</td></tr>
+          <tr><td>USB-C</td><td>Left edge, centred at y ≈ 46.1; the face stands about 0.3 proud of the edge</td></tr>
+          <tr><td>J1</td><td>Body x 8.0 → 24.2, y 68.4 → 70.1, about 4.0 tall; pins overhang to y ≈ 74.3</td></tr>
+        </tbody>
+      </table>
+      <h3>Heights</h3>
+      <table class="tight zebra">
+        <thead><tr><th>Part</th><th>Height</th><th>Where</th></tr></thead>
+        <tbody>
+          <tr><td>J1 header</td><td>≈ 4.0 above</td><td>bottom edge</td></tr>
+          <tr><td>SW1, SW2</td><td>2.0 above</td><td>(26.575, 4.870), (26.575, 8.870)</td></tr>
+          <tr><td>U7, U6, SOT-23s</td><td>≤ 1.45 above</td><td>y 18–26 and 50–63</td></tr>
+          <tr><td>0603 passives</td><td>≤ 0.9 above</td><td>throughout</td></tr>
+          <tr><td>Display LEDs</td><td>0.45 above</td><td>display area</td></tr>
+          <tr><td>U1 XIAO + USB-C</td><td>≈ 4.5 below</td><td>x −0.34 → 20.75, y 37.15 → 55.05</td></tr>
+          <tr><td>J1 pins</td><td>≈ 1.2 below</td><td>y 65–67, x 9–23</td></tr>
+          <tr><td>TP1–TP4</td><td>flat, below</td><td>(4.6 / 8.6 / 12.6 / 16.6, 31.7)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="c4 small stack">
+      <h3>Display LED centres (segment mask)</h3>
+      <table class="tight zebra">
+        <thead><tr><th>Seg</th><th>Digit 1</th><th>Digit 2</th></tr></thead>
+        <tbody>
+          <tr><td>a</td><td class="mono">LED1 13.305, 4.070</td><td class="mono">LED9 18.105, 4.070</td></tr>
+          <tr><td>b</td><td class="mono">LED2 14.905, 5.470</td><td class="mono">LED10 19.705, 5.470</td></tr>
+          <tr><td>c</td><td class="mono">LED3 14.905, 8.270</td><td class="mono">LED11 19.705, 8.270</td></tr>
+          <tr><td>d</td><td class="mono">LED4 13.305, 9.670</td><td class="mono">LED12 18.105, 9.670</td></tr>
+          <tr><td>e</td><td class="mono">LED5 11.705, 8.270</td><td class="mono">LED13 16.505, 8.270</td></tr>
+          <tr><td>f</td><td class="mono">LED6 11.705, 5.470</td><td class="mono">LED14 16.505, 5.470</td></tr>
+          <tr><td>g</td><td class="mono">LED7 13.305, 6.870</td><td class="mono">LED15 18.105, 6.870</td></tr>
+          <tr><td>unit</td><td class="mono">LED8 7.105, 2.670 Hz</td><td class="mono">LED16 19.105, 2.670 %</td></tr>
+        </tbody>
+      </table>
+      <p>Segment centres are 3.2&nbsp;mm apart left to right and 5.6&nbsp;mm top to bottom; the digit pitch is 4.8&nbsp;mm. Horizontal segments (a, d, g) have the LED's long axis along x. The 12&nbsp;mm between LED8 and LED16 leaves room for an "Hz V A rpm %" legend.</p>
+      <h3>Tolerances (JLC standard)</h3>
+      <p>Outline ±0.2, so make the pocket about 30.6 × 70.6. Thickness ±10&nbsp;% (1.44–1.76), so clamp with a crush rib, not a fixed slot. NPTH Ø ±0.1–0.2. Locate the mask on H1/H2, not on the edge: the drilled holes register to the LEDs better.</p>
+      <p class="muted">Export: <code>kicad-cli pcb export dxf --layers Edge.Cuts,User.Comments,F.Fab …</code>; for 3D, use the STEP files beside each PCB.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ APPENDIX B: SCHEMATICS -->
+<section class="page sheet" data-ch="B" data-ch-title="Schematics" id="appB">
+  <div class="lbl"><h2>Appendix B · Controller LO-002 · top sheet</h2></div>
+  <div class="sch"><img src="img/sch/controller.svg" alt=""></div>
+</section>
+<section class="page sheet"><div class="lbl"><h2 data-notoc>S1 · MCU</h2></div><div class="sch"><img src="img/sch/controller-S1_MCU.svg" alt=""></div></section>
+<section class="page sheet"><div class="lbl"><h2 data-notoc>S2 · ANC power</h2></div><div class="sch"><img src="img/sch/controller-S2_ANC_POWER.svg" alt=""></div></section>
+<section class="page sheet"><div class="lbl"><h2 data-notoc>S3 · ANC data buffer</h2></div><div class="sch"><img src="img/sch/controller-S3_ANC_DATA_BUFFER.svg" alt=""></div></section>
+<section class="page sheet"><div class="lbl"><h2 data-notoc>S4 · I²C buffer</h2></div><div class="sch"><img src="img/sch/controller-S4_I2C_BUFFER.svg" alt=""></div></section>
+<section class="page sheet"><div class="lbl"><h2 data-notoc>S5 · Display</h2></div><div class="sch"><img src="img/sch/controller-S5_DISPLAY.svg" alt=""></div></section>
+<section class="page sheet"><div class="lbl"><h2 data-notoc>S6 · Buttons</h2></div><div class="sch"><img src="img/sch/controller-S6_BUTTONS.svg" alt=""></div></section>
+<section class="page sheet"><div class="lbl"><h2 data-notoc>S7 · ANC connector</h2></div><div class="sch"><img src="img/sch/controller-S7_ANC_CONNECTOR.svg" alt=""></div></section>
+<section class="page sheet"><div class="lbl"><h2>Baseplate LO-005</h2></div><div class="sch"><img src="img/sch/plate.svg" alt=""></div></section>
+<section class="page sheet"><div class="lbl"><h2>Tree A LO-003</h2></div><div class="sch"><img src="img/sch/tree_a.svg" alt=""></div></section>
+<section class="page sheet"><div class="lbl"><h2>Tree B LO-004</h2></div><div class="sch"><img src="img/sch/tree_b.svg" alt=""></div></section>

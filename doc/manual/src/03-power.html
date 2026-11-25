@@ -1,0 +1,300 @@
+<!-- ============================================================ CH3 OPENER -->
+<section class="page opener" data-ch="3" data-ch-title="Power &amp; protection" id="ch3">
+  <div class="side">
+    <div class="no">03</div>
+    <h1>Power &amp; protection</h1>
+    <p>The whole system runs from one USB 2.0 port. It must never draw more than <b style="color:#fff">480&nbsp;mA</b>, even with a shorted accessory <span class="req" style="background:#22302a;color:#6ee7a8">PWR-02</span>.</p>
+    <p>That is enforced in two layers. A hardware current limit on the accessory supply catches faults. A firmware limiter scales every LED frame so that normal use never reaches the hardware limit.</p>
+    <nav class="toc-mini"></nav>
+  </div>
+  <div class="body">
+    <div class="c12"><h2>Power tree and budget</h2></div>
+    <figure class="c12">
+<svg class="dg" viewBox="0 0 640 230">
+  <!-- USB -->
+  <rect class="blk-d" x="0" y="70" width="78" height="56" rx="6"/>
+  <text class="t-h t-w" x="10" y="92">USB-C</text><text class="t-s" x="10" y="106" style="fill:#a9b8b0">5 V, 500 mA port</text>
+  <path class="w v5" d="M78 98H130" style="stroke-width:3"/>
+  <text class="t-m tv5" x="84" y="91">VBUS</text>
+  <!-- XIAO -->
+  <rect class="ic-f" x="130" y="12" width="120" height="66" rx="6"/>
+  <text class="t-h" x="140" y="31">XIAO module LDO</text><text class="t-s" x="140" y="45">Seeed gives no 3V3 rating;</text><text class="t-s" x="140" y="56">≈ 80 mA worst case here</text>
+  <path class="w v5" d="M110 98V45H130"/><use href="#jn" x="110" y="98" style="color:var(--n-5v)"/>
+  <path class="w v3" d="M250 45H290" style="stroke-width:2"/>
+  <text class="t-m tv3" x="256" y="38">+3V3</text>
+  <rect class="blk" x="290" y="10" width="150" height="70" rx="6"/>
+  <text class="t-s" x="300" y="26">RP2040 + flash ··· 35 mA</text>
+  <text class="t-s" x="300" y="40">display U7 + 16 LEDs ··· ≤ 25 mA</text>
+  <text class="t-s" x="300" y="54">U6, pull-ups, ladder ··· ≈ 7 mA</text>
+  <text class="t-s" x="300" y="68">ID, FAULT pull-ups ··· &lt; 1 mA</text>
+  <!-- U2 -->
+  <path class="w v5" d="M130 98H180" style="stroke-width:3"/>
+  <rect class="ic" x="180" y="84" width="96" height="62" rx="6" style="stroke:var(--n-5v);stroke-width:1.8"/>
+  <text class="t-h" x="190" y="102">U2 TPS2553</text><text class="t-s" x="190" y="115">limit 330–420 mA</text><text class="t-s" x="190" y="127">EN = ANC_EN</text><text class="t-s" x="190" y="139">FAULT_n → GP26</text>
+  <path class="w v5" d="M276 98H470" style="stroke-width:3"/>
+  <text class="t-m tv5" x="300" y="94">ANC_5V</text>
+  <path class="w v5" d="M330 98V160H350"/><use href="#jn" x="330" y="98" style="color:var(--n-5v)"/>
+  <rect class="ic-f" x="350" y="146" width="90" height="40" rx="6"/>
+  <text class="t-h" x="360" y="163">U4 XC6206</text><text class="t-s" x="360" y="176">3.3 V LDO</text>
+  <path class="w v3" d="M440 166H470"/>
+  <text class="t-m tv3" x="444" y="160">ANC_3V3</text>
+  <!-- S5 / S3 -->
+  <path class="w v5" d="M150 98V180H180"/><use href="#jn" x="150" y="98" style="color:var(--n-5v)"/>
+  <rect class="blk" x="180" y="166" width="96" height="30" rx="5"/>
+  <text class="t-s" x="188" y="178">U5 DATA buffer</text><text class="t-s" x="188" y="189">VCC = VBUS, ≈ 1.5 mA</text>
+  <!-- accessory -->
+  <rect class="blk-d" x="470" y="70" width="168" height="116" rx="7"/>
+  <text class="t-h t-w" x="482" y="90">Accessory (J1)</text>
+  <text class="t-s" x="482" y="106" style="fill:#e6efe9">ANC_5V + ANC_3V3 ≤ 300 mA</text>
+  <text class="t-s" x="482" y="118" style="fill:#e6efe9">ANC_3V3 alone ≤ 100 mA</text>
+  <text class="t-s" x="482" y="134" style="fill:#a9b8b0">board caps: ≤ 100 µF on 5 V,</text>
+  <text class="t-s" x="482" y="146" style="fill:#a9b8b0">≤ 10 µF on 3V3</text>
+  <text class="t-s" x="482" y="168" style="fill:#a9b8b0">both rails OFF until ANC_EN</text>
+  <text class="t-s mid" x="40" y="146">≤ 10 µF on VBUS</text><text class="t-s mid" x="40" y="157">before U2 (PWR-08)</text>
+</svg>
+    </figure>
+    <div class="c12">
+      <h3>Worst-case budget, USB side <span class="req">PWR-02</span></h3>
+<svg class="dg" viewBox="0 0 640 74">
+  <g transform="translate(0,6)">
+    <rect x="0" y="0" width="46.7" height="26" rx="3" style="fill:#33414a"/>
+    <rect x="48.7" y="0" width="31.3" height="26" rx="0" style="fill:#d43d3d"/>
+    <rect x="82" y="0" width="558" height="26" rx="3" style="fill:var(--n-5v);opacity:.85"/>
+    <rect x="82" y="0" width="398.6" height="26" style="fill:var(--accent)"/>
+    <line x1="625.3" y1="-5" x2="625.3" y2="31" style="stroke:var(--ink);stroke-width:1.4;stroke-dasharray:3 2"/>
+    <text class="t-s" x="4" y="16" style="fill:#fff">XIAO 35</text>
+    <text class="t-s" x="51" y="16" style="fill:#fff">Disp 25</text>
+    <text class="t-s" x="88" y="16" style="fill:#fff;font-weight:600">ANC continuous 300 mA (firmware limit)</text>
+    <text class="t-s" x="487" y="16" style="fill:#fff">trip window ↔ 420</text>
+    <text class="t-s end" x="623" y="44">480 mA</text>
+    <text class="t-s" x="0" y="44">0</text>
+    
+  </g>
+</svg>
+      <p class="small muted" style="margin-top:1mm">Normal use stays inside the green: about 360&nbsp;mA including the host. About 20&nbsp;mA of small loads is left out of the table (U6, pull-ups, a shorted AUX line through 1&nbsp;kΩ). It only matters in a double fault, where the absolute worst case is about 500&nbsp;mA.</p>
+    </div>
+    <div class="c12">
+      <h3>Rail summary</h3>
+      <table class="zebra tight">
+        <thead><tr><th>Rail</th><th>Source</th><th class="num">Min</th><th class="num">Typ</th><th class="num">Max</th><th class="num">Current</th><th>Switched by</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><span class="net v5">VBUS</span></td><td>USB host</td><td class="num">4.75 V</td><td class="num">5.0 V</td><td class="num">5.25 V</td><td class="num">≤ 480 mA</td><td>–</td><td>≤ 10 µF before U2 <span class="req">PWR-08</span></td></tr>
+          <tr><td><span class="net v3">+3V3</span></td><td>XIAO LDO</td><td class="num">–</td><td class="num">3.3 V</td><td class="num">–</td><td class="num">≈ 80 mA</td><td>always on</td><td>MCU, display, keys, buffers, ID pull-up</td></tr>
+          <tr><td><span class="net v5">ANC_5V</span></td><td>U2 TPS2553</td><td class="num">4.40 V</td><td class="num">5.0 V</td><td class="num">5.25 V</td><td class="num">300 / trip 330–420 mA</td><td>ANC_EN</td><td>Boards should keep working down to 4.0 V</td></tr>
+          <tr><td><span class="net v3">ANC_3V3</span></td><td>U4 XC6206</td><td class="num">3.20 V</td><td class="num">3.3 V</td><td class="num">3.40 V</td><td class="num">≤ 100 mA</td><td>follows ANC_5V</td><td>Counts within the 300 mA; ≤ 10 µF on the board</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CURRENT LIMITER -->
+<section class="page">
+  <div class="body">
+    <div class="c12"><h2>The accessory supply switch (sheet S2)</h2></div>
+    <figure class="c8">
+<svg class="dg" viewBox="0 0 640 300">
+  <!-- VBUS in -->
+  <text class="t-mb tv5" x="6" y="64">VBUS</text><text class="t-s" x="6" y="76">XIAO 5V pin</text>
+  <path class="w v5" d="M40 82H210" style="stroke-width:1.8"/>
+  <use href="#jn" x="80" y="82" style="color:var(--n-5v)"/><use href="#jn" x="120" y="82" style="color:var(--n-5v)"/>
+  <path class="w" d="M80 82V100"/><use href="#cap-v" x="80" y="110"/><use href="#gnd" x="80" y="120"/>
+  <path class="w" d="M120 82V100"/><use href="#cap-v" x="120" y="110"/><use href="#gnd" x="120" y="120"/>
+  <text class="t-m" x="86" y="108">C8</text><text class="t-s" x="86" y="118">1 µF</text>
+  <text class="t-m" x="126" y="108">C1</text><text class="t-s" x="126" y="118">100 nF</text>
+  <!-- U2 -->
+  <rect class="ic" x="210" y="60" width="110" height="110" rx="5"/>
+  <text class="t-h mid" x="265" y="54">U2 TPS2553DBVR</text>
+  <text class="t-m" x="216" y="85">1 IN</text><text class="t-m" x="216" y="125">3 EN</text>
+  <text class="t-m end" x="314" y="85">OUT 6</text><text class="t-m end" x="314" y="125">FAULT 4</text>
+  <text class="t-m mid" x="240" y="164">GND 2</text><text class="t-m mid" x="292" y="164">ILIM 5</text>
+  <!-- ILIM -->
+  <path class="w" d="M240 170V196"/><use href="#gnd" x="240" y="196"/>
+  <path class="w" d="M292 170V182"/><use href="#res-v" x="292" y="196"/><use href="#gnd" x="292" y="210"/>
+  <text class="t-m" x="300" y="194">R1 71.5 kΩ 1 %</text><text class="t-s" x="300" y="205">sets the trip window</text>
+  <!-- EN -->
+  <text class="t-mb tctl" x="6" y="124">ANC_EN</text><text class="t-s" x="6" y="146">GP1; also U5 OE,</text><text class="t-s" x="6" y="157">U6 EN</text>
+  <path class="w ctl" d="M50 130H210"/><use href="#jn" x="170" y="130" style="color:var(--n-ctl)"/>
+  <path class="w" d="M170 130V148"/><use href="#res-v" x="170" y="162"/><use href="#gnd" x="170" y="176"/>
+  <text class="t-m end" x="162" y="160">R2</text><text class="t-s end" x="162" y="170">10 kΩ</text>
+  <!-- FAULT -->
+  <path class="w ctl" d="M320 130H420"/><use href="#jn" x="380" y="130" style="color:var(--n-ctl)"/>
+  <path class="w" d="M380 130V116"/><use href="#res-v" x="380" y="102"/><path class="w v3" d="M380 88V80"/><use href="#sup" x="380" y="80" style="color:var(--n-3v3)"/>
+  <text class="t-m tv3 mid" x="380" y="64">+3V3</text>
+  <text class="t-m" x="388" y="100">R3</text><text class="t-s" x="388" y="110">10 kΩ</text>
+  <text class="t-mb tctl" x="424" y="128">ANC_FAULT_n</text><text class="t-s" x="424" y="140">→ GP26, open drain</text>
+  <!-- OUT -->
+  <path class="w v5" d="M320 82H600" style="stroke-width:2.6"/>
+  <use href="#jn" x="420" y="82" style="color:var(--n-5v)"/><use href="#jn" x="460" y="82" style="color:var(--n-5v)"/><use href="#jn" x="500" y="82" style="color:var(--n-5v)"/>
+  <path class="w" d="M420 82V60"/><use href="#cap-v" x="420" y="50"/><use href="#gnd" x="420" y="40" transform="rotate(180 420 40)"/>
+  <text class="t-m" x="426" y="56" style="display:none">.</text>
+  <path class="w" d="M460 82V60"/><use href="#cap-v" x="460" y="50"/><use href="#gnd" x="460" y="40" transform="rotate(180 460 40)"/>
+  <text class="t-m" x="428" y="52">C6</text><text class="t-m" x="468" y="52">C11</text>
+  <text class="t-s" x="428" y="20">100 nF</text><text class="t-s" x="468" y="20">10 µF</text>
+  <text class="t-mb tv5" x="560" y="76">ANC_5V</text><text class="t-s" x="560" y="96">J1 pins 15, 16</text>
+  <!-- LDO -->
+  <path class="w v5" d="M500 82V200H520"/>
+  <path class="w" d="M510 200V214"/><use href="#jn" x="510" y="200" style="color:var(--n-5v)"/><use href="#cap-v" x="510" y="224"/><use href="#gnd" x="510" y="234"/>
+  <text class="t-m end" x="503" y="226">C9</text><text class="t-s end" x="503" y="236">1 µF</text>
+  <rect class="ic" x="520" y="186" width="64" height="40" rx="4"/>
+  <text class="t-h mid" x="552" y="180">U4 XC6206P332</text>
+  <text class="t-m" x="524" y="203">3 IN</text><text class="t-m end" x="580" y="203">OUT 2</text><text class="t-m mid" x="552" y="222">GND 1</text>
+  <path class="w" d="M552 226V246"/><use href="#gnd" x="552" y="246"/>
+  <path class="w v3" d="M584 200H636"/><use href="#jn" x="608" y="200" style="color:var(--n-3v3)"/>
+  <path class="w" d="M608 200V214"/><use href="#cap-v" x="608" y="224"/><use href="#gnd" x="608" y="234"/>
+  <text class="t-m" x="614" y="226">C10</text><text class="t-s" x="614" y="236">1 µF</text>
+  <text class="t-mb tv3 end" x="636" y="192">ANC_3V3</text><text class="t-s end" x="636" y="270">J1 pin 13; also R8/R9</text>
+</svg>
+      <figcaption><span class="fig-num">Figure 3.2</span> S2 ANC_POWER, redrawn from <code>controller/anc_power.kicad_sch</code>. The original sheet is in <a href="#p{{page:appB}}">Appendix B</a>.</figcaption>
+    </figure>
+    <div class="c4 small stack">
+      <h3>How it behaves</h3>
+      <ul>
+        <li><b>Constant-current limit.</b> The TPS2553 (the constant-current variant, not the latch-off one) holds its output at the limit. It does not cut out, and it pulls <span class="net ctl">FAULT_n</span> low after its internal deglitch.</li>
+        <li><b>Trip window 330–420&nbsp;mA</b> with R1 = 71.5&nbsp;kΩ 1&nbsp;%, across tolerance and temperature <span class="req">PWR-03</span>. The <i>minimum</i> trip sets the 300&nbsp;mA continuous allowance. The <i>maximum</i> sets the 480&nbsp;mA system budget.</li>
+        <li><b>Off by default.</b> R2 holds EN low until GP1 drives it, so ANC_5V and ANC_3V3 are dead through power-up and boot <span class="req">PWR-05/06</span>.</li>
+        <li><b>The 3.3&nbsp;V rail follows.</b> U4 is fed from ANC_5V, not from VBUS. ANC_3V3 therefore switches and current-limits with it, and an accessory can't power its logic while its 5&nbsp;V is off.</li>
+        <li><b>No undervoltage monitor.</b> A weak cable causes dimming, colour shift or a reset, but no damage <span class="req">PWR-07</span>.</li>
+      </ul>
+      <div class="warn"><h4>Short circuit</h4>Into a dead short, U2 dissipates about 2&nbsp;W at 0.42&nbsp;A. Firmware sees FAULT_n low on two consecutive 10&nbsp;ms ticks, drops ANC_EN and reports <b>F1</b>. Even with no firmware running, U2's thermal shutdown protects it.</div>
+      <div class="ref"><h4>Open item</h4>Confirm the 71.5&nbsp;kΩ trip window against the TPS2553 I<sub>OS</sub> equations on the prototype. If 75&nbsp;kΩ is ever substituted, lower <code>ANC_LIMIT_MA</code> to 280. Tracked in <code>doc/open-items.md</code>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SEQUENCE + STATE MACHINE -->
+<section class="page">
+  <div class="body">
+    <div class="c12"><h2>Power-up sequence</h2></div>
+    <figure class="c12">
+<svg class="dg" viewBox="0 0 960 150">
+  <line x1="30" y1="50" x2="940" y2="50" style="stroke:var(--line);stroke-width:8;stroke-linecap:round"/>
+  <rect x="30" y="46" width="160" height="8" rx="4" style="fill:#9aa6ad"/>
+  <rect x="190" y="46" width="160" height="8" style="fill:#d6409f;opacity:.3"/>
+  <rect x="350" y="46" width="320" height="8" style="fill:#d6409f;opacity:.5"/>
+  <rect x="670" y="46" width="150" height="8" style="fill:var(--n-data)"/>
+  <rect x="820" y="46" width="120" height="8" rx="4" style="fill:var(--accent)"/>
+  <g class="t-s">
+    <circle cx="30" cy="50" r="6" class="facc"/><text class="t-mb" x="30" y="30">t = 0</text><text x="30" y="74">USB power applied.</text><text x="30" y="85">R2 holds ANC_EN low.</text>
+    <circle cx="190" cy="50" r="6" class="facc"/><text class="t-mb" x="190" y="30">boot.py</text><text x="190" y="74">GP1 driven low by firmware;</text><text x="190" y="85">CDC#2 added to the USB device.</text>
+    <circle cx="350" cy="50" r="6" class="facc"/><text class="t-mb" x="350" y="30">App.start()</text><text x="350" y="74">Isolate ANC, load settings,</text><text x="350" y="85">XIAO LEDs off, show "88."</text>
+    <circle cx="510" cy="50" r="6" class="facc"/><text class="t-mb" x="510" y="30">+1.0 s</text><text x="510" y="74">Show the firmware version,</text><text x="510" y="85">e.g. "0.1".</text>
+    <circle cx="670" cy="50" r="6" class="facc"/><text class="t-mb" x="670" y="30">+2.0 s · power_up()</text><text x="670" y="74">Read ID (8 samples). If valid:</text><text x="670" y="85">ANC_EN high, DATA held low.</text><text x="670" y="96">Watchdog starts (2 s).</text>
+    <circle cx="820" cy="50" r="6" class="facc"/><text class="t-mb" x="820" y="30">+10 ms · RUN</text><text x="820" y="74">Profile configured; frames</text><text x="820" y="85">every 20 ms; ID re-read</text><text x="820" y="96">every 1 s; FAULT_n every tick.</text>
+  </g>
+  <path d="M30 118H670" style="stroke:var(--n-ctl);stroke-width:1.2"/><path d="M30 113V123M670 113V123" style="stroke:var(--n-ctl);stroke-width:1.2"/>
+  <text class="t-s mid" x="350" y="135" style="fill:var(--n-ctl)">ANC_5V, ANC_3V3, DATA, I²C and AUX are all dead or isolated</text>
+</svg>
+      <figcaption><span class="fig-num">Figure 3.3</span> From USB plug-in to running. Timings come from <code>board_constants.py</code>: <code>BOOT_LAMP_MS</code>, <code>BOOT_VERSION_MS</code> and <code>DATA_HOLD_MS</code> <span class="req">IF-E13</span>. With no board fitted the display shows "--" and ANC_EN stays low. With an invalid ID it shows "F3".</figcaption>
+    </figure>
+    <div class="c7">
+      <h2>ANC state machine</h2>
+<svg class="dg" viewBox="0 0 560 240">
+  <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#111a1e"/></marker></defs>
+  <g style="marker-end:url(#ah)">
+    <path class="w" d="M118 60H198"/>
+    <path class="w" d="M282 60H362"/>
+    <path class="w" d="M404 82V140"/>
+    <path class="w" d="M362 162H282"/>
+    <path class="w" d="M240 140V82"/>
+    <path class="w" d="M404 184V204H130V82" style="stroke-dasharray:3 2.5"/>
+    <path class="w" d="M362 52Q 240 0 92 38"/>
+    <path class="w" d="M198 162H120V82" style="stroke-dasharray:3 2.5"/>
+  </g>
+  <rect class="ic" x="40" y="38" width="78" height="44" rx="22"/><text class="t-h mid" x="79" y="65">OFF</text>
+  <rect class="ic" x="198" y="38" width="84" height="44" rx="22" style="fill:#fdf2f8;stroke:var(--n-ctl)"/><text class="t-h mid" x="240" y="58">HOLD</text><text class="t-s mid" x="240" y="71">EN on, DATA low</text>
+  <rect class="ic" x="362" y="38" width="84" height="44" rx="22" style="fill:var(--accent-wash);stroke:var(--accent)"/><text class="t-h mid" x="404" y="58">RUN</text><text class="t-s mid" x="404" y="71">profile active</text>
+  <rect class="ic" x="362" y="140" width="84" height="44" rx="22" style="fill:var(--warn-wash);stroke:var(--warn)"/><text class="t-h mid" x="404" y="160">RETRY</text><text class="t-s mid" x="404" y="173">F1, EN off</text>
+  <rect class="ic" x="198" y="140" width="84" height="44" rx="22" style="fill:#fde8e8;stroke:var(--n-5v)"/><text class="t-h mid" x="240" y="160">LATCHED</text><text class="t-s mid" x="240" y="173">F1, EN off</text>
+  <g class="t-s">
+    <text x="124" y="54">enable ¹</text>
+    <text x="300" y="54">≥ 10 ms</text>
+    <text x="410" y="108">FAULT_n low</text><text x="410" y="119">2 ticks running</text>
+    <text x="290" y="156">4th trip</text>
+    <text x="246" y="108">2 s, ≤ 3×</text>
+    <text x="170" y="218">button press or ANC ON (recover)</text>
+    <text x="150" y="16">ANC OFF · ID change (F3) · I²C stuck (F6)</text>
+    <text x="126" y="176" style="display:none">.</text>
+  </g>
+</svg>
+      <p class="small muted">¹ Enable when the ID is valid, ANC is switched on and no blocking fault (F1 latched, F3, F5, F6) is active. The RETRY → HOLD edge re-enables after 2&nbsp;s. A fourth overcurrent in a row latches. F1 clears by itself after 5&nbsp;s of clean running (<code>F1_CLEAR_MS</code>). Source: <code>app/anc.py</code>.</p>
+    </div>
+    <div class="c5 small">
+      <h3>What switches off what</h3>
+      <table class="tight zebra">
+        <thead><tr><th>Event</th><th>ANC_EN</th><th>Fault</th><th>Recovery</th></tr></thead>
+        <tbody>
+          <tr><td>Overcurrent: FAULT_n low</td><td>low</td><td>F1</td><td>auto, 3 × at 2 s; then a key press or <code>ANC ON</code></td></tr>
+          <tr><td>ID invalid or unknown at enable</td><td>stays low</td><td>F3</td><td>a valid ID read for 2 s</td></tr>
+          <tr><td>ID changes while running</td><td>low</td><td>F3</td><td>as above</td></tr>
+          <tr><td>P2 board misses PONG</td><td>stays high</td><td>F5</td><td><code>ANC ON</code> or a key press</td></tr>
+          <tr><td>Board-side I²C stuck</td><td>low, if the bus is held</td><td>F6</td><td><code>ANC ON</code> or a key press</td></tr>
+          <tr><td>Display I²C failure</td><td>unchanged</td><td>F4</td><td>retried every 1 s</td></tr>
+          <tr><td><code>ANC OFF</code> or both keys long</td><td>low</td><td>–</td><td><code>ANC ON</code> / both keys again</td></tr>
+          <tr><td>Main loop stalls &gt; 2 s</td><td>reset → low</td><td>–</td><td>watchdog reboot <span class="req">FLT-06</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FIRMWARE LIMITER -->
+<section class="page">
+  <div class="body">
+    <div class="c12"><h2>The firmware current limiter <span class="req" style="font-size:7pt;vertical-align:middle">PWR-04 · IF-P1-02</span></h2></div>
+    <div class="c5 stack">
+      <p>Each frame passes through <code>power.finish()</code> before it reaches the PIO. The function applies the user brightness. It then <b>estimates</b> the accessory current from the pixel values and scales the whole frame down, so the estimate never exceeds <code>ANC_LIMIT_MA</code> = 300. Hues keep their ratios; only overall intensity drops.</p>
+<pre class="light"><span class="c"># per frame, n LEDs, rgb 0..255</span>
+idle  = n × LED_IDLE_MA                 <span class="c"># 0.7 mA each</span>
+scale = brightness × 256 / 100          <span class="c"># fixed point</span>
+lit   = Σrgb × scale/256 × LED_MA_PER_CH/255   <span class="c"># 12 mA per channel</span>
+<span class="k">if</span> idle + lit &gt; 300:
+    scale ×= (300 − idle) / lit
+out[GRB] = rgb × scale &gt;&gt; 8</pre>
+      <div class="stats" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="stat"><b>1395<small>mA</small></b><span>38 LEDs full white, unlimited</span></div>
+        <div class="stat"><b>26.6<small>mA</small></b><span>idle floor, all LEDs black</span></div>
+        <div class="stat acc"><b>≈ 20<small>%</small></b><span>maximum white the limit allows</span></div>
+      </div>
+      <div class="note small"><h4>The model is still an estimate</h4>
+        12&nbsp;mA per channel and 0.7&nbsp;mA idle are provisional values for the WS2812B-MINI-V3J. Bring-up step 6 (<a href="#p{{page:ch9}}">chapter 9</a>) measures them and updates <code>board_constants.py</code>. Until then, the hardware limit is the backstop.</div>
+      <div class="tip small"><h4>For application writers</h4>
+        Render at full scale and let the limiter work. Don't pre-dim to "stay safe": the limiter is exact for its model and keeps colours consistent between functions. Live <code>PIX</code> frames are limited the same way.</div>
+    </div>
+    <figure class="c7">
+      <h3>Estimated accessory current per lighting function, tree v1</h3>
+<svg class="dg" viewBox="0 0 520 330">
+  <g class="t-s">
+    <!-- axis: 0..1400 mA over x 110..500 (0.2786 px/mA) -->
+    <line x1="110" y1="14" x2="110" y2="298" style="stroke:var(--line);stroke-width:1"/>
+    <line x1="249.3" y1="14" x2="249.3" y2="298" style="stroke:var(--line-2);stroke-width:1"/>
+    <line x1="388.6" y1="14" x2="388.6" y2="298" style="stroke:var(--line-2);stroke-width:1"/>
+    <text class="mid" x="110" y="310">0</text><text class="mid" x="249.3" y="310">500</text><text class="mid" x="388.6" y="310">1000 mA</text>
+    <line x1="193.6" y1="8" x2="193.6" y2="298" style="stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 2"/>
+    <text x="197" y="12" style="fill:var(--ink);font-weight:600">300 mA limit</text>
+  </g>
+  <g id="bars"></g>
+  <!-- rows: name, requested peak at 100%, delivered at 50% (default) avg -->
+  <g class="t-s">
+    <text class="end" x="104" y="35">Warm white</text><rect x="110" y="25" width="224.0" height="7" rx="2" style="fill:#c3cbd0"/><rect x="110" y="34" width="82.7" height="7" rx="2" style="fill:var(--accent)"/><text x="338" y="32">804</text><text x="196" y="41">297</text>
+    <text class="end" x="104" y="58">Multicolour</text><rect x="110" y="48" width="166.0" height="7" rx="2" style="fill:#c3cbd0"/><rect x="110" y="57" width="82.5" height="7" rx="2" style="fill:var(--accent)"/><text x="280" y="55">596</text><text x="196" y="64">296</text>
+    <text class="end" x="104" y="81">Twinkle</text><rect x="110" y="71" width="96.1" height="7" rx="2" style="fill:#c3cbd0"/><rect x="110" y="80" width="37.3" height="7" rx="2" style="fill:var(--accent)"/><text x="210" y="78">345</text><text x="151" y="87">134</text>
+    <text class="end" x="104" y="104">Rainbow rise</text><rect x="110" y="94" width="203.4" height="7" rx="2" style="fill:#c3cbd0"/><rect x="110" y="103" width="82.7" height="7" rx="2" style="fill:var(--accent)"/><text x="317" y="101">730</text><text x="196" y="110">297</text>
+    <text class="end" x="104" y="127">Chase</text><rect x="110" y="117" width="20.1" height="7" rx="2" style="fill:#c3cbd0"/><rect x="110" y="126" width="12.3" height="7" rx="2" style="fill:var(--accent)"/><text x="134" y="124">72</text><text x="126" y="133">44</text>
+    <text class="end" x="104" y="150">Candy cane</text><rect x="110" y="140" width="286.1" height="7" rx="2" style="fill:#c3cbd0"/><rect x="110" y="149" width="82.5" height="7" rx="2" style="fill:var(--accent)"/><text x="400" y="147">1027</text><text x="196" y="156">296</text>
+    <text class="end" x="104" y="173">Snowfall</text><rect x="110" y="163" width="89.7" height="7" rx="2" style="fill:#c3cbd0"/><rect x="110" y="172" width="42.6" height="7" rx="2" style="fill:var(--accent)"/><text x="203" y="170">322</text><text x="156" y="179">153</text>
+    <text class="end" x="104" y="196">Breathe</text><rect x="110" y="186" width="158.8" height="7" rx="2" style="fill:#c3cbd0"/><rect x="110" y="195" width="51.8" height="7" rx="2" style="fill:var(--accent)"/><text x="272" y="193">570</text><text x="165" y="202">186</text>
+    <text class="end" x="104" y="219">Star only</text><rect x="110" y="209" width="18.7" height="7" rx="2" style="fill:#c3cbd0"/><rect x="110" y="218" width="11.7" height="7" rx="2" style="fill:var(--accent)"/><text x="132" y="216">67</text><text x="125" y="225">42</text>
+    <text class="end" x="104" y="242">Red and green</text><rect x="110" y="232" width="131.2" height="7" rx="2" style="fill:#c3cbd0"/><rect x="110" y="241" width="68.8" height="7" rx="2" style="fill:var(--accent)"/><text x="245" y="239">471</text><text x="182" y="248">247</text>
+    <text class="end" x="104" y="265">Spiral</text><rect x="110" y="255" width="118.1" height="7" rx="2" style="fill:#c3cbd0"/><rect x="110" y="264" width="57.9" height="7" rx="2" style="fill:var(--accent)"/><text x="232" y="262">424</text><text x="171" y="271">208</text>
+    <text class="end" x="104" y="288">Spiral fill</text><rect x="110" y="278" width="388.5" height="7" rx="2" style="fill:#c3cbd0"/><rect x="110" y="287" width="80.0" height="7" rx="2" style="fill:var(--accent)"/><text x="470" y="276">1395</text><text x="194" y="294">287</text>
+  </g>
+  <g class="t-s" transform="translate(40,322)">
+    <rect x="0" y="-6" width="10" height="7" rx="2" style="fill:#c3cbd0"/><text x="14" y="0">requested peak at 100 %, before limiting</text>
+    <rect x="250" y="-6" width="10" height="7" rx="2" style="fill:var(--accent)"/><text x="264" y="0">delivered average at the default 50 %</text>
+  </g>
+</svg>
+      <figcaption><span class="fig-num">Figure 3.5</span> Computed by running each function in <code>app/effects.py</code> through <code>power.estimate_ma()</code> and <code>power.finish()</code> over 60&nbsp;s of frames. Five of the twelve functions run at the limit on average even at 50&nbsp;% brightness. For those, lowering the brightness setting changes nothing visible until it drops below the point where the limit lets go, about 30–50&nbsp;%.</figcaption>
+    </figure>
+  </div>
+</section>

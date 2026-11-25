@@ -1,0 +1,368 @@
+<!-- ============================================================ CH7 OPENER -->
+<section class="page opener" data-ch="7" data-ch-title="Programming the S100-Mini" id="ch7">
+  <div class="side">
+    <div class="no">07</div>
+    <h1>Programming the S100-Mini</h1>
+    <p>There are three levels to work at. You can add <b style="color:#fff">lighting functions</b> to the tree; that is one Python function each. You can add a <b style="color:#fff">board definition</b> for a new accessory. Or you can drive the controller from a PC or browser over the <b style="color:#fff">CDC#2 command port</b> without touching the firmware.</p>
+    <p>Develop on the simulator first. The code you test there is the code that runs on the board.</p>
+    <nav class="toc-mini"></nav>
+  </div>
+  <div class="body">
+    <div class="c12"><h2>Writing a lighting function</h2></div>
+    <div class="c6 stack">
+      <p class="small">A function renders <b>one frame at full scale</b> into an RGB buffer. Brightness, current limiting and the GRB reorder happen afterwards in <code>power.finish()</code>. It is called every 20&nbsp;ms while the port is running and live <code>PIX</code> mode is off.</p>
+<pre><span class="k">def</span> <span class="n">fn</span>(buf, board, t, st):
+  <span class="c"># buf   bytearray, 3×count, R G B, 0..255</span>
+  <span class="c"># board board definition dict (boards.py)</span>
+  <span class="c"># t     ms since App.start(), never reset</span>
+  <span class="c"># st    private dict, cleared on (re)select</span></pre>
+      <h3>Example: a warm wave that climbs the tree</h3>
+<pre><span class="c"># app/effects.py</span>
+<span class="k">def</span> <span class="n">rising_glow</span>(buf, board, t, st):
+    geo = board[<span class="s">'geometry'</span>]
+    <span class="k">for</span> i, (x, h, face) <span class="k">in</span> enumerate(geo):
+        v = tri(t - h * <span class="s">12</span>, <span class="s">1800</span>)
+        put(buf, i, v, v * <span class="s">3</span> // <span class="s">5</span>, v // <span class="s">8</span>)
+    _star(buf, board, t)
+
+FUNCTIONS = (
+    (<span class="s">'Warm white'</span>, warm_white),
+    <span class="c"># … the other ten …</span>
+    (<span class="s">'Spiral fill'</span>, spiral_fill),
+    (<span class="s">'Rising glow'</span>, rising_glow),  <span class="c"># FN 13</span>
+)</pre>
+    </div>
+    <div class="c6 small stack">
+      <h3>Helpers in <code>effects.py</code></h3>
+      <table class="tight zebra">
+        <tbody>
+          <tr><td class="mono">put(buf, i, r, g, b)</td><td>Write pixel <i>i</i> (0-based)</td></tr>
+          <tr><td class="mono">hsv(h, s=255, v=255)</td><td>Integer HSV → (r, g, b), all 0–255</td></tr>
+          <tr><td class="mono">tri(t, period)</td><td>Triangle wave 0 → 255 → 0 over <i>period</i> ms</td></tr>
+          <tr><td class="mono">Rand(seed)</td><td>Small deterministic LCG; <code>.next(n)</code> → 0…n−1. Same sequence on every port, so tests are repeatable</td></tr>
+          <tr><td class="mono">_star(buf, board, t, level)</td><td>Paint both star pixels gold (255, 170, 0) × level/255</td></tr>
+          <tr><td class="mono">spiral_steps(board)</td><td>Pixel groups in spiral order: bottom rung first, round the trunk, then up. The star comes last</td></tr>
+        </tbody>
+      </table>
+      <h3>Rules</h3>
+      <ul>
+        <li><b>Append, don't insert.</b> Function numbers are positions in <code>FUNCTIONS</code>, and the saved setting is that number. Inserting renumbers everything after it.</li>
+        <li><b>Don't allocate per frame.</b> Keep buffers and tables in <code>st</code>; build them on the first call, as <code>twinkle</code> and <code>spiral</code> do. Garbage collection on the RP2040 costs whole frames.</li>
+        <li><b>Integers.</b> Use <code>//</code> and <code>&gt;&gt;</code>. Floats work but are slow on the M0+ core.</li>
+        <li><b>Work from geometry, not indices.</b> Use <code>board['geometry']</code> and <code>board['star']</code> so a function adapts to any P1 board.</li>
+        <li><b>Time from <code>t</code> only.</b> Never call <code>time</code>; the simulator runs faster than real time.</li>
+        <li><b>Full scale is fine.</b> The limiter keeps the board inside 300&nbsp;mA (<a href="#p{{page:ch3}}">chapter 3</a>).</li>
+      </ul>
+      <div class="tip"><h4>Test it</h4>Run <code>python run_sim.py</code>, type <code>FN 13</code> then <code>!show</code> to print the pixel values. Or reload the web simulator and step to it with BTN1. Add a unit test in <code>tests/test_units.py</code> if the function has logic that can be wrong.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ GEOMETRY -->
+<section class="page">
+  <div class="body">
+    <div class="c12"><h2>Tree geometry for effects</h2></div>
+    <div class="c5 small stack">
+      <p><code>board['geometry'][i]</code> is a tuple <code>(x, h, face)</code> for pixel <i>i</i>+1:</p>
+      <ul>
+        <li><b>x</b>: mm from the tree's centre line, <b>as seen looking at that face</b> (+ = viewer's right). It therefore flips sign between a board's front and back.</li>
+        <li><b>h</b>: mm above the baseplate. The star is at 126; the lowest row at 24.</li>
+        <li><b>face</b>: <code>A_FRONT</code> 0, <code>B_FRONT</code> 1, <code>A_BACK</code> 2, <code>B_BACK</code> 3.</li>
+      </ul>
+      <p>The values come straight from the PCB placements (centre line x = 150, base y = 183 in the tree's KiCad files). <code>board['star']</code> = <code>(15, 25)</code>, the 0-based indices of pixels 16 and 26: front and back of the star. Normally drive both together.</p>
+      <h3>Plan view: angle round the trunk</h3>
+      <p><code>_plan_angle(x, face)</code> turns (x, face) into an angle round the trunk, seen from above. Board A runs along X with its front facing +Y. Board B runs along Y with its front facing +X. Each face's LEDs sit a nominal 3&nbsp;mm (<code>FACE_OFFSET</code>) off its board's plane.</p>
+      <p>If a spiral jumps across the tree instead of walking round it, flip <code>B_FRONT_SIDE</code> (±1). That is the one assumption about how the boards are assembled.</p>
+      <p class="muted">The pixel numbering on the physical boards is shown in <a href="#p{{page:ch8}}">chapter 8</a>, page {{page:pixel-map}}.</p>
+    </div>
+    <figure class="c4">
+<svg class="dg" viewBox="0 0 260 270">
+  <rect x="10" y="10" width="240" height="240" rx="12" style="fill:var(--stage)"/>
+  <rect x="25" y="127" width="210" height="6" rx="2" style="fill:#2b7a4b"/>
+  <rect x="127" y="25" width="6" height="210" rx="2" style="fill:#2b7a4b"/>
+  <text class="t-mb" x="30" y="148">board A (along X)</text>
+  <text class="t-mb" x="138" y="232">board B (along Y)</text>
+  <g class="t-s">
+    <path d="M70 124v-16" style="stroke:var(--accent);stroke-width:2.4"/><text x="40" y="100" style="fill:var(--accent-ink);font-weight:700">A front (0)</text><text x="40" y="111" style="fill:var(--accent-ink)">faces +Y</text>
+    <path d="M70 136v16" style="stroke:var(--n-data);stroke-width:2.4"/><text x="40" y="168" style="fill:var(--n-data);font-weight:700">A back (2)</text>
+    <path d="M136 70h16" style="stroke:var(--accent);stroke-width:2.4"/><text x="156" y="68" style="fill:var(--accent-ink);font-weight:700">B front (1)</text><text x="156" y="79" style="fill:var(--accent-ink)">faces +X</text>
+    <path d="M124 196h-16" style="stroke:var(--n-data);stroke-width:2.4"/><text class="end" x="104" y="200" style="fill:var(--n-data);font-weight:700">B back (3)</text>
+  </g>
+  <g transform="translate(214,46)"><circle r="9" style="fill:#fff;stroke:var(--ink);stroke-width:1.2"/><circle r="3.5" style="fill:var(--ink)"/><path d="M-10 10l-22 22" style="stroke:var(--ink);stroke-width:1.2;marker-end:url(#ah2)"/></g>
+  <text class="t-s end" x="236" y="26">viewer</text>
+  <defs><marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#111a1e"/></marker></defs>
+  <text class="t-s mid" x="130" y="266">plan view from above, +Y up · B_FRONT_SIDE = +1</text>
+</svg>
+      <figcaption>Firmware's plan model. The viewer at 45° sees both fronts. Within each rung, the spiral visits pixels in order of <code>atan2(y, x)</code> round the trunk.</figcaption>
+    </figure>
+    <div class="c3 small">
+      <h3>Rungs</h3>
+      <p><code>spiral_steps()</code> sorts the non-star pixels by height. A gap of more than <code>RUNG_GAP</code> = 6&nbsp;mm starts a new rung. Each rung is then sorted by plan angle, and the star is added as the final step.</p>
+<pre class="light"><span class="c"># the 4 faces at a glance</span>
+faces = {}
+<span class="k">for</span> i, (x, h, f) <span class="k">in</span> enumerate(
+        board[<span class="s">'geometry'</span>]):
+    faces.setdefault(f, []).append(i)</pre>
+      <h3 style="margin-top:2mm">Heights in use</h3>
+      <p>Front rows: 24, 37–41, 56–59, 91; star 126. Back rows: 28, 38–45, 63–66, 91; star 126. The two boards' rows are staggered so LEDs don't bunch at the cross.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ BOARD DEFINITIONS -->
+<section class="page">
+  <div class="body">
+    <div class="c12"><h2>Board definitions <span class="req" style="font-size:7pt;vertical-align:middle">FW-04 · IF-P1-01</span></h2></div>
+    <div class="c6 stack">
+      <p class="small">The host only enables the port for an ID code it has a definition for (DEV excepted). Definitions live in <code>app/boards.py</code>, keyed by code:</p>
+<pre><span class="n">BOARDS</span> = {
+    <span class="s">'ID1'</span>: {
+        <span class="s">'name'</span>:      <span class="s">'Tree v1'</span>,        <span class="c"># STAT NAME= (spaces → _)</span>
+        <span class="s">'profile'</span>:   <span class="s">1</span>,                <span class="c"># P1..P4</span>
+        <span class="s">'count'</span>:     <span class="s">38</span>,               <span class="c"># LEDs in the chain</span>
+        <span class="s">'order'</span>:     <span class="s">'GRB'</span>,            <span class="c"># colour order on the wire</span>
+        <span class="s">'ma_per_ch'</span>: K.LED_MA_PER_CH,  <span class="c"># mA per channel at 255</span>
+        <span class="s">'idle_ma'</span>:   K.LED_IDLE_MA,    <span class="c"># mA per LED, dark</span>
+        <span class="s">'geometry'</span>:  TREE_V1_GEOMETRY, <span class="c"># (x, h, face) per pixel</span>
+        <span class="s">'star'</span>:      (<span class="s">15</span>, <span class="s">25</span>),         <span class="c"># 0-based special pixels</span>
+        <span class="s">'height'</span>:    <span class="s">140</span>,              <span class="c"># mm, used by snowfall</span>
+    },
+}</pre>
+<pre><span class="c"># a new P1 board on code ID2 (2.49 kΩ): a 8×8 matrix</span>
+<span class="n">MATRIX_GEOMETRY</span> = tuple(
+    (col * <span class="s">10</span> - <span class="s">35</span>, <span class="s">80</span> - row * <span class="s">10</span>, <span class="s">0</span>)
+    <span class="k">for</span> row <span class="k">in</span> range(<span class="s">8</span>) <span class="k">for</span> col <span class="k">in</span> range(<span class="s">8</span>))
+BOARDS[<span class="s">'ID2'</span>] = {<span class="s">'name'</span>: <span class="s">'Matrix 8x8'</span>, <span class="s">'profile'</span>: <span class="s">1</span>, <span class="s">'count'</span>: <span class="s">64</span>,
+    <span class="s">'order'</span>: <span class="s">'GRB'</span>, <span class="s">'ma_per_ch'</span>: <span class="s">12.0</span>, <span class="s">'idle_ma'</span>: <span class="s">0.7</span>,
+    <span class="s">'geometry'</span>: MATRIX_GEOMETRY, <span class="s">'star'</span>: (), <span class="s">'height'</span>: <span class="s">80</span>}</pre>
+    </div>
+    <div class="c6 small stack">
+      <h3>What each field drives</h3>
+      <table class="zebra tight">
+        <tbody>
+          <tr><td class="mono">profile</td><td>How <code>anc.Anc</code> configures DATA and AUX in <code>_start_profile()</code>. Frames are only rendered for profile 1</td></tr>
+          <tr><td class="mono">count</td><td>Frame buffer size, and the <code>PIX</code> index range</td></tr>
+          <tr><td class="mono">order</td><td>Documents the wire order. <code>power.finish()</code> currently always writes <b>GRB</b>; a non-GRB board needs that function extended</td></tr>
+          <tr><td class="mono">ma_per_ch, idle_ma</td><td>The current model the limiter uses: measure them for your LEDs</td></tr>
+          <tr><td class="mono">geometry</td><td>Positions for the geometric functions (rainbow rise, candy cane, snowfall, spirals)</td></tr>
+          <tr><td class="mono">star</td><td>Special pixels lit gold by <code>_star()</code>; <code>()</code> for none</td></tr>
+          <tr><td class="mono">height</td><td>Top of the board in mm (snowfall)</td></tr>
+        </tbody>
+      </table>
+      <h3>Checklist for a new board</h3>
+      <ol>
+        <li>Get the ID code allocated (<a href="#p{{page:ch5}}">chapter 5</a>), and fit R_ID.</li>
+        <li>Add the definition. <code>anc_id.CODES</code> already decodes ID1–ID8 and DEV, so nothing changes there.</li>
+        <li>For P1, check every function in <code>FUNCTIONS</code> renders sensibly on your geometry, or give your board its own function list. That needs a small change: <code>controller.App</code> currently uses one global <code>FUNCTIONS</code>.</li>
+        <li>For P3 or P4, write a board driver module. Call it from the RUN state, using the HAL's <code>data_level</code>, <code>aux_*</code> and SPI.</li>
+        <li>Add a scenario test: plug the board in with <code>Sim.hw.plug()</code>, check <code>STAT?</code> and the frames.</li>
+      </ol>
+      <div class="warn"><h4>The 40-pixel guideline</h4>The system spec sized the accessory budget for up to 40 LEDs. More LEDs work, but the limiter then dims harder: at 300&nbsp;mA, 64 LEDs average about 4.7&nbsp;mA each, against 7.9&nbsp;mA for the tree's 38.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CDC PROTOCOL -->
+<section class="page" data-ref id="cdc">
+  <div class="body">
+    <div class="c12"><h2>CDC#2 command protocol <span class="req" style="font-size:7pt;vertical-align:middle">COM-01…07</span></h2>
+      <p class="small muted" style="margin:0">The controller enumerates as two USB serial ports. CDC#1 is the MicroPython REPL; CDC#2 is this ASCII line protocol. Send a command line ending in LF or CR. Each command gets exactly one response line, ending in LF. Keywords are case-insensitive. An invalid command returns <code>ERR …</code> and changes nothing <span class="req">COM-05</span>.</p></div>
+    <div class="c7">
+      <table class="zebra tight">
+        <thead><tr><th>Command</th><th>Response</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">VER?</td><td class="mono">VER 0.1.0</td><td>Firmware version</td></tr>
+          <tr><td class="mono">STAT?</td><td class="mono">STAT FN=01 BRI=50 …</td><td>Full status, fields opposite</td></tr>
+          <tr><td class="mono">FNS?</td><td class="mono">FNS 1=Warm white; 2=…</td><td>Lists the functions</td></tr>
+          <tr><td class="mono">HELP?</td><td class="mono">HELP FN n | BRI n | …</td><td>Command summary</td></tr>
+          <tr><td class="mono">FN n</td><td class="mono">OK FN 07</td><td>Select a function 1…12; leaves live mode</td></tr>
+          <tr><td class="mono">BRI n</td><td class="mono">OK BRI 40</td><td>Brightness 0…100&nbsp;%; display shows b0–bF</td></tr>
+          <tr><td class="mono">ANC ON | OFF</td><td class="mono">OK ANC ON</td><td>Port on/off. ON also clears F1, F5 and F6 and retries</td></tr>
+          <tr><td class="mono">ANC PROFILE n</td><td class="mono">OK ANC PROFILE 2</td><td>DEV boards only: choose P1…P4</td></tr>
+          <tr><td class="mono">ANC TX text</td><td class="mono">OK ANC TX</td><td>P2: send a line (≤ 63 chars) to the board</td></tr>
+          <tr><td class="mono">ANC I2C SCAN</td><td class="mono">OK I2C 0x3C 0x48</td><td>Scan the board-side bus. Host addresses hidden. Failure gives F6</td></tr>
+          <tr><td class="mono">PIX i r g b</td><td class="mono">OK PIX</td><td>Live mode: set pixel <i>i</i> (1-based). Entering live mode clears the others</td></tr>
+          <tr><td class="mono">PIX ALL r g b</td><td class="mono">OK PIX</td><td>Live mode: set every pixel</td></tr>
+          <tr><td class="mono">PIX CLR</td><td class="mono">OK PIX CLR</td><td>Live mode, all black</td></tr>
+          <tr><td class="mono">PIX OFF</td><td class="mono">OK PIX OFF</td><td>Leave live mode, back to the function</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" style="margin-top:1.4mm">Live frames still go through brightness and the 300&nbsp;mA limiter. While live mode is on, the display shows "PC". Input that grows past 256 bytes without a line end is discarded.</p>
+    </div>
+    <div class="c5 small stack">
+      <h3>STAT fields <span class="req">COM-04</span></h3>
+      <table class="tight zebra">
+        <tbody>
+          <tr><td class="mono">FN</td><td>Function number, 2 digits</td></tr>
+          <tr><td class="mono">BRI</td><td>Brightness 0–100</td></tr>
+          <tr><td class="mono">ANC</td><td>User switch ON/OFF</td></tr>
+          <tr><td class="mono">EN</td><td>ANC_EN actually high: 1/0</td></tr>
+          <tr><td class="mono">STATE</td><td>OFF, HOLD, RUN, RETRY, LATCHED</td></tr>
+          <tr><td class="mono">BOARD, NAME</td><td>ID code and board name, e.g. ID1 Tree_v1</td></tr>
+          <tr><td class="mono">PROFILE</td><td>P1…P4, or -</td></tr>
+          <tr><td class="mono">MA</td><td>Estimated accessory current of the last frame</td></tr>
+          <tr><td class="mono">FAULTS</td><td>Active codes, comma separated, or -</td></tr>
+          <tr><td class="mono">UPTIME</td><td>Seconds since start</td></tr>
+        </tbody>
+      </table>
+      <h3>Unsolicited lines</h3>
+      <table class="tight">
+        <tbody>
+          <tr><td class="mono">FAULT F1 ANC overcurrent (attempt 1)</td></tr>
+          <tr><td class="mono">FAULT CLEAR F1</td></tr>
+          <tr><td class="mono">ANC RX &lt;text&gt;</td></tr>
+        </tbody>
+      </table>
+      <p>They can arrive between any two responses. Match responses by their keyword, not by position.</p>
+    </div>
+    <div class="c12">
+<pre class="light"><span class="c"># captured from the simulator (hal_sim) running the unchanged application, tree plugged in</span>
+<span class="k">&gt;</span> STAT?            <span class="n">STAT FN=01 BRI=50 ANC=ON EN=1 STATE=RUN BOARD=ID1 NAME=Tree_v1 PROFILE=P1 MA=296 FAULTS=- UPTIME=3</span>
+<span class="k">&gt;</span> FN 7             <span class="n">OK FN 07</span>                       <span class="k">&gt;</span> ANC PROFILE 2    <span class="n">ERR PROFILE needs a DEV board</span>
+<span class="k">&gt;</span> PIX 16 255 170 0 <span class="n">OK PIX</span>                         <span class="k">&gt;</span> FN 99            <span class="n">ERR FN range 1-12</span>
+<span class="c">  (500 mA bench load added)</span>   <span class="n">FAULT F1 ANC overcurrent (attempt 1)</span>
+<span class="k">&gt;</span> STAT?            <span class="n">STAT FN=07 BRI=40 ANC=ON EN=0 STATE=RETRY BOARD=ID1 NAME=Tree_v1 PROFILE=P1 MA=0 FAULTS=F1 UPTIME=3</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ HOST TOOLS + SIM -->
+<section class="page">
+  <div class="body">
+    <div class="c12"><h2 id="host-tools">Host tools, deployment and the simulators</h2></div>
+    <div class="c6 stack">
+      <h3>Python, with pyserial</h3>
+<pre><span class="k">import</span> serial, serial.tools.list_ports
+
+<span class="k">def</span> <span class="n">find_cdc2</span>():
+    <span class="c"># both ports share one VID:PID: ask each for VER?</span>
+    <span class="k">for</span> p <span class="k">in</span> serial.tools.list_ports.comports():
+        <span class="k">try</span>:
+            s = serial.Serial(p.device, <span class="s">115200</span>, timeout=<span class="s">0.3</span>)
+            s.write(<span class="s">b'VER?\n'</span>)
+            <span class="k">if</span> s.readline().startswith(<span class="s">b'VER '</span>):
+                <span class="k">return</span> s
+            s.close()
+        <span class="k">except</span> serial.SerialException:
+            <span class="k">pass</span>
+
+s = find_cdc2()
+s.write(<span class="s">b'PIX ALL 0 40 0\n'</span>); print(s.readline())</pre>
+      <p class="small muted">Sending <code>VER?</code> to the REPL port echoes the line and raises a <code>SyntaxError</code>. It never returns <code>VER …</code>, so the probe is safe. The baud rate is ignored on USB CDC.</p>
+      <h3>Browser, with WebSerial <span class="req">COM-06</span></h3>
+<pre><span class="k">const</span> port = <span class="k">await</span> navigator.serial.requestPort();   <span class="c">// pick CDC#2</span>
+<span class="k">await</span> port.open({ baudRate: <span class="s">115200</span> });
+<span class="k">const</span> w = port.writable.getWriter();
+<span class="k">await</span> w.write(<span class="k">new</span> TextEncoder().encode(<span class="s">'FN 4\n'</span>));</pre>
+    </div>
+    <div class="c6 small stack">
+      <h3>Deploying to the board</h3>
+<pre class="light"><span class="c"># once: flash MicroPython v1.29.0 (hold BOOT, drop the UF2 on RPI-RP2)</span>
+mpremote mip install usb-device-cdc
+mpremote cp -r firmware\application\app firmware\application\hal :
+mpremote cp firmware\application\board_constants.py ^
+            firmware\application\usbcdc.py ^
+            firmware\application\boot.py firmware\application\main.py :
+mpremote reset</pre>
+      <p>Interrupt <code>main.py</code> from the REPL with <kbd>Ctrl-C</kbd>. Its <code>finally</code> block switches the port off. Re-run it with <code>import main</code>.</p>
+      <h3>Web simulator <span class="req">SW-08</span></h3>
+<pre class="light">python firmware\simulator\serve.py    <span class="c"># → http://localhost:8000/simulator/</span></pre>
+      <p>Runs the unchanged application in the browser, with the boards drawn from their renders. Tour and usage: page {{page:sim}}.</p>
+      <h3>Terminal simulator and tests</h3>
+<pre class="light">cd firmware\application
+python tests\run.py        <span class="c"># or: micropython tests/run.py  → 38 passed</span>
+python run_sim.py          <span class="c"># device commands, plus bench commands:</span>
+  !run ms   !press 1|2|3 ms   !board tree|none|dev|short|reserved
+  !oc on|off   !disp on|off   !stuck on|off   !show   !quit</pre>
+      <p>After a PCB change, regenerate the simulator's images and LED positions with <code>firmware\simulator\tools\export_layout.py</code> (KiCad Python).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ WEB SIMULATOR: TOUR -->
+<section class="page" id="sim">
+  <div class="body">
+    <div class="c12"><h2>The web simulator <span class="req" style="font-size:7pt;vertical-align:middle">SW-08</span></h2>
+      <p class="small muted" style="margin:0">The simulator runs the unchanged <code>firmware/application/</code> code on MicroPython 1.29.0 compiled to WebAssembly, in the browser. Only the hardware layer is swapped, for <code>simulator/hal_web.py</code>. Here it is running function 02 Multicolour at 80&nbsp;% with the tree plugged in, after a short console session.</p></div>
+    <figure class="c8">
+      <div class="shot">
+        <img src="img/simulator.jpg" alt="">
+        <span class="co" style="left:52.62%;top:3.01%">1</span>
+        <span class="co" style="left:80.75%;top:3.01%">2</span>
+        <span class="co" style="left:2.94%;top:12.11%">3</span>
+        <span class="co" style="left:2.31%;top:27.72%">4</span>
+        <span class="co" style="left:2.31%;top:38.13%">5</span>
+        <span class="co" style="left:23.94%;top:11.71%">6</span>
+        <span class="co" style="left:67.50%;top:9.67%">7</span>
+        <span class="co" style="left:85.12%;top:12.03%">8</span>
+        <span class="co" style="left:85.75%;top:17.40%">9</span>
+        <span class="co" style="left:96.25%;top:33.17%">10</span>
+        <span class="co" style="left:96.75%;top:49.27%">11</span>
+        <span class="co" style="left:10.31%;top:73.25%">12</span>
+        <span class="co" style="left:29.38%;top:94.23%">13</span>
+        <span class="co" style="left:79.50%;top:73.25%">14</span>
+      </div>
+      <figcaption><span class="fig-num">Figure 7.1</span> The web simulator in Edge, captured with <code>tools/manual/shoot_simulator.py</code>.</figcaption>
+    </figure>
+    <div class="c4 small">
+      <ol class="co-key">
+        <li><span class="co">1</span><span><b>Status.</b> ANC_EN, ANC_5V and FAULT_n as on the board (dot lit = high; FAULT_n turns amber when a fault pulls it low), the ANC state and the time since power-up.</span></li>
+        <li><span class="co">2</span><span><b>Run controls.</b> Speed 0.25–5×, Pause, and Power cycle: unplug and replug USB. Bench settings survive it.</span></li>
+        <li><span class="co">3</span><span><b>Display.</b> Both digits as driven through U7. The decimal points double as the Hz and % indicators.</span></li>
+        <li><span class="co">4</span><span><b>Keys.</b> BTN1, BTN2 and both. Hold 1&nbsp;s for a long press. Keyboard keys <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> do the same.</span></li>
+        <li><span class="co">5</span><span><b>Controller.</b> The LO-002 render with the display LEDs lit. SW1 and SW2 on it can be pressed too.</span></li>
+        <li><span class="co">6</span><span><b>Tree.</b> Each pixel sits at its LED on the PCB render. Hover a pixel for its number.</span></li>
+        <li><span class="co">7</span><span><b>Front / Back.</b> Switch faces; pixels 22–38 are on the back.</span></li>
+        <li><span class="co">8</span><span><b>Ancillary board.</b> Plug in Tree v1, nothing, a DEV board, an unknown ID2 board or a shorted ID line.</span></li>
+        <li><span class="co">9</span><span><b>Fault injection.</b> +500&nbsp;mA on ANC_5V, display I²C failure, SDA held low, the DEV board's PING reply, and the TPS2553 trip point (330–420&nbsp;mA).</span></li>
+        <li><span class="co">10</span><span><b>Readout.</b> What the firmware holds now: function, brightness, output, board ID and profile, DATA mode, faults, display, keys, resets, saved settings.</span></li>
+        <li><span class="co">11</span><span><b>Current.</b> ANC current against the 300&nbsp;mA firmware limit, and the USB total against the 480&nbsp;mA budget, split by load.</span></li>
+        <li><span class="co">12</span><span><b>Console log.</b> The CDC#2 session: commands (<code>&gt;</code>), replies, <code>FAULT</code> reports and simulator events (<code>--</code>).</span></li>
+        <li><span class="co">13</span><span><b>Command line.</b> Any CDC#2 command (page {{page:cdc}}); <kbd>↑</kbd>/<kbd>↓</kbd> recall history. Quick buttons below it.</span></li>
+        <li><span class="co">14</span><span><b>Target.</b> Commands go to the simulator, or after <i>Connect device…</i> to a real board over WebSerial (Edge or Chrome).</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ WEB SIMULATOR: RUNNING -->
+<section class="page">
+  <div class="body">
+    <div class="c12"><h2>Running the simulator</h2></div>
+    <div class="c6 small stack">
+      <h3>Start it</h3>
+      <p>You need Python 3 (standard library only) and a current browser. The page loads MicroPython from <code>cdn.jsdelivr.net</code>, so the first load needs internet access. From the repository root:</p>
+<pre class="light">python firmware\simulator\serve.py              <span class="c"># port 8000, opens the browser</span>
+python firmware\simulator\serve.py 8765         <span class="c"># another port</span>
+python firmware\simulator\serve.py --no-browser <span class="c"># server only</span></pre>
+      <p>The page is at <code>http://localhost:8000/simulator/</code>.</p>
+      <p>Stop it with <kbd>Ctrl-C</kbd>. The server is needed because a browser won't load WebAssembly from a <code>file://</code> page. It serves <code>firmware/</code> with caching off and rebuilds <code>manifest.json</code>, the list of application files the page loads, on every request.</p>
+      <h3>The development loop</h3>
+      <ol>
+        <li>Edit any file in <code>firmware/application/</code>, or add one.</li>
+        <li>Reload the page. It copies the current files into MicroPython and boots them through the lamp test and version display, as the board does.</li>
+        <li>Select your function with BTN1 or <code>FN n</code>, and watch the tree, the readout and the current meters.</li>
+      </ol>
+      <h3>Self-test</h3>
+      <p>Open <code>http://localhost:8000/simulator/?selftest</code>. A scripted scenario runs 12 checks on a synthetic clock: boot with the tree, display, both current limits, BTN1, <code>FN</code> over CDC#2, overcurrent and recovery, unplugging and replugging. The page title reads <code>SELFTEST PASS</code> when all pass, and the log lists each check.</p>
+      <div class="note"><h4>After a PCB change</h4>The board images and LED positions come from the KiCad files. Regenerate them with <code>firmware\simulator\tools\export_layout.py</code> (KiCad Python), then reload.</div>
+    </div>
+    <div class="c6 small stack">
+      <h3>Things to try</h3>
+      <table class="zebra tight">
+        <thead><tr><th>To see</th><th>Do this</th><th>Expect</th></tr></thead>
+        <tbody>
+          <tr><td>Your function within budget</td><td><code>BRI 100</code>, then <code>FN n</code></td><td>ANC current stays under 300&nbsp;mA; the firmware scales the frame (page {{page:ch3}})</td></tr>
+          <tr><td>Overcurrent</td><td>Tick <i>Overcurrent on ANC_5V</i></td><td><code>F1</code> on the display and the port retries (<i>ANC RETRY</i>). Untick, then <code>ANC ON</code> returns to <i>RUN</i></td></tr>
+          <tr><td>Hot unplug</td><td><i>Ancillary board</i> → <i>Nothing plugged in</i></td><td><code>F3</code>, then <code>--</code>. Plug the tree back in to run again</td></tr>
+          <tr><td>Board ID handling</td><td>Pick the unknown ID2 board or the shorted ID line</td><td><code>F3</code> and the port stays off; Board ID reads ID2 or INVALID</td></tr>
+          <tr><td>An accessory in profile 2</td><td>Pick the DEV board, then the <i>ANC PROFILE 2</i> and <i>ANC I2C SCAN</i> quick buttons</td><td><code>OK ANC PROFILE 2</code>, then <code>OK I2C 0x48</code>. Untick <i>answers PING</i> first for <code>F5 P2 handshake: no PONG</code></td></tr>
+          <tr><td>Display or I²C faults</td><td>Tick <i>Display I²C fails</i> or <i>SDA held low</i>, then change function</td><td><code>F4 display I2C failure</code> at the next display update. A held SDA blocks the host bus too while the port is on</td></tr>
+          <tr><td>Slow effects</td><td>Speed 0.25×, or Pause</td><td>Step through an animation frame by frame</td></tr>
+        </tbody>
+      </table>
+      <div class="warn"><h4>Model, not measurement</h4>Currents come from <code>board_constants.py</code>. The per-LED values are estimates until bring-up step 10 measures them (page {{page:constants}}). Timing runs on simulated ticks, not RP2040 cycles. Prove power and timing on the hardware.</div>
+      <p class="muted">For scripted tests and a text-only bench, use <code>run_sim.py</code> and <code>tests/run.py</code> (page {{page:host-tools}}).</p>
+    </div>
+  </div>
+</section>

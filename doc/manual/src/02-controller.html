@@ -1,0 +1,230 @@
+<!-- ============================================================ CH2 OPENER -->
+<section class="page opener" data-ch="2" data-ch-title="S100-Mini controller" id="ch2">
+  <div class="side">
+    <div class="no">02</div>
+    <h1>S100-Mini controller <span style="color:var(--accent)">LO-002</span></h1>
+    <p>A 30 × 70&nbsp;mm two-layer carrier for a Seeed XIAO RP2040. The top face is the drive's "front panel": two seven-segment digits made from discrete LEDs, and two keys. Everything else on the board protects the accessory port and controls it.</p>
+    <p>The XIAO is soldered on the underside by its castellated edge, with its USB-C pointing out of the left edge of the board. J1, the accessory header, overhangs the bottom edge and plugs straight down into the baseplate.</p>
+    <nav class="toc-mini"></nav>
+  </div>
+  <div class="body">
+    <div class="c12 center" style="height:178mm">
+      <figure class="pcbfig" data-img="controller_top" data-mode="callouts" data-wmm="74"
+        data-items="H1|H1 mask peg hole|Ø2.5 NPTH|L;LED7+LED15|Display|2 digits · 16 × 0402 red|L;SW1+SW2|Keys SW1, SW2|TS-1088 · one ADC|R;H2|H2 mask peg hole|Ø2.5 NPTH|R;U7|U7 XL9555|I²C expander, 0x20|L;R13+R14|R10–R25|820 Ω segment resistors|L;R26+R28|R26–R28, C7|key ladder|R;U6|U6 TCA9517A|board-side I²C buffer|R;R31+R32|R30–R37|AUX 1 kΩ · DNP pull-downs|R;@100.4,143|USB-C|XIAO, on the underside|L;U2|U2 TPS2553|ANC_5V current limit|L;U5|U5 74AHCT1G126|DATA 3.3 → 5 V buffer|L;U4|U4 XC6206|ANC_3V3 LDO|L;U9|U9 SRV05-4|ESD: DATA, ID, SDA, SCL|R;U8|U8 SRV05-4|ESD: AUX1–4|R;@130.0,158.75|Locator notch|for the enclosure rib|R;J1|J1 ANC port|2×8 · 2.0 mm · right angle|R"
+        style="margin:0 auto"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ UNDERSIDE -->
+<section class="page">
+  <div class="body">
+    <div class="c5" style="grid-row:span 3;height:178mm;display:flex;align-items:center">
+      <figure class="pcbfig" data-img="controller_bottom" data-mode="callouts" data-wmm="50"
+        data-items="U1|U1 XIAO RP2040|castellated, hand-soldered|R;@121.1,142|USB-C|exits left edge (seen mirrored)|R;TP1|TP1 SDA|host I²C|R;TP2|TP2 SCL||R;TP3|TP3 GND||R;TP4|TP4 +3V3||R;@115.4,111|Board art|name plate, issue, side|R;J1|J1 pins|solder side|R"></figure>
+    </div>
+    <div class="c7"><h2>Underside and the XIAO module</h2>
+      <p>Side 2 holds U1, the XIAO RP2040, and nothing else except four bare test pads and the silkscreen art. The module sits under the middle of the board. Its USB-C receptacle stands about 0.3&nbsp;mm proud of the left edge, so the cable plugs in through the side of the S100 model <span class="req">CTL-04</span>.</p>
+    </div>
+    <div class="c7" style="display:grid;grid-template-columns:1fr 1fr;gap:3mm">
+      <div class="stage" style="padding:1.5mm;height:52mm"><img class="img-fit" src="img/controller_iso_top.jpg" alt=""></div>
+      <div class="stage" style="padding:1.5mm;height:52mm"><img class="img-fit" src="img/controller_iso_bottom.jpg" alt=""></div>
+    </div>
+    <div class="c7" style="display:grid;grid-template-columns:1.25fr 1fr;gap:5mm">
+      <div class="small">
+      <h3>Board facts</h3>
+      <table class="tight">
+        <tbody>
+          <tr><td style="white-space:nowrap">Name, ID</td><td>S100-Mini, LO-002, Issue 0</td></tr>
+          <tr><td>Outline</td><td>30.0 × 70.0 mm, R1.5 corners</td></tr>
+          <tr><td>Stack-up</td><td>2 layers, 1.6 mm FR-4, 1 oz. Do not order 2 oz, which raises the minimum track and space to 0.16 mm</td></tr>
+          <tr><td>Finish</td><td>Green mask, white silk</td></tr>
+          <tr><td>Rules</td><td>0.2 mm track and space; 0.3/0.6 mm vias</td></tr>
+          <tr><td>Vias</td><td>186 in total, 111 of them GND stitching</td></tr>
+          <tr><td>Top side</td><td>All SMD parts, both fiducials (FID1, FID2)</td></tr>
+          <tr><td>Bottom side</td><td>U1 XIAO, TP1–TP4</td></tr>
+          <tr><td>Status</td><td>Routed. DRC with schematic parity shows 0 violations; ERC is clean</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="small stack">
+      <div class="warn"><h4>XIAO keep-out</h4>No via sits under the module (x 100.0–121.1, y 133.0–151.3) <span class="req">CTL-02</span>. Tracks under it are tented. Keep it that way in any respin: the module's underside has exposed pads.</div>
+      <div class="note"><h4>BOOT and RESET</h4>The XIAO's buttons face the enclosure floor. The enclosure needs pin-holes to reach them <span class="req">CTL-05</span>. Only the first MicroPython install needs BOOT. After that, <code>mpremote</code> works over USB, and <code>machine.bootloader()</code> from the REPL enters the UF2 loader for firmware updates.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FUNCTIONAL BLOCKS -->
+<section class="page" data-ref>
+  <div class="body">
+    <div class="c12"><h2>Functional blocks: the seven sheets</h2>
+      <p class="small muted" style="margin:0">The schematic is one top sheet with seven hierarchical sheets. Reference designators are unique across the board. U3 and D1 were deleted in an earlier revision and are deliberately not reused.</p></div>
+    <div class="c7">
+      <table class="zebra">
+        <thead><tr><th>Sheet</th><th>Function</th><th>Parts</th><th>Spec</th></tr></thead>
+        <tbody>
+          <tr><td><b>S1 MCU</b></td><td>Processor and USB. Source of <span class="net v5">VBUS</span> and <span class="net v3">+3V3</span></td><td class="mono">U1</td><td><span class="req">CTL-01</span></td></tr>
+          <tr><td><b>S2 ANC_POWER</b></td><td>Switched, current-limited <span class="net v5">ANC_5V</span> with an overcurrent flag. <span class="net v3">ANC_3V3</span> from an LDO</td><td class="mono">U2, U4, R1–R3, C1, C6, C8–C11</td><td><span class="req">PWR-03…08</span></td></tr>
+          <tr><td><b>S3 ANC_DATA_BUFFER</b></td><td>3.3 → 5&nbsp;V level shift, tri-stated whenever ANC_EN is low</td><td class="mono">U5, R4, R5, C2</td><td><span class="req">IF-E10…13</span></td></tr>
+          <tr><td><b>S4 I2C_BUFFER</b></td><td>Host pull-ups, plus an isolating buffer to the connector</td><td class="mono">U6, R6–R9, C3, C4, TP1–TP4</td><td><span class="req">IF-E20…25</span></td></tr>
+          <tr><td><b>S5 DISPLAY</b></td><td>2-digit, 16-segment static display</td><td class="mono">U7, C5, LED1–16, R10–R25</td><td><span class="req">DSP-01…B5</span></td></tr>
+          <tr><td><b>S6 BUTTONS</b></td><td>Two keys on one ADC input</td><td class="mono">SW1, SW2, R26–R28, C7</td><td><span class="req">UI-02</span></td></tr>
+          <tr><td><b>S7 ANC_CONNECTOR</b></td><td>J1, ESD on every signal, ID pull-up, AUX series resistors</td><td class="mono">J1, U8, U9, R29–R33, R34–R37 (DNP)</td><td><span class="req">IF-E50/51</span></td></tr>
+        </tbody>
+      </table>
+      <h3 style="margin-top:4mm">Global nets</h3>
+      <table class="tight">
+        <thead><tr><th>Net</th><th>Source</th><th>Used by</th></tr></thead>
+        <tbody>
+          <tr><td><span class="net v5">VBUS</span></td><td>S1, the XIAO 5V pin (straight from USB)</td><td>S2 (U2 IN), S3 (U5 VCC)</td></tr>
+          <tr><td><span class="net v3">+3V3</span></td><td>S1, the XIAO 3V3 pin (module regulator)</td><td>S2 FAULT pull-up, S4, S5, S6, S7 ID pull-up</td></tr>
+          <tr><td><span class="net v5">ANC_5V</span></td><td>S2, U2 OUT</td><td>S7 (J1 15, 16), U4 IN</td></tr>
+          <tr><td><span class="net v3">ANC_3V3</span></td><td>S2, U4 OUT</td><td>S4 board-side pull-ups, S7 (J1 13)</td></tr>
+          <tr><td><span class="net gnd">GND</span></td><td>—</td><td>Every sheet. Solid bottom pour, plus a top pour stitched to it</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="c5">
+      <h3>Hierarchical signal nets</h3>
+      <table class="tight zebra">
+        <thead><tr><th>Net</th><th>Driven by</th><th>Received by</th></tr></thead>
+        <tbody>
+          <tr><td><span class="net ctl">ANC_EN</span></td><td>S1 GP1</td><td>U2 EN, U5 OE, U6 EN. R2 10&nbsp;kΩ pull-down</td></tr>
+          <tr><td><span class="net ctl">ANC_FAULT_n</span></td><td>U2 FAULT (open drain)</td><td>S1 GP26. R3 10&nbsp;kΩ pull-up</td></tr>
+          <tr><td><span class="net data">ANC_DATA_MCU</span></td><td>S1 GP0 (3.3 V)</td><td>U5 A</td></tr>
+          <tr><td><span class="net data">ANC_DATA</span></td><td>U5 Y via R4 220&nbsp;Ω</td><td>J1-11. R5 10&nbsp;kΩ pull-down</td></tr>
+          <tr><td><span class="net i2c">I2C_SDA/SCL</span></td><td>S1 GP6/GP7 ↔</td><td>U7, U6 A side. R6/R7 pull-ups</td></tr>
+          <tr><td><span class="net i2c">ANC_SDA/SCL</span></td><td>U6 B side ↔</td><td>J1-7 / J1-5. R8/R9 to ANC_3V3</td></tr>
+          <tr><td><span class="net id">ANC_ID</span></td><td>R29 / J1-9</td><td>S1 GP27 (ADC1)</td></tr>
+          <tr><td><span class="net ctl">BTN_ADC</span></td><td>S6 ladder</td><td>S1 GP28 (ADC2)</td></tr>
+          <tr><td><span class="net aux">AUX1–4_MCU</span></td><td>S1 GP3, GP2, GP4, GP29 ↔</td><td>J1 via R30–R33 1&nbsp;kΩ</td></tr>
+        </tbody>
+      </table>
+      <div class="note small" style="margin-top:3mm"><h4>Why a single ANC_EN</h4>
+        One GPIO gates the supply switch, the DATA buffer and the I²C buffer together. A 10&nbsp;kΩ pull-down holds all three off from power-up until firmware drives GP1 high, however long MicroPython takes to boot <span class="req">PWR-06</span>. An unpowered accessory is never back-fed through its signal pins.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PIN ALLOCATION -->
+<section class="page" data-ref>
+  <div class="body">
+    <div class="c12"><h2>XIAO RP2040 pin allocation</h2>
+      <p class="small muted" style="margin:0">All 11 GPIO on the castellated edge are used. Spare capacity goes to accessories through AUX1–4 and the buffered I²C bus <span class="req">CTL-07</span>.</p></div>
+    <figure class="c5">
+<svg class="dg" viewBox="0 0 330 340">
+  <!-- module, USB up, viewed from the component side of the module -->
+  <rect x="95" y="30" width="140" height="290" rx="14" fill="#1c2428"/>
+  <rect x="133" y="10" width="64" height="40" rx="7" fill="#c7ccd0" stroke="#8b949a"/>
+  <text class="t-m mid" x="165" y="34" style="font-size:7px">USB-C</text>
+  <rect x="120" y="120" width="90" height="90" rx="4" fill="#e9ecee"/>
+  <text class="t-h mid" x="165" y="160" style="font-size:9px">XIAO</text><text class="t-s mid" x="165" y="173">RP2040</text>
+  <g style="font-family:var(--f-mono)">
+  <!-- left pads 1..7, right pads 14..8 -->
+  <g id="xl">
+    <rect x="86" y="62" width="20" height="16" rx="3" fill="#d9b44a"/><rect x="86" y="99" width="20" height="16" rx="3" fill="#d9b44a"/><rect x="86" y="136" width="20" height="16" rx="3" fill="#d9b44a"/><rect x="86" y="173" width="20" height="16" rx="3" fill="#d9b44a"/><rect x="86" y="210" width="20" height="16" rx="3" fill="#d9b44a"/><rect x="86" y="247" width="20" height="16" rx="3" fill="#d9b44a"/><rect x="86" y="284" width="20" height="16" rx="3" fill="#d9b44a"/>
+    <rect x="224" y="62" width="20" height="16" rx="3" fill="#d9b44a"/><rect x="224" y="99" width="20" height="16" rx="3" fill="#d9b44a"/><rect x="224" y="136" width="20" height="16" rx="3" fill="#d9b44a"/><rect x="224" y="173" width="20" height="16" rx="3" fill="#d9b44a"/><rect x="224" y="210" width="20" height="16" rx="3" fill="#d9b44a"/><rect x="224" y="247" width="20" height="16" rx="3" fill="#d9b44a"/><rect x="224" y="284" width="20" height="16" rx="3" fill="#d9b44a"/>
+  </g>
+  </g>
+  <g class="t-m">
+    <text class="end t-mb" x="80" y="68">D0 · GP26</text><text class="end tctl" x="80" y="79">ANC_FAULT_n</text>
+    <text class="end t-mb" x="80" y="105">D1 · GP27</text><text class="end tid" x="80" y="116">ANC_ID · ADC1</text>
+    <text class="end t-mb" x="80" y="142">D2 · GP28</text><text class="end tctl" x="80" y="153">BTN_ADC · ADC2</text>
+    <text class="end t-mb" x="80" y="179">D3 · GP29</text><text class="end taux" x="80" y="190">AUX4 · ADC3</text>
+    <text class="end t-mb" x="80" y="216">D4 · GP6</text><text class="end ti2c" x="80" y="227">I2C1 SDA</text>
+    <text class="end t-mb" x="80" y="253">D5 · GP7</text><text class="end ti2c" x="80" y="264">I2C1 SCL</text>
+    <text class="end t-mb" x="80" y="290">D6 · GP0</text><text class="end tdata" x="80" y="301">ANC_DATA_MCU</text>
+    <text class="t-mb" x="250" y="68">5V</text><text class="tv5" x="250" y="79">VBUS</text>
+    <text class="t-mb" x="250" y="105">GND</text><text class="tmut" x="250" y="116">GND</text>
+    <text class="t-mb" x="250" y="142">3V3</text><text class="tv3" x="250" y="153">+3V3 out</text>
+    <text class="t-mb" x="250" y="179">D10 · GP3</text><text class="taux" x="250" y="190">AUX1 · MOSI</text>
+    <text class="t-mb" x="250" y="216">D9 · GP4</text><text class="taux" x="250" y="227">AUX3 · MISO</text>
+    <text class="t-mb" x="250" y="253">D8 · GP2</text><text class="taux" x="250" y="264">AUX2 · SCK</text>
+    <text class="t-mb" x="250" y="290">D7 · GP1</text><text class="tctl" x="250" y="301">ANC_EN</text>
+  </g>
+  <g class="t-s" style="font-size:7px">
+    <text class="mid" x="96" y="56">1</text><text class="mid" x="234" y="56">14</text><text class="mid" x="96" y="314">7</text><text class="mid" x="234" y="314">8</text>
+  </g>
+</svg>
+      <figcaption><span class="fig-num">Figure 2.3</span> XIAO RP2040 pads, viewed from the module's component side with USB-C at the top. On the carrier the module is turned −90° and mounted on side 2. Pad numbers are the footprint's.</figcaption>
+    </figure>
+    <div class="c7">
+      <table class="zebra">
+        <thead><tr><th>Pad</th><th>XIAO</th><th>GPIO</th><th>Net</th><th>Peripheral</th><th>Pull</th><th>ANC pin</th></tr></thead>
+        <tbody>
+          <tr><td class="num">7</td><td class="mono">D6</td><td class="mono">GP0</td><td><span class="net data">ANC_DATA_MCU</span></td><td>PIO WS2812 / PIO UART TX / GPIO-PWM</td><td>int. PD when idle</td><td class="num">11</td></tr>
+          <tr><td class="num">8</td><td class="mono">D7</td><td class="mono">GP1</td><td><span class="net ctl">ANC_EN</span></td><td>GPIO out</td><td>ext. 10 kΩ PD (R2)</td><td class="num">–</td></tr>
+          <tr><td class="num">1</td><td class="mono">D0</td><td class="mono">GP26</td><td><span class="net ctl">ANC_FAULT_n</span></td><td>GPIO in, active low</td><td>ext. 10 kΩ PU (R3)</td><td class="num">–</td></tr>
+          <tr><td class="num">2</td><td class="mono">D1</td><td class="mono">GP27</td><td><span class="net id">ANC_ID</span></td><td>ADC1</td><td>none; 10 kΩ PU (R29)</td><td class="num">9</td></tr>
+          <tr><td class="num">3</td><td class="mono">D2</td><td class="mono">GP28</td><td><span class="net ctl">BTN_ADC</span></td><td>ADC2</td><td>none; ladder</td><td class="num">–</td></tr>
+          <tr><td class="num">5</td><td class="mono">D4</td><td class="mono">GP6</td><td><span class="net i2c">I2C_SDA</span></td><td>I²C1 SDA</td><td>ext. 4.7 kΩ (R6)</td><td class="num">7*</td></tr>
+          <tr><td class="num">6</td><td class="mono">D5</td><td class="mono">GP7</td><td><span class="net i2c">I2C_SCL</span></td><td>I²C1 SCL</td><td>ext. 4.7 kΩ (R7)</td><td class="num">5*</td></tr>
+          <tr><td class="num">11</td><td class="mono">D10</td><td class="mono">GP3</td><td><span class="net aux">AUX1_MCU</span></td><td>SPI0 TX, PIO, PWM</td><td>int. PD by default</td><td class="num">4</td></tr>
+          <tr><td class="num">9</td><td class="mono">D8</td><td class="mono">GP2</td><td><span class="net aux">AUX2_MCU</span></td><td>SPI0 SCK, PWM</td><td>int. PD by default</td><td class="num">2</td></tr>
+          <tr><td class="num">10</td><td class="mono">D9</td><td class="mono">GP4</td><td><span class="net aux">AUX3_MCU</span></td><td>SPI0 RX, UART1 TX, PWM</td><td>int. PD by default</td><td class="num">1</td></tr>
+          <tr><td class="num">4</td><td class="mono">D3</td><td class="mono">GP29</td><td><span class="net aux">AUX4_MCU</span></td><td>ADC3, GPIO (CS_n)</td><td>int. PD by default</td><td class="num">3</td></tr>
+          <tr><td class="num">14</td><td class="mono">5V</td><td class="mono">–</td><td><span class="net v5">VBUS</span></td><td>USB 5 V, passed straight through</td><td></td><td class="num">–</td></tr>
+          <tr><td class="num">12</td><td class="mono">3V3</td><td class="mono">–</td><td><span class="net v3">+3V3</span></td><td>module LDO output</td><td></td><td class="num">–</td></tr>
+          <tr><td class="num">13</td><td class="mono">GND</td><td class="mono">–</td><td><span class="net gnd">GND</span></td><td></td><td></td><td class="num">–</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" style="margin-top:1.6mm">* Through the TCA9517A buffer (U6), active only while ANC_EN is high.</p>
+      <div class="two-col small" style="margin-top:2mm">
+        <div class="warn"><h4>Pins you must not reuse</h4>
+          <b>GP1 is ANC_EN</b>, which is also UART0's default RX pin. Never start the hardware UART0 with default pins: it would switch the accessory supply. P2 serial therefore runs on PIO in both directions.</div>
+        <div class="note"><h4>On-board XIAO LEDs</h4>The RGB LED (GP16, GP17, GP25) and the NeoPixel (GP11 power, GP12 data) are not wired to the carrier. Firmware turns them off at start-up to save about 10&nbsp;mA of the power budget.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ LAYOUT RULES -->
+<section class="page" data-ref>
+  <div class="body">
+    <div class="c12"><h2>Layout, rail sizing and routing rules</h2></div>
+    <div class="c7">
+      <h3>Power rail sizing</h3>
+      <p class="small">Each rail is sized for twice its worst-case current. The minimum width keeps the temperature rise at 10&nbsp;°C or less (IPC-2221, outer layer, 1&nbsp;oz). The ideal width also keeps the voltage drop small. Drop to the minimum only for short necks.</p>
+      <table class="zebra tight">
+        <thead><tr><th>Net (segment)</th><th>Worst case</th><th class="num">Design I</th><th class="num">Ideal</th><th class="num">Min</th><th>Vias</th></tr></thead>
+        <tbody>
+          <tr><td><span class="net v5">VBUS</span> U1 → U2, U5</td><td>0.45 A: U2 at its 0.42 A trip, plus U5</td><td class="num">0.9 A</td><td class="num">0.8 mm</td><td class="num">0.3 mm</td><td>2 at the layer change</td></tr>
+          <tr><td><span class="net v5">ANC_5V</span> U2 → J1, U4</td><td>0.42 A constant-current limit</td><td class="num">0.85 A</td><td class="num">0.8 mm</td><td class="num">0.3 mm</td><td>none</td></tr>
+          <tr><td><span class="net v3">ANC_3V3</span> U4 → J1-13</td><td>0.1 A (IF limit)</td><td class="num">0.2 A</td><td class="num">0.5 mm</td><td class="num">0.25 mm</td><td>none</td></tr>
+          <tr><td><span class="net v3">ANC_3V3</span> → R8/R9</td><td>1.4 mA</td><td class="num">–</td><td class="num">0.25 mm</td><td class="num">0.15 mm</td><td>2 (bottom hop)</td></tr>
+          <tr><td><span class="net v3">+3V3</span> trunk</td><td>about 40 mA: 28 mA of LEDs, plus U6, U7 and the pull-ups</td><td class="num">0.1 A</td><td class="num">0.4 mm</td><td class="num">0.2 mm</td><td>2 above the module</td></tr>
+          <tr><td><span class="net gnd">GND</span></td><td>0.45 A ANC return</td><td class="num">0.9 A</td><td colspan="2" class="num">solid B.Cu pour</td><td>1 per SMD pad</td></tr>
+          <tr><td>Signals</td><td>≤ 20 mA (DATA shorted through 220&nbsp;Ω)</td><td class="num">–</td><td class="num">0.2 mm</td><td class="num">0.15 mm</td><td>1 per MCU line</td></tr>
+        </tbody>
+      </table>
+      <h3 style="margin-top:3.6mm">Netclasses</h3>
+      <table class="tight">
+        <thead><tr><th>Class</th><th>Nets</th><th class="num">Track</th><th class="num">Clearance</th><th class="num">Via</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">Default</td><td>everything else</td><td class="num">0.2 mm</td><td class="num">0.2 mm</td><td class="num">0.3 / 0.6 mm</td></tr>
+          <tr><td class="mono">PWR</td><td>VBUS, ANC_5V</td><td class="num">0.8 mm</td><td class="num">0.2 mm</td><td class="num">0.3 / 0.6 mm</td></tr>
+          <tr><td class="mono">PWR_LO</td><td>ANC_3V3, +3V3</td><td class="num">0.4 mm</td><td class="num">0.2 mm</td><td class="num">0.3 / 0.6 mm</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="c5 small stack">
+      <h3>Numbers behind the widths</h3>
+      <ul>
+        <li><b>Drop:</b> 1&nbsp;oz copper is about 0.5&nbsp;mΩ per square. The 25&nbsp;mm ANC_5V run is about 15&nbsp;mΩ at 0.8&nbsp;mm, which drops 6&nbsp;mV at 0.42&nbsp;A. The TPS2553 switch adds about 85&nbsp;mΩ (36&nbsp;mV). J1 stays well above 4.40&nbsp;V as long as VBUS ≥ 4.75&nbsp;V.</li>
+        <li><b>Vias:</b> a 0.3&nbsp;mm via is about 1.6&nbsp;mΩ and carries about 1&nbsp;A at a 10&nbsp;°C rise.</li>
+        <li><b>U4 thermal:</b> (5.0 − 3.3)&nbsp;V × 0.1&nbsp;A = 0.17&nbsp;W, about 40&nbsp;°C above ambient on minimum copper.</li>
+        <li><b>U2 thermal:</b> with its output shorted, U2 holds 0.42&nbsp;A and dissipates about 2&nbsp;W until thermal shutdown or firmware drops EN (F1).</li>
+      </ul>
+      <h3>Routing style</h3>
+      <ul>
+        <li>No 90° bends. Corners are 45° chamfers (1.0&nbsp;mm legs on wide tracks, 0.5&nbsp;mm on narrow ones).</li>
+        <li>Tracks enter a pad straight, centred on its axis, and no wider than the pad side.</li>
+        <li>No via in a pad, and every via ≥ 0.2&nbsp;mm from any pad edge, so mask expansion can't expose a tented ring.</li>
+        <li>Each protected signal passes over its TVS pin on the way to J1: no stubs, no vias. The SRV05-4 VP pin is left open, so ANC_5V can't be back-fed through the array.</li>
+        <li>U6 uses a VSSOP-8 footprint with 0.45&nbsp;mm pads. That leaves a 0.1&nbsp;mm solder-mask web between pins.</li>
+        <li>C6 and C11 lie parallel to the edge, so panel break-out flex doesn't load them across their length.</li>
+      </ul>
+    </div>
+  </div>
+</section>

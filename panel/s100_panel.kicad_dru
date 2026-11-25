@@ -1,0 +1,8 @@
+(version 1)
+
+(rule "Board_0-JP1 joint pads edge clearance"
+	(constraint edge_clearance (min 0.3mm))
+	(condition "A.memberOfFootprint('TREEA_JP1') || B.memberOfFootprint('TREEA_JP1')"))
+(rule "Board_3-ESD SOT-23-6 channel"
+	(constraint clearance (min 0.15mm))
+	(condition "(A.Type == 'Track' && (B.memberOfFootprint('CTRL_U8') || B.memberOfFootprint('CTRL_U9'))) || (B.Type == 'Track' && (A.memberOfFootprint('CTRL_U8') || A.memberOfFootprint('CTRL_U9')))"))

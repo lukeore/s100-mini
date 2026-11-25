@@ -1,0 +1,164 @@
+<!-- ============================================================ COVER -->
+<section class="page cover">
+  <div class="art"><img src="img/assembly_night.jpg" alt=""></div>
+  <div class="txt">
+    <div class="kicker">Project manual &middot; Issue 0</div>
+    <h1>S100<span>-</span>Mini</h1>
+    <div class="sub">A desk-sized drive controller with an open accessory port capable of lighting up Christmas.
+    </div>
+    <div class="ids">
+      <span><b>LO-002</b>S100-Mini controller</span>
+      <span><b>LO-003</b>Tree A</span>
+      <span><b>LO-004</b>Tree B</span>
+      <span><b>LO-005</b>Baseplate</span>
+    </div>
+  </div>
+  <div class="meta">
+    <div>Covers<b>Hardware, firmware, ANC accessory port</b></div>
+    <div>Status<b>Boards ordered, firmware in simulation</b></div>
+    <div>Author<b>Luke Orehawa &middot; 24 Nov 2026</b></div>
+    <div class="legal">&copy; 2026 Luke Orehawa · Licensed under CC BY 4.0</div>
+  </div>
+</section>
+
+<!-- ============================================================ CONTENTS -->
+<section class="page">
+  <div class="body">
+    <div class="c3 stack">
+      <h1>Contents</h1>
+      <div class="note small">
+        <h4>Reading on screen</h4>
+        The manual is set on A4 landscape so that a whole page fits a monitor at <b>Fit page</b>. Turn on the bookmarks
+        panel in your PDF viewer for the full outline.
+      </div>
+      <div class="ref small">
+        <h4>Printing</h4>
+        Pages tagged <span class="chip g" style="font-size:6pt;padding:0 1.2mm">REFERENCE</span> in the header hold
+        tables and data meant for the bench. They print cleanly on A4 or US Letter, landscape, at 100&nbsp;%, with no
+        dark backgrounds.
+      </div>
+    </div>
+    <div class="c9">
+      <nav class="toc"></nav>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ HOW TO USE -->
+<section class="page">
+  <div class="body">
+    <div class="c12">
+      <h1>Using this manual</h1>
+    </div>
+
+    <div class="c4 stack">
+      <h3>Who it is for</h3>
+      <div class="card">
+        <h4><span class="chip g">APP</span>Writing applications</h4>
+        <p>You want new lighting functions, a host-side tool or your own firmware. Read <a
+            href="#p{{page:ch1}}">chapter&nbsp;1</a>, then <a href="#p{{page:ch6}}">6 Firmware architecture</a> and <a
+            href="#p{{page:ch7}}">7 Programming</a>.
+          <a href="#p{{page:ch8}}">Chapter&nbsp;8</a> has the tree's pixel map and geometry.
+        </p>
+      </div>
+      <div class="card">
+        <h4><span class="chip">ACC</span>Designing accessory boards</h4>
+        <p>You want to build something that plugs into the ANC port. <a href="#p{{page:ch5}}">Chapter 5</a> is the
+          interface contract, and it is written to work on its own. <a href="#p{{page:ch3}}">Chapters 3</a> and <a
+            href="#p{{page:ch8}}">8</a> show how the host protects itself,
+          and how the tree meets the contract.</p>
+      </div>
+      <div class="card">
+        <h4><span class="chip o">BUILD</span>Building and bringing up</h4>
+        <p>You have the boards in your hand. See <a href="#p{{page:ch9}}">chapter 9</a> for panels, BOMs, hand-fit parts
+          and the bring-up checklist, and <a href="#p{{page:appA}}">Appendix&nbsp;A</a> for enclosure data.</p>
+      </div>
+    </div>
+
+    <div class="c4 stack">
+      <h3>Conventions</h3>
+      <p><b>Net colours.</b> Every pinout, diagram and table uses the same colour for the same kind of net:</p>
+      <div class="legend" style="flex-direction:column;gap:1.3mm">
+        <span><span class="net v5">ANC_5V</span> <span class="net v5">VBUS</span>&ensp;5&nbsp;V supply</span>
+        <span><span class="net v3">ANC_3V3</span> <span class="net v3">+3V3</span>&ensp;3.3&nbsp;V supply</span>
+        <span><span class="net gnd">GND</span>&ensp;ground</span>
+        <span><span class="net data">DATA</span>&ensp;5&nbsp;V host output (WS2812, UART, PWM)</span>
+        <span><span class="net i2c">SDA</span> <span class="net i2c">SCL</span>&ensp;buffered I²C</span>
+        <span><span class="net aux">AUX1–4</span>&ensp;3.3&nbsp;V general purpose / SPI</span>
+        <span><span class="net id">ID</span>&ensp;board identification</span>
+        <span><span class="net ctl">ANC_EN</span> <span class="net ctl">FAULT_n</span>&ensp;host control</span>
+      </div>
+      <p style="margin-top:2mm"><b>Requirement tags</b> such as <span class="req">PWR-03</span> or <span
+          class="req">IF-E31</span> point back to the clause in the source specification. Use them to trace a statement
+        here to its authority.</p>
+      <p><b>Signals</b> ending in <code>_n</code> are active low. <b>Pixel n</b> means WS2812 position <i>n</i> in the
+        chain, counted from 1. On the tree, reference <code>Dn</code> is always pixel <i>n</i>.</p>
+      <p><b>Coordinates</b> are KiCad board coordinates in millimetres (<i>y</i> grows downwards), unless a figure says
+        otherwise.</p>
+      <p style="margin-top:1mm"><b>Boxes.</b> Three kinds of box, each marked with its own icon:</p>
+      <div class="legend-box">
+        <div class="warn"><b>Warning</b>: could damage hardware, break a guarantee the host makes, or break an interface
+          rule. Read these before acting.</div>
+        <div class="note"><b>Information</b>: background, tips and how-to. Helpful, but nothing breaks if you skip it.
+        </div>
+        <div class="ref"><b>Reference</b>: points to another page, specification, file or tool where the full detail
+          lives.</div>
+      </div>
+    </div>
+
+    <div class="c4 stack">
+      <h3>Sources of truth</h3>
+      <p class="small">This manual brings the project's documents together. Where they disagree, the order of authority
+        is:</p>
+      <table class="tight">
+        <thead>
+          <tr>
+            <th>Source</th>
+            <th>Authoritative for</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">*.kicad_sch / *.kicad_pcb</td>
+            <td>Circuits, part values, placement</td>
+          </tr>
+          <tr>
+            <td class="mono">panel/production/*_rev1_*.csv, assembly/</td>
+            <td>Parts as ordered: JLC-placed and hand-fit, LCSC numbers</td>
+          </tr>
+          <tr>
+            <td class="mono">doc/anc-interface-spec.md</td>
+            <td>Accessory interface ANC-IF rev 1.9</td>
+          </tr>
+          <tr>
+            <td class="mono">doc/s100-tree-system-spec.md</td>
+            <td>System requirements v0.21</td>
+          </tr>
+          <tr>
+            <td class="mono">firmware/firmware_spec.md</td>
+            <td>Firmware behaviour v0.1</td>
+          </tr>
+          <tr>
+            <td class="mono">firmware/application/</td>
+            <td>What the code actually does</td>
+          </tr>
+          <tr>
+            <td class="mono">controller/layoutnotes.md</td>
+            <td>Layout decisions and rules</td>
+          </tr>
+          <tr>
+            <td class="mono">doc/enclosurenotes.md</td>
+            <td>Enclosure interface data</td>
+          </tr>
+          <tr>
+            <td class="mono">doc/open-items.md</td>
+            <td>Open items and known gaps</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="small muted">Regenerate this PDF with <code>tools/manual/build_images.py</code> (KiCad Python), then
+        <code>tools/manual/build_manual.py</code>.
+      </p>
+    </div>
+  </div>
+</section>
