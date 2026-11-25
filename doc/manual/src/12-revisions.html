@@ -39,7 +39,7 @@
       <table class="tight doc-ctl">
         <tbody>
           <tr><td>Document</td><td>S100-Mini Project Manual</td></tr>
-          <tr><td>This issue</td><td>Issue 0 · 24 Nov 2026</td></tr>
+          <tr><td>This issue</td><td>{{ISSUE}} · {{DATE}}</td></tr>
           <tr><td>Author</td><td>Luke Orehawa (LO)</td></tr>
           <tr><td>Licence</td><td>CC BY 4.0, page {{page:copyright}}</td></tr>
           <tr><td>Sources</td><td><code>doc/manual/src/</code></td></tr>
@@ -49,9 +49,9 @@
       <h3>Releasing a new issue</h3>
       <ol>
         <li>Complete this issue's row: date, pages, what changed and why. Name sections rather than page numbers when pages move.</li>
-        <li>Set <code>ISSUE</code> and <code>DATE</code> in <code>tools/manual/build_manual.py</code>, the cover line in <code>00-front.html</code>, and the <i>Document control</i> table above.</li>
-        <li>Rebuild: <code>build_images.py</code> with KiCad's Python if the boards changed, then <code>python tools\manual\build_manual.py</code>. The build must report <code>overflow: none</code>.</li>
-        <li>Commit the PDF and its sources together and tag the commit, e.g. <code>manual-issue-1</code>.</li>
+        <li>Set <code>issue</code> and <code>date</code> in <code>doc/manual/manual.json</code>. The cover and the <i>Document control</i> table above follow it.</li>
+        <li>Rebuild: <code>build_images.py</code> with KiCad's Python if the boards changed, then <code>python doc\manual\kit\build_manual.py</code>. The build must report <code>overflow: none</code>.</li>
+        <li>Commit the sources and push a tag, e.g. <code>manual-issue-1</code>. CI builds the PDF and publishes it as a GitHub release.</li>
       </ol>
       <div class="note"><h4>Issue numbers</h4>A new issue is needed when hardware, firmware or an interface changes, or when a reader could build or program something wrongly from the old text. Typos and layout fixes can wait for the next issue.</div>
     </div>

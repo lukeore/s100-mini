@@ -36,12 +36,12 @@
           <tr><td colspan="3"><b>This manual</b></td></tr>
           <tr><td>Blender</td><td class="mono">5.1.0</td><td>Assembly renders (Cycles, AgX), driven by <code>render_assembly.py</code></td></tr>
           <tr><td>KiCad 3D renderer</td><td class="mono">10.0.3</td><td>Board renders (<code>kicad-cli pcb render</code>)</td></tr>
-          <tr><td>Microsoft Edge, headless</td><td class="mono">158.0.4370.33</td><td>HTML → PDF printing and the page overflow check</td></tr>
-          <tr><td>Python (system)</td><td class="mono">3.12.10</td><td><code>build_manual.py</code>, <code>preview.py</code></td></tr>
+          <tr><td>Microsoft Edge, headless</td><td class="mono">158.0.4370.33</td><td>HTML → PDF printing and the page overflow check (Chrome in CI)</td></tr>
+          <tr><td>Python (system)</td><td class="mono">3.12.10</td><td>Manual kit: <code>build_manual.py</code>, <code>preview.py</code></td></tr>
           <tr><td>&nbsp;&nbsp;pypdf</td><td class="mono">7.1.1</td><td>PDF metadata, outline view, overflow report</td></tr>
           <tr><td>&nbsp;&nbsp;PyMuPDF (MuPDF)</td><td class="mono">2.1 (1.28.6)</td><td>Page previews for review</td></tr>
           <tr><td>&nbsp;&nbsp;Pillow</td><td class="mono">11.0.0</td><td>Image post-processing</td></tr>
-          <tr><td>Fonts: Space Grotesk, Inter, JetBrains Mono</td><td>google/fonts, 24 Nov 2026</td><td>Variable TTFs in <code>doc/manual/fonts/</code>, SIL OFL 1.1</td></tr>
+          <tr><td>Fonts: Space Grotesk, Inter, JetBrains Mono</td><td>google/fonts, 24 Nov 2026</td><td>Variable TTFs in <code>doc/manual/kit/fonts/</code>, SIL OFL 1.1</td></tr>
           <tr><td colspan="3"><b>General</b></td></tr>
           <tr><td>Git</td><td class="mono">2.49.0</td><td>Version control</td></tr>
           <tr><td>Windows 11 Pro</td><td class="mono">10.0.26300</td><td>Host OS for all of the above</td></tr>
@@ -78,9 +78,9 @@
           <tr><td class="mono">firmware/application/run_sim.py</td><td>CPython or MicroPython unix</td><td>–</td><td>Terminal simulator with bench commands</td><td>–</td></tr>
           <tr><td class="mono">tools/manual/build_images.py</td><td>KiCad Python</td><td>pcbnew, kicad-cli, Blender, Pillow</td><td>Every image in this manual, plus the mm → pixel calibration for overlays</td><td class="mono">doc/manual/img/*</td></tr>
           <tr><td class="mono">tools/manual/render_assembly.py</td><td>Blender's Python</td><td>bpy</td><td>Assembles the four GLB exports and renders the hero, night, exploded and plan views</td><td class="mono">doc/manual/.cache/raw/*</td></tr>
-          <tr><td class="mono">tools/manual/build_manual.py</td><td>any Python 3</td><td>pypdf, Edge</td><td>Assembles the pages, checks the layout, prints the PDF</td><td class="mono">doc/manual/*.pdf</td></tr>
+          <tr><td class="mono">doc/manual/kit/build_manual.py</td><td>any Python 3</td><td>pypdf, Edge or Chrome</td><td>Manual kit (submodule): assembles the pages, checks the layout, prints the PDF</td><td class="mono">doc/manual/*.pdf</td></tr>
           <tr><td class="mono">tools/manual/shoot_simulator.py</td><td>any Python 3</td><td>Playwright, Pillow, Edge</td><td>The simulator screenshot and element boxes (start <code>serve.py 8765</code> first)</td><td class="mono">doc/manual/img/simulator.*</td></tr>
-          <tr><td class="mono">tools/manual/preview.py</td><td>any Python 3</td><td>PyMuPDF</td><td>Rasterises pages for review</td><td class="mono">doc/manual/.cache/preview/*</td></tr>
+          <tr><td class="mono">doc/manual/kit/preview.py</td><td>any Python 3</td><td>PyMuPDF</td><td>Rasterises pages for review</td><td class="mono">doc/manual/.cache/preview/*</td></tr>
         </tbody>
       </table>
     </div>

@@ -1,0 +1,3 @@
+[submodule "doc/manual/kit"]
+	path = doc/manual/kit
+	url = https://github.com/lukeore/manual-kit.git

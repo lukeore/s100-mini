@@ -11,3 +11,8 @@ __pycache__/
 
 # project manual build cache
 doc/manual/.cache/
+
+# project manual build output: the PDF is published as a GitHub release on each manual-issue-N tag
+doc/manual/*.pdf
+doc/manual/manual.print.html
+doc/manual/manual.check.html

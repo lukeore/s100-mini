@@ -14,16 +14,19 @@ circuits, power limiting, the display and keys, the accessory port interface,
 the firmware, programming and the simulator, the tree, the build and bring-up,
 schematics and the tools used.
 
-- **[S100-Mini Project Manual (PDF)](doc/manual/S100-Mini_Project_Manual.pdf)**:
-  read it here on GitHub, or download it. A4 landscape, made to read on screen;
-  pages tagged REFERENCE print cleanly.
+- **[S100-Mini Project Manual, Issue 0 (PDF)](https://github.com/lukeore/s100-mini/releases/download/manual-issue-0/S100-Mini_Project_Manual.pdf)**:
+  A4 landscape, made to read on screen; pages tagged REFERENCE print cleanly.
+  Every issue is on the [releases page](https://github.com/lukeore/s100-mini/releases);
+  CI builds it from the sources here, so the PDF isn't committed.
 
-The manual's sources are in [doc/manual/src/](doc/manual/src/). To rebuild it,
-see the manual's revision history page, or run:
+The manual's sources are in [doc/manual/](doc/manual/), and its style and build
+scripts come from the [manual kit](https://github.com/lukeore/manual-kit), a
+submodule at `doc/manual/kit`. Clone with `--recurse-submodules`, or run
+`git submodule update --init`. To rebuild:
 
 ```powershell
 & "C:\Program Files\KiCad\10.0\bin\python.exe" tools\manual\build_images.py   # only if the boards changed
-python tools\manual\build_manual.py
+python doc\manual\kit\build_manual.py
 ```
 
 ## Repository

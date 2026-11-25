@@ -1,0 +1,15 @@
+{
+  "title": "S100-Mini Project Manual",
+  "output": "S100-Mini_Project_Manual.pdf",
+  "issue": "Issue 0",
+  "date": "24 November 2026",
+
+  "brand_html": "S100<b>-</b>Mini",
+  "header_label": "Project manual",
+  "footer_html": "&copy; 2026 Luke Orehawa &middot; CC BY 4.0",
+
+  "author": "Luke Orehawa",
+  "copyright": "(c) 2026 Luke Orehawa. Licensed under CC BY 4.0.",
+  "subject": "S100-Mini controller, ANC accessory port, tree accessory: hardware and firmware reference",
+  "keywords": "S100-Mini, LO-002, LO-003, LO-004, LO-005, RP2040, MicroPython, WS2812"
+}
