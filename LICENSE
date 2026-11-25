@@ -32,8 +32,10 @@ Third-party material, not covered by the licences above:
   - controller/3dmodels/: component 3D models from their manufacturers or
     distributors (Seeed Studio XIAO RP2040, XKB and XUNPU switches), under
     their own terms.
-  - doc/manual/fonts/: Space Grotesk, Inter and JetBrains Mono, under the SIL
-    Open Font License 1.1 (doc/manual/fonts/OFL.txt).
+  - doc/manual/kit/: the manual kit (https://github.com/lukeore/manual-kit), a
+    git submodule with its own LICENSE: MIT for its scripts, CC-BY-4.0 for its
+    style, and the SIL Open Font License 1.1 for its fonts (Space Grotesk,
+    Inter, JetBrains Mono).
   - Footprints, symbols and 3D models taken from the KiCad libraries are under
     the KiCad libraries licence (CC-BY-SA-4.0 with an exception that lets them
     be used in designs under any licence).
