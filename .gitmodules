@@ -1,3 +1,6 @@
 [submodule "doc/manual/kit"]
 	path = doc/manual/kit
 	url = https://github.com/lukeore/manual-kit.git
+[submodule "firmware/lib/mp_ironplc_vm"]
+	path = firmware/lib/mp_ironplc_vm
+	url = https://github.com/lukeore/mp_ironplc_vm.git

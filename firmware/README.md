@@ -35,10 +35,20 @@ After changing a PCB, regenerate the simulator's images and LED positions:
 
 ## Target (when the boards arrive)
 
+[mpremote](https://docs.micropython.org/en/latest/reference/mpremote.html) copies files to the board over USB. Use it for both the MicroPython application and the PLC program (`plcapp.iplc`). Install it once with Python 3:
+
+```powershell
+pip install mpremote
+```
+
+It finds the board by itself. If several are plugged in, add `connect COMn` after `mpremote`. Then:
+
 ```powershell
 mpremote mip install usb-device-cdc
 mpremote cp -r firmware\application\app firmware\application\hal :
 mpremote cp firmware\application\board_constants.py firmware\application\usbcdc.py firmware\application\boot.py firmware\application\main.py :
+mpremote cp -r firmware\lib\mp_ironplc_vm\module\ironplc :lib/
+mpremote cp plcapp.iplc :          # PLC program (firmware_spec.md §7)
 mpremote reset
 ```
 

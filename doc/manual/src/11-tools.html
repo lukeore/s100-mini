@@ -19,8 +19,9 @@
           <tr><td colspan="3"><b>Firmware</b></td></tr>
           <tr><td>MicroPython, rp2 port</td><td class="mono">v1.29.0 †</td><td>Runtime on the XIAO RP2040 <span class="req">SW-01</span></td></tr>
           <tr><td>micropython-lib usb-device-cdc</td><td>latest via <code>mip</code></td><td>CDC#2. Not pinned: record the version installed at bring-up</td></tr>
-          <tr><td>mpremote</td><td>not recorded</td><td>Deploying files, REPL</td></tr>
+          <tr><td>mpremote</td><td>not recorded</td><td>Copies the MicroPython application and the PLC program to the board; REPL. <code>pip install mpremote</code></td></tr>
           <tr><td>mpy-cross</td><td class="mono">v1.29.0 †</td><td>Compile check of the target files</td></tr>
+          <tr><td>IronPLC compiler</td><td class="mono" style="white-space:nowrap">v0.254.0 †</td><td>ST → <code>plcapp.iplc</code> (PLC mode). <code>github.com/ironplc/ironplc</code></td></tr>
           <tr><td colspan="3"><b>Simulation and tests</b></td></tr>
           <tr><td>CPython</td><td class="mono">3.12.10</td><td><code>tests/run.py</code> (38 pass), <code>run_sim.py</code>, <code>serve.py</code></td></tr>
           <tr><td>MicroPython unix port</td><td class="mono">v1.29.0 †</td><td>Alternative test runner</td></tr>

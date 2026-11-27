@@ -90,8 +90,9 @@
           <tr><td style="white-space:nowrap">{{seg:0xF7:7}}{{seg:0x3E:7}}</td><td class="mono">0.2</td><td>Function 02, output running (Hz lit)</td></tr>
           <tr><td style="white-space:nowrap">{{seg:0x77:7}}{{seg:0x3E:7}}</td><td class="mono">02</td><td>Function 02, output not running</td></tr>
           <tr><td style="white-space:nowrap">{{seg:0x08:7}}{{seg:0x08:7}}</td><td class="mono">--</td><td>No accessory fitted (ID NONE)</td></tr>
-          <tr><td style="white-space:nowrap">{{seg:0x0F:7}}{{seg:0x60:7}}</td><td class="mono">F1</td><td>Active fault. Priority F1, F3, F5, F6, F4</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0x0F:7}}{{seg:0x60:7}}</td><td class="mono">F1</td><td>Active fault. Priority F1, F3, F5, F6, F7, F4</td></tr>
           <tr><td style="white-space:nowrap">{{seg:0x2F:7}}{{seg:0x17:7}}</td><td class="mono">PC</td><td>Live pixel mode (<code>PIX</code> commands)</td></tr>
+          <tr><td style="white-space:nowrap">{{seg:0x2F:7}}{{seg:0x13:7}}</td><td class="mono">PL</td><td>PLC mode, unless the program drives the display. 1.5&nbsp;s: <code>nP</code> no program, <code>Ld</code> left the mode</td></tr>
           <tr><td style="white-space:nowrap">{{seg:0x5B:7}}{{seg:0x5D:7}}</td><td class="mono">b5</td><td>1.5&nbsp;s after a brightness change (b1–b9; bF = 100&nbsp;%)</td></tr>
           <tr><td style="white-space:nowrap">{{seg:0x5A:7}}{{seg:0x4A:7}}</td><td class="mono">on</td><td>1.5&nbsp;s after ANC on; <code>oF</code> after off</td></tr>
         </tbody>
@@ -185,10 +186,11 @@
           <tr><td>BTN2 short</td><td>Previous function</td></tr>
           <tr><td>BTN2 long ≥ 1 s</td><td>Brightness step 10 → 25 → 50 → 75 → 100 → 10&nbsp;%</td></tr>
           <tr><td>Both long ≥ 1 s</td><td>ANC output on / off</td></tr>
-          <tr><td>Any press with F1 latched or retrying</td><td>Clears F1 and retries; the press does nothing else</td></tr>
+          <tr><td>BTN1 long ≥ 1 s</td><td>Enter or leave PLC mode (page {{page:plc}})</td></tr>
+          <tr><td>Any press with F1 latched or retrying</td><td>Clears F1 and retries; the press does nothing else. Clears F7 too</td></tr>
         </tbody>
       </table>
-      <p class="muted" style="margin-top:1.4mm">"Short" fires on release, unless a long-press event has already fired. "Long" fires once, while the key is still held.</p>
+      <p class="muted" style="margin-top:1.4mm">"Short" fires on release, unless a long-press event has already fired. "Long" fires once, while the key is still held. In PLC mode, short presses go to the program and long presses keep these actions.</p>
     </div>
     <div class="c4 small">
       <h3>Settings persistence <span class="req">FW-02</span></h3>

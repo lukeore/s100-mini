@@ -3,7 +3,7 @@
   <div class="side">
     <div class="no">07</div>
     <h1>Programming the S100-Mini</h1>
-    <p>There are three levels to work at. You can add <b style="color:#fff">lighting functions</b> to the tree; that is one Python function each. You can add a <b style="color:#fff">board definition</b> for a new accessory. Or you can drive the controller from a PC or browser over the <b style="color:#fff">CDC#2 command port</b> without touching the firmware.</p>
+    <p>There are four levels to work at. You can add <b style="color:#fff">lighting functions</b> to the tree; that is one Python function each. You can add a <b style="color:#fff">board definition</b> for a new accessory. You can drive the controller from a PC or browser over the <b style="color:#fff">CDC#2 command port</b> without touching the firmware. Or you can write an IEC&nbsp;61131-3 <b style="color:#fff">PLC program</b> and run it in PLC mode.</p>
     <p>Develop on the simulator first. The code you test there is the code that runs on the board.</p>
     <nav class="toc-mini"></nav>
   </div>
@@ -185,6 +185,7 @@ BOARDS[<span class="s">'ID2'</span>] = {<span class="s">'name'</span>: <span cla
           <tr><td class="mono">PIX ALL r g b</td><td class="mono">OK PIX</td><td>Live mode: set every pixel</td></tr>
           <tr><td class="mono">PIX CLR</td><td class="mono">OK PIX CLR</td><td>Live mode, all black</td></tr>
           <tr><td class="mono">PIX OFF</td><td class="mono">OK PIX OFF</td><td>Leave live mode, back to the function</td></tr>
+          <tr><td class="mono">PLC …</td><td class="mono">PLC RUN 2148</td><td>PLC mode and its commands, page {{page:plc}}</td></tr>
         </tbody>
       </table>
       <p class="small muted" style="margin-top:1.4mm">Live frames still go through brightness and the 300&nbsp;mA limiter. While live mode is on, the display shows "PC". Input that grows past 256 bytes without a line end is discarded.</p>
@@ -257,12 +258,16 @@ s.write(<span class="s">b'PIX ALL 0 40 0\n'</span>); print(s.readline())</pre>
     </div>
     <div class="c6 small stack">
       <h3>Deploying to the board</h3>
+      <p><b>mpremote</b>, MicroPython's own command-line tool, copies files to the board over USB. Use it for both the MicroPython application and the PLC program, <code>plcapp.iplc</code>. Install it once on the PC with Python 3: <code>pip install mpremote</code>. It finds the board by itself. If several are plugged in, add <code>connect COMn</code> after <code>mpremote</code>.</p>
 <pre class="light"><span class="c"># once: flash MicroPython v1.29.0 (hold BOOT, drop the UF2 on RPI-RP2)</span>
+pip install mpremote
 mpremote mip install usb-device-cdc
 mpremote cp -r firmware\application\app firmware\application\hal :
 mpremote cp firmware\application\board_constants.py ^
             firmware\application\usbcdc.py ^
             firmware\application\boot.py firmware\application\main.py :
+mpremote cp -r firmware\lib\mp_ironplc_vm\module\ironplc :lib/
+mpremote cp plcapp.iplc :     <span class="c"># PLC program, page {{page:plc}}</span>
 mpremote reset</pre>
       <p>Interrupt <code>main.py</code> from the REPL with <kbd>Ctrl-C</kbd>. Its <code>finally</code> block switches the port off. Re-run it with <code>import main</code>.</p>
       <h3>Web simulator <span class="req">SW-08</span></h3>
@@ -363,6 +368,242 @@ python firmware\simulator\serve.py --no-browser <span class="c"># server only</s
       </table>
       <div class="warn"><h4>Model, not measurement</h4>Currents come from <code>board_constants.py</code>. The per-LED values are estimates until bring-up step 10 measures them (page {{page:constants}}). Timing runs on simulated ticks, not RP2040 cycles. Prove power and timing on the hardware.</div>
       <p class="muted">For scripted tests and a text-only bench, use <code>run_sim.py</code> and <code>tests/run.py</code> (page {{page:host-tools}}).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PLC MODE -->
+<section class="page" id="plc">
+  <div class="body">
+    <div class="c12"><h2>PLC mode: running an <span class="k">IronPLC program</span></h2>
+      <p class="lede" style="margin:0">PLC mode runs your own IEC&nbsp;61131-3 program in place of the lighting functions. The program is compiled by IronPLC into a <code>.iplc</code> container. On the board it runs in a pure-Python VM, the <code>ironplc</code> package from <code>firmware/lib/mp_ironplc_vm</code>. It talks to the hardware only through two process images.</p></div>
+    <figure class="c7">
+<svg class="dg" viewBox="0 0 520 150">
+  <rect class="zone" x="4" y="4" width="512" height="142" rx="6"/>
+  <text class="t-s" x="12" y="18">every PLC_SCAN_MS = 20 ms, from App.tick()</text>
+  <rect class="blk" x="14" y="30" width="96" height="104" rx="4"/>
+  <text class="t-h mid" x="62" y="46">Board inputs</text>
+  <text class="t-m tctl mid" x="62" y="64">short presses</text>
+  <text class="t-m tid mid" x="62" y="80">board ID</text>
+  <text class="t-m taux mid" x="62" y="96">AUX1–4, AUX4 mV</text>
+  <text class="t-m tctl mid" x="62" y="112">ANC state, faults</text>
+  <text class="t-m mid" x="62" y="128">PLC IN (USB)</text>
+  <path class="w" d="M110 82H130"/><use href="#arrow-r" x="130" y="82"/>
+  <rect class="ic" x="136" y="62" width="62" height="40" rx="3"/>
+  <text class="t-mb mid" x="167" y="80">proc_in</text><text class="t-s mid" x="167" y="93">S100_IN</text>
+  <path class="w" d="M198 82H212"/><use href="#arrow-r" x="212" y="82"/>
+  <rect class="blk-a" x="218" y="56" width="82" height="52" rx="4"/>
+  <text class="t-h mid" x="259" y="78">rt.step()</text><text class="t-s mid" x="259" y="93">one scan</text>
+  <path class="w" d="M300 82H314"/><use href="#arrow-r" x="314" y="82"/>
+  <rect class="ic" x="320" y="62" width="62" height="40" rx="3"/>
+  <text class="t-mb mid" x="351" y="80">proc_out</text><text class="t-s mid" x="351" y="93">S100_OUT</text>
+  <path class="w" d="M382 82H396"/><use href="#arrow-r" x="396" y="82"/>
+  <rect class="blk" x="402" y="30" width="104" height="104" rx="4"/>
+  <text class="t-h mid" x="454" y="46">Firmware guards</text>
+  <text class="t-m tdata mid" x="454" y="64">pixels · 300 mA</text>
+  <text class="t-m mid" x="454" y="80">display · 14 seg</text>
+  <text class="t-m tctl mid" x="454" y="96">ANC_EN rules</text>
+  <text class="t-m taux mid" x="454" y="112">AUX (P3 only)</text>
+  <text class="t-m mid" x="454" y="128">PLC OUT? (USB)</text>
+</svg>
+      <figcaption><span class="fig-num">Figure 7.2</span> One scan: copy the inputs, run the program once, apply the outputs. Outputs are requests. The 300&nbsp;mA limit, the segment limit, F1, the ID check and the watchdog still win <span class="req">PLC-08</span> <span class="req">PLC-10</span>.</figcaption>
+    </figure>
+    <div class="c5 small stack">
+      <h3>Entering and leaving <span class="req">PLC-04…07</span></h3>
+      <table class="tight zebra">
+        <tbody>
+          <tr><td>Enter</td><td><b>BTN1 long</b> or <code>PLC ON</code>. Also works with no board fitted; the program then sees BOARD&nbsp;=&nbsp;−1</td></tr>
+          <tr><td>No program</td><td>No <code>/plcapp.iplc</code>: "nP" for 1.5&nbsp;s, stays in function mode</td></tr>
+          <tr><td>Running</td><td>"PL" on the display. Short presses go to the program. Long presses keep their firmware actions</td></tr>
+          <tr><td>Leave</td><td><b>BTN1 long</b> again, or <code>PLC OFF</code>. "Ld", then the saved function resumes</td></tr>
+          <tr><td>Power cycle</td><td>Resumes in PLC mode if it was running when power went off</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="c4 small stack">
+      <h3>Your first program</h3>
+      <ol>
+        <li>Include the types from <code>firmware/plc/s100_io.st</code> (page {{page:plc-io}}) and declare <code>proc_in : S100_IN</code> and <code>proc_out : S100_OUT</code>.</li>
+        <li>Compile it with IronPLC to <code>plcapp.iplc</code>, for example in the online playground (workflow, page {{page:plc-dev}}).</li>
+        <li>Copy it to the board with mpremote (<code>pip install mpremote</code>, page {{page:host-tools}}): <code>mpremote cp plcapp.iplc :</code></li>
+        <li>Hold BTN1 for 1&nbsp;s. The file is read again on every entry, so a new program runs from the next entry.</li>
+      </ol>
+      <h3>Limits <span class="req">PLC-03</span></h3>
+      <p>One task, ≤&nbsp;16&nbsp;KiB of code and constants, 1&nbsp;KiB of operand stack. No REAL, LINT, LWORD or STRING. Time comes from the scan, so TON, TOF and TP work as normal.</p>
+    </div>
+    <div class="c4 small stack">
+      <h3>Example: blink the star</h3>
+<pre class="light"><span class="k">PROGRAM</span> main
+  <span class="k">VAR</span>
+    proc_in  : S100_IN;
+    proc_out : S100_OUT;
+    blink    : TON;
+    on       : BOOL;
+  <span class="k">END_VAR</span>
+  blink(IN := <span class="k">NOT</span> blink.Q, PT := <span class="n">T#500ms</span>);
+  <span class="k">IF</span> blink.Q <span class="k">THEN</span> on := <span class="k">NOT</span> on; <span class="k">END_IF</span>;
+  <span class="k">IF</span> proc_in.BTN1_SHORT <span class="k">THEN</span>
+    proc_out.ANC_REQ := <span class="k">NOT</span> proc_out.ANC_REQ;
+  <span class="k">END_IF</span>;
+  <span class="k">IF</span> on <span class="k">THEN</span> proc_out.PIX[<span class="n">16</span>] := <span class="n">DWORD#16#FFC000</span>;
+  <span class="k">ELSE</span> proc_out.PIX[<span class="n">16</span>] := <span class="n">DWORD#0</span>; <span class="k">END_IF</span>;
+  proc_out.PIX[<span class="n">26</span>] := proc_out.PIX[<span class="n">16</span>];
+<span class="k">END_PROGRAM</span></pre>
+      <p class="muted">BTN1 short switches the port on and off. The port also needs the user switch on (both long).</p>
+    </div>
+    <div class="c4 small stack">
+      <h3>CDC#2 commands</h3>
+      <table class="tight zebra">
+        <tbody>
+          <tr><td class="mono">PLC ON | OFF</td><td>Enter or leave. Replies <code>PLC RUN &lt;bytes&gt;</code>, <code>PLC NONE</code> or <code>PLC OFF &lt;reason&gt;</code></td></tr>
+          <tr><td class="mono">PLC?</td><td>State, program size, scan count, last scan time (µs), last error</td></tr>
+          <tr><td class="mono">PLC IN i v</td><td>Set USB input <i>i</i> (0–7)</td></tr>
+          <tr><td class="mono">PLC OUT?</td><td>Read the eight USB outputs</td></tr>
+          <tr><td class="mono">PLC PEEK name<br>PLC POKE name v</td><td>Read or write a program variable by name</td></tr>
+        </tbody>
+      </table>
+      <p class="muted"><code>PIX</code> is refused in PLC mode. <code>FN</code> and <code>BRI</code> are saved and take effect after you leave.</p>
+      <div class="warn small"><h4>F7: program fault <span class="req">PLC-12…14</span></h4>A load error, a VM trap or three very slow scans in a row leave PLC mode with F7. The VM has no instruction limit, so an endless loop stalls the firmware until the watchdog resets it. After a watchdog reset, PLC mode does not resume; F7 shows instead.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PLC WORKFLOW -->
+<section class="page" id="plc-dev">
+  <div class="body">
+    <div class="c12"><h2>PLC development workflow</h2>
+      <p class="small muted" style="margin:0">Develop and test the logic in the IronPLC online playground, which needs no install. Download the compiled <code>.iplc</code> from the browser, copy it to the S100-Mini with mpremote, then check it over the CDC#2 port.</p></div>
+    <figure class="c12">
+<svg class="dg" viewBox="0 0 820 132">
+  <rect class="zone" x="2" y="18" width="508" height="110" rx="6"/><text class="t-s" x="10" y="12">PC · browser and command line</text>
+  <rect class="zone" x="526" y="18" width="292" height="110" rx="6"/><text class="t-s" x="534" y="12">S100-Mini · LO-002</text>
+  <rect class="blk-d" x="12" y="32" width="112" height="58" rx="4"/>
+  <text class="t-mb t-w mid" x="68" y="50">1 · Playground</text><text class="t-s t-w mid" x="68" y="65">write, compile, run</text><text class="t-s t-w mid" x="68" y="79">playground.ironplc.com</text>
+  <path class="w" d="M124 61H132"/><use href="#arrow-r" x="132" y="61"/>
+  <rect class="blk" x="138" y="32" width="112" height="58" rx="4"/>
+  <text class="t-mb mid" x="194" y="50">2 · Download</text><text class="t-s mid" x="194" y="65">console snippet</text><text class="t-m mid" x="194" y="79">→ plcapp.iplc</text>
+  <path class="w" d="M250 61H258"/><use href="#arrow-r" x="258" y="61"/>
+  <rect class="blk" x="264" y="32" width="112" height="58" rx="4" style="stroke-dasharray:4 3"/>
+  <text class="t-mb mid" x="320" y="50">3 · Desktop</text><text class="t-s mid" x="320" y="65">optional check</text><text class="t-m mid" x="320" y="79">simulator.py</text>
+  <path class="w" d="M376 61H384"/><use href="#arrow-r" x="384" y="61"/>
+  <rect class="blk" x="390" y="32" width="112" height="58" rx="4"/>
+  <text class="t-mb mid" x="446" y="50">4 · Transfer</text><text class="t-m mid" x="446" y="65">mpremote cp</text><text class="t-m mid" x="446" y="79">plcapp.iplc :</text>
+  <path class="w data" d="M502 61H530"/><use href="#arrow-r" x="530" y="61" style="color:var(--n-data)"/><text class="t-s tdata mid" x="516" y="54">USB</text>
+  <rect class="blk-a" x="536" y="32" width="124" height="58" rx="4"/>
+  <text class="t-mb mid" x="598" y="50">5 · Run</text><text class="t-s mid" x="598" y="65">BTN1 long or PLC ON</text><text class="t-s mid" x="598" y="79">display "PL"</text>
+  <path class="w" d="M660 61H668"/><use href="#arrow-r" x="668" y="61"/>
+  <rect class="blk" x="674" y="32" width="136" height="58" rx="4"/>
+  <text class="t-mb mid" x="742" y="50">6 · Check</text><text class="t-s mid" x="742" y="65">over CDC#2</text><text class="t-m mid" x="742" y="79">PLC?  PEEK  OUT?</text>
+  <path class="w dash" d="M742 90V112H68V96"/><use href="#arrow-r" x="68" y="96" transform="rotate(-90 68 96)"/>
+  <text class="t-s mid" x="405" y="108">change the program and go round again</text>
+</svg>
+      <figcaption><span class="fig-num">Figure 7.3</span> PLC development loop. The file is read on every entry to PLC mode, so after step 4 leave and re-enter the mode (BTN1 long, twice); no reset is needed <span class="req">PLC-01</span> <span class="req">PLC-02</span>.</figcaption>
+    </figure>
+    <div class="c4 small stack">
+      <h3>1 · Write and test in the playground</h3>
+      <p>Open <b>playground.ironplc.com</b>. Paste the types from <code>firmware/plc/s100_io.st</code> at the top of the editor, then your <code>PROGRAM</code> under them. The playground compiles only what is in the editor, so the types must be there too.</p>
+      <p>Compile and run it there until the logic is right. In the playground, <code>proc_in</code> stays at zero: no buttons, no board. Write test values into a copy of the inputs, or test the button logic on the board in step 6.</p>
+      <h3>3 · Desktop check (optional)</h3>
+<pre class="light">python firmware\lib\mp_ironplc_vm\simulator\^
+simulator.py plcapp.iplc</pre>
+      <p>Runs the file in the same VM as the board, in CPython. It shows the process images as hex and lets you write variables and step scans. It catches an <i>UnsupportedError</i> before the file goes to the board.</p>
+      <div class="note small"><h4>If it stops</h4><code>PLC TRAP &lt;V-code&gt;</code> or <code>F7</code>: the program faulted. Look up the V-code in the IronPLC docs, fix it in the playground and go round again.</div>
+    </div>
+    <div class="c4 small stack">
+      <h3>2 · Download the <code>.iplc</code></h3>
+      <p>Once it compiles cleanly, press <kbd>F12</kbd>, open <i>Console</i> and paste this snippet. Chrome and Edge ask you to type <code>allow pasting</code> the first time.</p>
+<pre><span class="k">const</span> m = <span class="k">await</span> import(
+  <span class="s">'/pkg/ironplc_playground.js'</span>);
+<span class="k">await</span> m.default();
+<span class="k">const</span> src =
+  document.getElementById(<span class="s">'editor'</span>).value;
+<span class="k">const</span> res = JSON.parse(
+  m.compile(src, <span class="s">""</span>, <span class="s">""</span>, <span class="s">""</span>));
+<span class="k">if</span> (!res.ok) { console.log(res.diagnostics);
+  <span class="k">throw new</span> Error(<span class="s">"compile failed"</span>); }
+<span class="k">const</span> bytes = Uint8Array.from(atob(res.bytecode),
+  c =&gt; c.charCodeAt(<span class="n">0</span>));
+<span class="k">const</span> a = Object.assign(
+  document.createElement(<span class="s">'a'</span>), {
+  href: URL.createObjectURL(<span class="k">new</span> Blob([bytes])),
+  download: <span class="s">'program.iplc'</span> });
+a.click();</pre>
+      <p>The browser saves <code>program.iplc</code>; rename it <b><code>plcapp.iplc</code></b>. The snippet (from <code>mp_ironplc_vm/CLAUDE.md</code>) calls the playground's own compiler, so a playground update can break it.</p>
+    </div>
+    <div class="c4 small stack">
+      <h3>4 · Transfer · 5 · Run</h3>
+<pre class="light">mpremote cp plcapp.iplc :   <span class="c"># to /</span>
+mpremote ls :               <span class="c"># check</span></pre>
+      <p>Install mpremote with <code>pip install mpremote</code> (page {{page:host-tools}}) and close any terminal using the REPL port. Then hold BTN1 for 1&nbsp;s or send <code>PLC ON</code>. "nP" means no <code>/plcapp.iplc</code>.</p>
+      <h3>6 · Check over CDC#2</h3>
+      <p>Use the web simulator's console with <i>Connect device…</i> (page {{page:sim}}), or any serial terminal on the CDC#2 port.</p>
+      <table class="tight zebra">
+        <tbody>
+          <tr><td class="mono" style="white-space:nowrap">PLC ON</td><td><code>PLC RUN &lt;bytes&gt;</code>: loaded and running. <code>PLC NONE</code>: no file</td></tr>
+          <tr><td class="mono" style="white-space:nowrap">PLC?</td><td>Scan count rising and scan time well under 20&nbsp;ms; no last error</td></tr>
+          <tr><td class="mono" style="white-space:nowrap">PLC PEEK on</td><td>Read any program variable by name</td></tr>
+          <tr><td class="mono" style="white-space:nowrap">PLC POKE on 1</td><td>Force a variable to test a branch</td></tr>
+          <tr><td class="mono" style="white-space:nowrap">PLC IN 0 42</td><td>Feed <code>USB_IN[0]</code> as a test input</td></tr>
+          <tr><td class="mono" style="white-space:nowrap">PLC OUT?</td><td>Read <code>USB_OUT[0..7]</code>, e.g. debug values</td></tr>
+          <tr><td class="mono" style="white-space:nowrap">STAT?</td><td>Current, ANC state and faults while it runs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PLC PROCESS IMAGE -->
+<section class="page" data-ref id="plc-io">
+  <div class="body">
+    <div class="c12"><h2>PLC process image: <code style="font-size:13pt">S100_IN</code> and <code style="font-size:13pt">S100_OUT</code> <span class="req" style="font-size:7pt;vertical-align:middle">PLC · §7.4–7.6</span></h2>
+      <p class="small muted" style="margin:0">Each field is one 8-byte slot, in declaration order. The types are in <code>firmware/plc/s100_io.st</code>. Keep the reserved fields so later fields stay on their slot numbers; you may drop fields from the end. A plain <code>ARRAY [0..n] OF DINT</code> indexed by slot works too. Zero is the safe value for every output.</p></div>
+    <div class="c6 small">
+      <h3>Inputs · <code>proc_in : S100_IN</code> · 32 slots</h3>
+      <table class="tight zebra">
+        <thead><tr><th>Slot</th><th>Field</th><th>Type</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td class="num mono">0</td><td class="mono">BTN1_SHORT</td><td class="mono">BOOL</td><td>TRUE for one scan after a BTN1 short press</td></tr>
+          <tr><td class="num mono">1</td><td class="mono">BTN2_SHORT</td><td class="mono">BOOL</td><td>Same for BTN2</td></tr>
+          <tr><td class="num mono">2</td><td class="mono">BOTH_SHORT</td><td class="mono">BOOL</td><td>Same for both keys; slots 0 and 1 stay FALSE</td></tr>
+          <tr><td class="num mono">3</td><td class="mono">ANC_ON</td><td class="mono">BOOL</td><td>ANC_EN is high (board powered)</td></tr>
+          <tr><td class="num mono">4</td><td class="mono">BOARD</td><td class="mono">SINT</td><td>1–4 ID1–ID4, 9 DEV · −1 no board · −2 invalid or changed (F3)</td></tr>
+          <tr><td class="num mono">5</td><td class="mono">PROFILE</td><td class="mono">USINT</td><td>Active profile 1–4, 0 if none</td></tr>
+          <tr><td class="num mono">6</td><td class="mono">FAULTS</td><td class="mono">WORD</td><td>Bit <i>n</i>−1 set while F<i>n</i> is active</td></tr>
+          <tr><td class="num mono">7</td><td class="mono">ANC_MA</td><td class="mono">UINT</td><td>Estimated accessory current, mA</td></tr>
+          <tr><td class="num mono" style="white-space:nowrap">8–11</td><td class="mono">AUX1…AUX4</td><td class="mono">BOOL</td><td>Pin levels, in every profile</td></tr>
+          <tr><td class="num mono">12</td><td class="mono">AUX4_MV</td><td class="mono">UINT</td><td>AUX4 analogue, 0–3300&nbsp;mV, 8-sample average</td></tr>
+          <tr><td class="num mono" style="white-space:nowrap">13–15</td><td class="mono">RES13…15</td><td class="mono">DINT</td><td>Reserved, 0</td></tr>
+          <tr><td class="num mono">16</td><td class="mono">UPTIME_S</td><td class="mono">UDINT</td><td>Seconds since reset</td></tr>
+          <tr><td class="num mono">17</td><td class="mono">SCAN</td><td class="mono">UDINT</td><td>Scans since entry, wraps at 2³²</td></tr>
+          <tr><td class="num mono">18</td><td class="mono">FN</td><td class="mono">USINT</td><td>Saved function number</td></tr>
+          <tr><td class="num mono">19</td><td class="mono">BRI</td><td class="mono">USINT</td><td>Saved brightness 0–100</td></tr>
+          <tr><td class="num mono" style="white-space:nowrap">20–23</td><td class="mono">RES20…23</td><td class="mono">DINT</td><td>Reserved, 0</td></tr>
+          <tr><td class="num mono" style="white-space:nowrap">24–31</td><td class="mono">USB_IN[0..7]</td><td class="mono">DINT</td><td>Set by <code>PLC IN i v</code>; 0 on entry</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:1.4mm">A short press arrives in the first scan after release. If scans run late, presses queue and arrive one per scan, so none are lost. Use the pulse as an edge; R_TRIG is not needed.</p>
+    </div>
+    <div class="c6 small">
+      <h3>Outputs · <code>proc_out : S100_OUT</code> · 64 slots</h3>
+      <table class="tight zebra">
+        <thead><tr><th>Slot</th><th>Field</th><th>Type</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td class="num mono">0</td><td class="mono">ANC_REQ</td><td class="mono">BOOL</td><td>Request ANC_EN. Only goes high with the user switch on and no blocking fault</td></tr>
+          <tr><td class="num mono">1</td><td class="mono">DSP_MODE</td><td class="mono">USINT</td><td>0 "PL" · 1 number (DSP_NUM) · 2 segments (DSP_SEG)</td></tr>
+          <tr><td class="num mono">2</td><td class="mono">DSP_NUM</td><td class="mono">USINT</td><td>0–99, two digits; above 99 shows "--"</td></tr>
+          <tr><td class="num mono">3</td><td class="mono">BRI</td><td class="mono">USINT</td><td>Pixel brightness 1–100; 0 = saved brightness (BTN2 long steps it)</td></tr>
+          <tr><td class="num mono" style="white-space:nowrap">4–7</td><td class="mono">AUX1…AUX4</td><td class="mono">USINT</td><td>0 input · 1 drive low · 2 drive high. P3 only</td></tr>
+          <tr><td class="num mono">8</td><td class="mono">DATA</td><td class="mono">UINT</td><td>DATA duty 0–1000&nbsp;‰. P3 only</td></tr>
+          <tr><td class="num mono">9</td><td class="mono">DATA_HZ</td><td class="mono">UINT</td><td>PWM 100–20&nbsp;000&nbsp;Hz; 0 = digital. P3 only</td></tr>
+          <tr><td class="num mono">10</td><td class="mono">DSP_SEG</td><td class="mono">WORD</td><td>Bits 0–7 digit 1, 8–15 digit 2, page {{page:ch4}} bit order, 1 = lit</td></tr>
+          <tr><td class="num mono" style="white-space:nowrap">11–15</td><td class="mono">RES11…15</td><td class="mono">DINT</td><td>Reserved, ignored</td></tr>
+          <tr><td class="num mono" style="white-space:nowrap">16–53</td><td class="mono">PIX[1..38]</td><td class="mono">DWORD</td><td>Tree pixel <i>k</i> = <code>16#00RRGGBB</code>. Star = 16 and 26. P1 only</td></tr>
+          <tr><td class="num mono" style="white-space:nowrap">54–55</td><td class="mono">RES54…55</td><td class="mono">DINT</td><td>Reserved, ignored</td></tr>
+          <tr><td class="num mono" style="white-space:nowrap">56–63</td><td class="mono">USB_OUT[0..7]</td><td class="mono">DINT</td><td>Read by <code>PLC OUT?</code>; no hardware effect</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:1.4mm">Pixel frames go through brightness, GRB reordering and the 300&nbsp;mA limiter, as the lighting functions do. Out-of-range values are clamped or ignored, never a fault.</p>
+      <div class="ref small"><h4>Slot encoding, host side</h4>The firmware writes inputs as 64-bit little-endian two's complement, BOOL as 0/1. It reads each output slot masked to the field's width (8, 16 or 32 bits), sign-extending signed types. Full rules: <code>firmware/firmware_spec.md</code> §7.</div>
     </div>
   </div>
 </section>

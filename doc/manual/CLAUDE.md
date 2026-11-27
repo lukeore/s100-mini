@@ -14,7 +14,7 @@ what is specific to the S100-Mini manual.
    - `MANUAL_QUICK=1` gives fast, low-quality Blender previews.
    - The simulator screenshot comes from `tools/manual/shoot_simulator.py`. Run `firmware/simulator/serve.py 8765`
      first.
-2. Pages: `python doc/manual/kit/build_manual.py`. It must report `overflow: none` and exactly 60 pages, unless you
+2. Pages: `python doc/manual/kit/build_manual.py`. It must report `overflow: none` and exactly 63 pages, unless you
    added or removed pages on purpose.
 3. Don't commit the PDF or `manual.print.html`; they are in `.gitignore`. CI builds the PDF, and a `manual-issue-N`
    tag publishes it as a GitHub release.
