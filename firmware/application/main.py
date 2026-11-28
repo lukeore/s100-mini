@@ -8,8 +8,12 @@ from app.controller import App
 from hal.hal_rp2 import Rp2Hal
 
 
+_hal = None
+
+
 async def run():
-    hal = Rp2Hal(cdc=usbcdc.cdc, baud=K.P2_BAUD)
+    global _hal
+    hal = _hal = Rp2Hal(cdc=usbcdc.cdc, baud=K.P2_BAUD)
     app = App(hal)
     app.start()
     due = time.ticks_ms()
@@ -25,6 +29,10 @@ async def run():
 
 try:
     asyncio.run(run())
+except KeyboardInterrupt:                              # Ctrl-C, or mpremote entering the raw REPL
+    if _hal:
+        _hal.user_stop()                               # PLC-07c: 8.3 s watchdog, marker file
+    raise
 finally:
     from machine import Pin
     Pin(1, Pin.OUT, value=0)                           # ANC off if the app exits (e.g. Ctrl-C)

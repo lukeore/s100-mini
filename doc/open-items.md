@@ -24,6 +24,7 @@ from.
 | Firmware | Confirm the v1.29.0 rp2 build for the XIAO, and that `usb.device` supports two CDC interfaces | bring-up 3–4 |
 | Firmware | P3 and P4 board drivers; AUX1 loopback check; non-GRB colour order; per-board function lists | when a board needs them |
 | Firmware | Final tree function list and key mapping (TREE-04, UI-04) | user decision |
+| Firmware | mpremote uploads vs the watchdog (PLC-07c): confirm the interrupt reaches `main.py`, that the WDT can be stretched to 8.3 s, and that PLC mode resumes after an upload; check `reset_cause()` after `mpremote reset` (firmware_spec.md §8 item 6) | bring-up |
 | Simulator | Confirm the webassembly npm release matches v1.29.0 | – |
 
 ## 2. Known gaps between documents and CAD

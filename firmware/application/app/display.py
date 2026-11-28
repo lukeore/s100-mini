@@ -22,7 +22,10 @@ GLYPHS = {
 
 
 def encode(text):
-    """Text -> (digit1, digit2) active-high masks. '.' sets DP on the previous digit."""
+    """Text -> (digit1, digit2) active-high masks. '.' sets DP on the previous digit.
+    A (d1, d2) tuple is taken as raw masks (PLC DSP_SEG, §7.5)."""
+    if isinstance(text, tuple):
+        return text[0] & 0xFF, text[1] & 0xFF
     digits = []
     for ch in text:
         if ch == '.' and digits:

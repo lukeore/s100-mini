@@ -4,6 +4,7 @@ Untested on hardware until the boards arrive - see plc_sim.md Phase 4/5.
 Requires MicroPython v1.29.0 (rp2) and, for CDC#2, micropython-lib usb-device-cdc.
 """
 import json
+import os
 import time
 
 import machine
@@ -23,6 +24,9 @@ AUX_PINS = (None, 3, 2, 4, 29)   # AUX1..AUX4 -> GP3, GP2, GP4, GP29
 
 SIO_GPIO_IN = 0xD0000004         # read pin levels without changing pin functions
 SETTINGS_FILE = '/settings.json'
+PLC_FILE = '/plcapp.iplc'                   # PLC-01
+STOP_FILE = '/user_stop'                    # PLC-07c marker, written on KeyboardInterrupt
+WDT_MAX_MS = 8388                           # RP2040 watchdog maximum
 
 # PIO state machines: 0 WS2812, 1 UART TX (P2), 2 UART RX (P2)
 # P2 uses PIO for both directions: the hardware UART0 default RX pin is GP1 (ANC_EN).
@@ -80,7 +84,15 @@ class Rp2Hal(api.Hal):
         self._rx = bytearray()
         self._wdt = None
         self._cdc = cdc
+        self._user_stop = False                 # PLC-07c: read the marker once, then remove it
+        try:
+            os.remove(STOP_FILE)
+            self._user_stop = True
+        except OSError:
+            pass
         self._ar = None
+        self._pwm = None
+        self._aux_modes = [None, api.AUX_IN_PD, api.AUX_IN_PD, api.AUX_IN_PD, api.AUX_IN_PD]
         self._make_i2c()
         self.data_mode(api.DATA_OFF)
         for n in (1, 2, 3, 4):
@@ -92,6 +104,9 @@ class Rp2Hal(api.Hal):
 
     def ticks_diff(self, a, b):
         return time.ticks_diff(a, b)
+
+    def ticks_us(self):
+        return time.ticks_us()
 
     # ---- ANC power ----
     def anc_en(self, on):
@@ -108,9 +123,13 @@ class Rp2Hal(api.Hal):
         return self._adc_btn.read_u16()
 
     def adc_aux4(self):
-        if self._adc_aux4 is None:
-            self._adc_aux4 = machine.ADC(AUX_PINS[4])
-        return self._adc_aux4.read_u16()
+        # Creating the ADC disables GP29's digital input and pulls, so put the pin back
+        # into its AUX input mode afterwards (AUX4 is read as a level too, PLC §7.4).
+        v = machine.ADC(AUX_PINS[4]).read_u16()
+        mode = self._aux_modes[4]
+        if mode in (api.AUX_IN_PD, api.AUX_IN):
+            self.aux_mode(4, mode)
+        return v
 
     # ---- I2C ----
     def _make_i2c(self):
@@ -143,6 +162,9 @@ class Rp2Hal(api.Hal):
             if sm:
                 sm.active(0)
         self._sm_ws = self._sm_tx = None
+        if self._pwm:
+            self._pwm.deinit()
+            self._pwm = None
 
     def data_mode(self, mode):
         self._stop_data_sms()
@@ -174,11 +196,21 @@ class Rp2Hal(api.Hal):
         self._sm_ws.put(ar, 8)
 
     def data_level(self, v):
+        if self._pwm:
+            self._pwm.deinit()
+            self._pwm = None
         Pin(PIN_DATA, Pin.OUT, value=1 if v else 0)
+
+    def data_pwm(self, hz, permille):
+        if self._pwm is None:
+            self._pwm = machine.PWM(Pin(PIN_DATA))
+        self._pwm.freq(hz)
+        self._pwm.duty_u16(permille * 65535 // 1000)
 
     # ---- AUX ----
     def aux_mode(self, n, mode):
         pin = AUX_PINS[n]
+        self._aux_modes[n] = mode
         if n == 1 and self._sm_rx:
             self._sm_rx.active(0)
             self._sm_rx = None
@@ -268,6 +300,31 @@ class Rp2Hal(api.Hal):
                 json.dump(d, f)
         except OSError:
             pass
+
+    def reset_cause(self):
+        c = machine.reset_cause()
+        if c == machine.WDT_RESET:
+            return api.RESET_USER if self._user_stop else api.RESET_WDT
+        if c == machine.PWRON_RESET:
+            return api.RESET_POWER
+        return api.RESET_SOFT
+
+    def user_stop(self):
+        if self._wdt:                            # can't stop it: stretch it for the REPL / mpremote
+            self._wdt = machine.WDT(timeout=WDT_MAX_MS)
+            self._wdt.feed()
+        try:
+            with open(STOP_FILE, 'w') as f:
+                f.write('1')
+        except OSError:
+            pass
+
+    def plc_program(self):
+        try:
+            with open(PLC_FILE, 'rb') as f:
+                return f.read()
+        except OSError:
+            return None
 
     def onboard_leds_off(self):
         for p in (16, 17, 25):          # user RGB LED, active low

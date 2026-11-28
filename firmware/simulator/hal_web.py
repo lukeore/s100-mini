@@ -15,13 +15,22 @@ _last = None
 _speed = 1.0
 _paused = False
 _log = []
+PLC_FILE = '/app/plcapp.iplc'          # written by sim.js when application/plcapp.iplc exists
+
+
+def _plc_program():
+    try:
+        with open(PLC_FILE, 'rb') as f:
+            return f.read()
+    except OSError:
+        return None
 
 
 def init(board='tree'):
     global _sim, _board, _last
     _board = board
     settings = _sim.hw.settings if _sim else None
-    _sim = Sim(board, settings=settings)
+    _sim = Sim(board, settings=settings, plc_program=_plc_program())
     _last = None
 
 
@@ -117,6 +126,8 @@ def state():
         'fn': a.fn,
         'fn_name': effects.FUNCTIONS[a.fn - 1][0],
         'live': a.live,
+        'plc': a.plc.active,
+        'plc_saved': a.plc_saved,
         'bri': a.brightness,
         'boot': a.boot,
         'stuck': a.buttons.stuck,

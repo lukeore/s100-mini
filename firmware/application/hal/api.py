@@ -19,10 +19,20 @@ AUX_OUT = 'out'
 AUX_UART_RX = 'uart_rx'   # AUX1 in P2
 AUX_SPI = 'spi'           # P4
 
+# reset causes (PLC-07b)
+RESET_POWER = 'power'
+RESET_WDT = 'wdt'
+RESET_SOFT = 'soft'
+RESET_USER = 'user'      # watchdog reset after a user interrupt (mpremote, Ctrl-C): PLC-07c
+
 
 class Hal:
     # --- clock ---
     def ticks_ms(self):
+        raise NotImplementedError
+
+    def ticks_us(self):
+        """Microsecond ticks, for measuring the PLC scan time. Compare with ticks_diff."""
         raise NotImplementedError
 
     def ticks_diff(self, a, b):
@@ -73,6 +83,11 @@ class Hal:
         """GPIO mode: set DATA level."""
         raise NotImplementedError
 
+    def data_pwm(self, hz, permille):
+        """P3: PWM on DATA at hz (100..20000) with duty permille (0..1000).
+        data_mode() stops it."""
+        raise NotImplementedError
+
     # --- AUX1-4 (index 1..4) ---
     def aux_mode(self, n, mode):
         raise NotImplementedError
@@ -109,6 +124,18 @@ class Hal:
         raise NotImplementedError
 
     def settings_save(self, d):
+        raise NotImplementedError
+
+    def reset_cause(self):
+        """Why the controller last reset: RESET_POWER, RESET_WDT, RESET_SOFT or RESET_USER."""
+        raise NotImplementedError
+
+    def user_stop(self):
+        """The application was interrupted by the user (KeyboardInterrupt): give the REPL time and
+        mark the coming watchdog reset as a user interrupt (PLC-07c). Target only; a no-op elsewhere."""
+
+    def plc_program(self):
+        """Return the PLC program (/plcapp.iplc) as bytes, or None if there is none."""
         raise NotImplementedError
 
     def onboard_leds_off(self):

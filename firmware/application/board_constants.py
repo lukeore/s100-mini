@@ -59,3 +59,8 @@ SETTINGS_DELAY_MS = 10000    # flash write rate limit
 BOOT_LAMP_MS = 1000
 BOOT_VERSION_MS = 1000
 MESSAGE_MS = 1500            # temporary display messages
+
+# PLC mode (firmware_spec §7)
+PLC_SCAN_MS = 20             # one scan per frame period (PLC-08)
+PLC_SLOW_FACTOR = 5          # a scan longer than 5 x PLC_SCAN_MS is slow (PLC-13)
+PLC_SLOW_LIMIT = 3           # slow scans in a row before F7

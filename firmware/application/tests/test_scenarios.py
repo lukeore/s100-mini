@@ -194,7 +194,7 @@ def test_settings_persist_rate_limited():
     s.run(5000)
     assert s.hw.settings is None
     s.run(6000)
-    assert s.hw.settings == {'fn': 4, 'bri': 75}
+    assert s.hw.settings == {'fn': 4, 'bri': 75, 'plc': False}
     s2 = Sim('tree', settings=s.hw.settings, boot=False)
     assert s2.app.fn == 4 and s2.app.brightness == 75
 

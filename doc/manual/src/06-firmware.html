@@ -10,11 +10,11 @@
   <div class="body">
     <div class="c12"><h2>Layers</h2></div>
     <figure class="c12">
-<svg class="dg" viewBox="0 0 640 260">
-  <rect class="blk-a" x="0" y="0" width="640" height="118" rx="8"/>
+<svg class="dg" viewBox="0 0 640 296">
+  <rect class="blk-a" x="0" y="0" width="640" height="154" rx="8"/>
   <text class="t-h" x="12" y="18">Application · app/ — identical on every platform</text>
   <g class="t-s">
-    <rect class="ic" x="12" y="30" width="140" height="78" rx="6"/><text class="t-mb" x="22" y="46">controller.App</text><text x="22" y="60">tick(), keys, frames,</text><text x="22" y="71">display text, settings,</text><text x="22" y="82">CDC#2 command parser</text><text x="22" y="96" style="fill:var(--accent-ink)">the only entry point</text>
+    <rect class="ic" x="12" y="30" width="140" height="114" rx="6"/><text class="t-mb" x="22" y="46">controller.App</text><text x="22" y="60">tick(), keys, frames,</text><text x="22" y="71">display text, settings,</text><text x="22" y="82">CDC#2 command parser</text><text x="22" y="93">PLC mode: keys, scan,</text><text x="22" y="104">process image ↔ I/O</text><text x="22" y="132" style="fill:var(--accent-ink)">the only entry point</text>
     <rect class="ic" x="162" y="30" width="110" height="36" rx="6"/><text class="t-mb" x="170" y="45">anc.Anc</text><text x="170" y="58">state machine, P2</text>
     <rect class="ic" x="162" y="72" width="110" height="36" rx="6"/><text class="t-mb" x="170" y="87">anc_id · boards</text><text x="170" y="100">ID decode, board table</text>
     <rect class="ic" x="282" y="30" width="110" height="36" rx="6"/><text class="t-mb" x="290" y="45">effects</text><text x="290" y="58">12 lighting functions</text>
@@ -23,21 +23,23 @@
     <rect class="ic" x="402" y="72" width="110" height="36" rx="6"/><text class="t-mb" x="410" y="87">buttons</text><text x="410" y="100">ladder decode, events</text>
     <rect class="ic" x="522" y="30" width="106" height="36" rx="6"/><text class="t-mb" x="530" y="45">faults</text><text x="530" y="58">register, events</text>
     <rect class="ic" x="522" y="72" width="106" height="36" rx="6"/><text class="t-mb" x="530" y="87">board_constants</text><text x="530" y="100">shared with the sim</text>
+    <rect class="ic" x="162" y="114" width="230" height="30" rx="6"/><text class="t-mb" x="170" y="127">plc.Plc</text><text x="214" y="127">loads the program, packs proc_in,</text><text x="170" y="138">runs one scan, unpacks proc_out</text>
+    <rect class="ic-f" x="402" y="114" width="226" height="30" rx="6" style="stroke-dasharray:4 3"/><text class="t-mb" x="410" y="127">ironplc.Runtime</text><text x="496" y="127">lib/mp_ironplc_vm</text><text x="410" y="138">IronPLC VM, a submodule; imported on entry</text>
   </g>
-  <rect class="blk-d" x="0" y="128" width="640" height="34" rx="8"/>
-  <text class="t-h t-w" x="12" y="149">hal/api.py · class Hal</text>
-  <text class="t-s" x="190" y="149" style="fill:#a9b8b0">pins · ADC counts · I²C bytes · a GRB buffer · byte streams · ms clock · watchdog · settings</text>
+  <rect class="blk-d" x="0" y="164" width="640" height="34" rx="8"/>
+  <text class="t-h t-w" x="12" y="185">hal/api.py · class Hal</text>
+  <text class="t-s" x="190" y="185" style="fill:#a9b8b0">pins · ADC counts · I²C bytes · a GRB buffer · byte streams · ms/µs clock · watchdog · reset cause · settings · PLC file</text>
   <g class="t-s">
-    <rect class="ic-f" x="0" y="172" width="206" height="84" rx="8"/><text class="t-mb" x="12" y="190">hal/hal_rp2.py</text><text x="12" y="204">target: machine, rp2 PIO (WS2812,</text><text x="12" y="215">UART TX/RX), I2C1, ADC, WDT,</text><text x="12" y="226">usb.device CDC, /settings.json</text><text x="12" y="244" style="fill:var(--warn)">not yet run on hardware</text>
-    <rect class="ic-f" x="217" y="172" width="206" height="84" rx="8"/><text class="t-mb" x="229" y="190">hal/hal_sim.py</text><text x="229" y="204">PC: unix MicroPython or CPython.</text><text x="229" y="215">Models R29/R_ID, the key ladder,</text><text x="229" y="226">XL9555 registers, TPS2553 trip,</text><text x="229" y="237">buffers, WS2812 chain, virtual clock</text>
-    <rect class="ic-f" x="434" y="172" width="206" height="84" rx="8"/><text class="t-mb" x="446" y="190">simulator/hal_web.py</text><text x="446" y="204">browser: MicroPython webassembly.</text><text x="446" y="215">Reuses the hal_sim models; draws on</text><text x="446" y="226">the board renders; CDC console;</text><text x="446" y="237">optional WebSerial to real hardware</text>
+    <rect class="ic-f" x="0" y="208" width="206" height="84" rx="8"/><text class="t-mb" x="12" y="226">hal/hal_rp2.py</text><text x="12" y="240">target: machine, rp2 PIO (WS2812,</text><text x="12" y="251">UART TX/RX), I2C1, ADC, WDT,</text><text x="12" y="262">usb.device CDC, /settings.json</text><text x="12" y="280" style="fill:var(--warn)">not yet run on hardware</text>
+    <rect class="ic-f" x="217" y="208" width="206" height="84" rx="8"/><text class="t-mb" x="229" y="226">hal/hal_sim.py</text><text x="229" y="240">PC: unix MicroPython or CPython.</text><text x="229" y="251">Models R29/R_ID, the key ladder,</text><text x="229" y="262">XL9555 registers, TPS2553 trip,</text><text x="229" y="273">buffers, WS2812 chain, virtual clock</text>
+    <rect class="ic-f" x="434" y="208" width="206" height="84" rx="8"/><text class="t-mb" x="446" y="226">simulator/hal_web.py</text><text x="446" y="240">browser: MicroPython webassembly.</text><text x="446" y="251">Reuses the hal_sim models; draws on</text><text x="446" y="262">the board renders; CDC console;</text><text x="446" y="273">optional WebSerial to real hardware</text>
   </g>
 </svg>
-      <figcaption><span class="fig-num">Figure 6.1</span> Only <code>hal_*</code> modules may import <code>machine</code>, <code>rp2</code>, <code>neopixel</code>, <code>usb.device</code> or <code>js</code> <span class="req">SW-03</span>. Application modules receive the HAL object at start-up and never import a HAL themselves. The simulators model the <i>hardware</i>, not the application, so they exercise the same code paths as the board.</figcaption>
+      <figcaption><span class="fig-num">Figure 6.1</span> Only <code>hal_*</code> modules may import <code>machine</code>, <code>rp2</code>, <code>neopixel</code>, <code>usb.device</code> or <code>js</code> <span class="req">SW-03</span>. The PLC VM (dashed) is pure Python, imported only when PLC mode starts <span class="req">SW-09</span>. Application modules receive the HAL object at start-up and never import a HAL themselves. The simulators model the <i>hardware</i>, not the application, so they exercise the same code paths as the board.</figcaption>
     </figure>
-    <div class="c4 small"><h3>Status, 24 Nov 2026</h3><p>The application is complete for P1 and P2. <b>38 tests pass</b> on CPython, and the web simulator's <code>?selftest</code> passes its 12 checks. <code>hal_rp2</code>, <code>boot.py</code> and <code>main.py</code> are written and compile cleanly with <code>mpy-cross</code>. They are waiting for the boards for bring-up.</p></div>
+    <div class="c4 small"><h3>Status, 27 Nov 2026</h3><p>The application is complete for P1, P2 and PLC mode. <b>55 tests pass</b> on CPython, and the web simulator's <code>?selftest</code> passes its 13 checks. <code>hal_rp2</code>, <code>boot.py</code> and <code>main.py</code> are written and compile cleanly with <code>mpy-cross</code> v1.29.0. They are waiting for the boards for bring-up.</p></div>
     <div class="c4 small"><h3>Rules that keep the three in step</h3><p>Same MicroPython version everywhere: change the target, unix and wasm builds together. Use only modules that exist on both rp2 and webassembly. Make no CPU timing assumptions: all timing comes from the HAL clock.</p></div>
-    <div class="c4 small"><h3>Dependencies</h3><p>MicroPython v1.29.0 rp2 firmware for the XIAO RP2040 (2&nbsp;MB flash), plus <code>usb-device-cdc</code> from micropython-lib, installed with <code>mpremote mip install usb-device-cdc</code>. That's all.</p></div>
+    <div class="c4 small"><h3>Dependencies</h3><p>MicroPython v1.29.0 rp2 firmware for the XIAO RP2040 (2&nbsp;MB flash), plus <code>usb-device-cdc</code> from micropython-lib, installed with <code>mpremote mip install usb-device-cdc</code>. PLC mode adds the pure-Python <code>ironplc</code> package from the <code>lib/mp_ironplc_vm</code> submodule, copied to <code>/lib</code>.</p></div>
   </div>
 </section>
 
@@ -63,6 +65,9 @@
 
 <span class="k">try</span>:
     asyncio.run(run())
+<span class="k">except</span> KeyboardInterrupt:   <span class="c"># Ctrl-C or mpremote</span>
+    _hal.user_stop()           <span class="c"># 8.3 s WDT, marker</span>
+    <span class="k">raise</span>
 <span class="k">finally</span>:
     Pin(<span class="s">1</span>, Pin.OUT, value=<span class="s">0</span>)   <span class="c"># ANC off on exit / Ctrl-C</span></pre>
       <div class="note small"><h4>boot.py</h4>It runs before <code>main.py</code>. It drives GP1 (ANC_EN) low straight away, then imports <code>usbcdc</code>, which adds the second CDC interface to the USB descriptor. The descriptor can only be changed at boot, so CDC#2 must be set up here.</div>
@@ -94,7 +99,7 @@
           <tr><td class="mono">…/application/board_constants.py</td><td>Every electrical and timing constant (page {{page:constants}})</td></tr>
           <tr><td class="mono">…/application/app/*.py</td><td>Application modules</td></tr>
           <tr><td class="mono">…/application/hal/*.py</td><td>HAL interface and the target and PC implementations</td></tr>
-          <tr><td class="mono">…/application/tests/</td><td><code>run.py</code>: unit and scenario tests, 38 cases</td></tr>
+          <tr><td class="mono">…/application/tests/</td><td><code>run.py</code>: unit, scenario and PLC tests, 55 cases</td></tr>
           <tr><td class="mono">…/application/run_sim.py</td><td>Terminal simulator with bench commands</td></tr>
           <tr><td class="mono">firmware/simulator/</td><td>Web simulator: <code>index.html</code>, <code>hal_web.py</code>, assets, tools</td></tr>
         </tbody>

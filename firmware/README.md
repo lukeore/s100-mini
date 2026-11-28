@@ -6,7 +6,15 @@ MicroPython v1.29.0 application for the LO-002 controller (XIAO RP2040). The spe
 |---|---|
 | `application/` | The application (`app/`), hardware layers (`hal/`), tests, target `boot.py`/`main.py` |
 | `simulator/` | Web simulator: page, `hal_web.py`, board images and LED positions |
+| `lib/` | Library submodules; `mp_ironplc_vm` provides the `ironplc` VM for PLC mode |
+| `plc/` | `s100_io.st`: the PLC process image types (firmware_spec.md §7) |
 | `embedded/` | MicroPython build and board files, if required |
+
+Clone with `git clone --recurse-submodules`, or run `git submodule update --init` in an existing clone: PLC mode, the tests and the simulators need `lib/mp_ironplc_vm`.
+
+## PLC programs in the simulators
+
+Put a compiled program at `application/plcapp.iplc`. The web simulator and `run_sim.py` load it as the board loads `/plcapp.iplc`; enter PLC mode with a BTN1 long press or `PLC ON`. In `run_sim.py`, `!plc path` loads another file.
 
 ## Web simulator
 
@@ -51,5 +59,7 @@ mpremote cp -r firmware\lib\mp_ironplc_vm\module\ironplc :lib/
 mpremote cp plcapp.iplc :          # PLC program (firmware_spec.md §7)
 mpremote reset
 ```
+
+Any mpremote command stops `main.py`. The watchdog can't be stopped, so `main.py` stretches it to 8.3 s and leaves a `/user_stop` marker; the board then restarts and resumes as it was, PLC mode included (firmware_spec.md PLC-07c). Keep each mpremote session under 8.3 s.
 
 `hal/hal_rp2.py` has not run on hardware yet; bring-up follows plc_sim.md Phases 4–5.

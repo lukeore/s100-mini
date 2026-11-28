@@ -11,9 +11,32 @@
   "app/display.py",
   "app/effects.py",
   "app/faults.py",
+  "app/plc.py",
   "app/power.py",
   "hal/__init__.py",
   "hal/api.py",
   "hal/hal_sim.py"
+ ],
+ "lib": [
+  [
+   "../lib/mp_ironplc_vm/module/ironplc/__init__.py",
+   "ironplc/__init__.py"
+  ],
+  [
+   "../lib/mp_ironplc_vm/module/ironplc/container.py",
+   "ironplc/container.py"
+  ],
+  [
+   "../lib/mp_ironplc_vm/module/ironplc/errors.py",
+   "ironplc/errors.py"
+  ],
+  [
+   "../lib/mp_ironplc_vm/module/ironplc/intrinsics.py",
+   "ironplc/intrinsics.py"
+  ],
+  [
+   "../lib/mp_ironplc_vm/module/ironplc/vm.py",
+   "ironplc/vm.py"
+  ]
  ]
 }

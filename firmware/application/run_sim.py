@@ -10,13 +10,26 @@ Bench commands:
     !disp on|off            display I2C failure
     !stuck on|off           board holds I2C SDA low
     !show                   print the tree pixels
+    !plc [file]             load a PLC program (default plcapp.iplc), then use PLC ON
     !quit
+
+A plcapp.iplc next to this file is loaded at start, as /plcapp.iplc is on the board.
 """
 import sys
 
-sys.path.insert(0, __file__.replace('\\', '/').rsplit('/', 1)[0] if '/' in __file__.replace('\\', '/') else '.')
+HERE = __file__.replace('\\', '/').rsplit('/', 1)[0] if '/' in __file__.replace('\\', '/') else '.'
+sys.path.insert(0, HERE)
+sys.path.insert(0, HERE + '/../lib/mp_ironplc_vm/module')     # ironplc VM (SW-09)
 
 from hal.hal_sim import Sim  # noqa: E402
+
+
+def read_file(path):
+    try:
+        with open(path, 'rb') as f:
+            return f.read()
+    except OSError:
+        return None
 
 
 def status(s):
@@ -51,12 +64,16 @@ def bench(s, words):
         s.hw.board_i2c_stuck = on
     elif c == '!show':
         show(s)
+    elif c == '!plc':
+        path = words[1] if len(words) > 1 else HERE + '/plcapp.iplc'
+        s.hw.plc_program = read_file(path)
+        print('loaded %d bytes' % len(s.hw.plc_program) if s.hw.plc_program else 'no file ' + path)
     else:
         print(__doc__)
 
 
 def main():
-    s = Sim('tree')
+    s = Sim('tree', plc_program=read_file(HERE + '/plcapp.iplc'))
     s.run(3000)
     print('S100 simulator - type HELP? for device commands, ! for bench commands')
     status(s)

@@ -93,6 +93,13 @@ class SimHardware:
         self.wdt_left = None
         self.wdt_fired = False
         self.settings = None
+        self.plc_program = None                # bytes of /plcapp.iplc, or None (PLC-01)
+        self.reset_cause = api.RESET_POWER     # cause of the last (re)boot (PLC-07b)
+        self.aux_in = [0] * 5                  # level driven onto AUX1-4 by the board
+        self.aux_out = [0] * 5                 # level the host drives in AUX_OUT mode
+        self.aux4_mv = 0                       # analogue level on AUX4
+        self.data_gpio = 0                     # DATA level in GPIO mode
+        self.data_pwm = None                   # (hz, permille) while DATA is PWM
         self.plug(board)
 
     def plug(self, board):
@@ -256,6 +263,9 @@ class SimHal(api.Hal):
     def ticks_diff(self, a, b):
         return a - b
 
+    def ticks_us(self):
+        return self.clock[0] * 1000
+
     def anc_en(self, on):
         self.hw.set_anc_en(on)
 
@@ -269,7 +279,8 @@ class SimHal(api.Hal):
         return self.hw.adc_buttons()
 
     def adc_aux4(self):
-        return 0
+        mv = self.hw.aux4_mv
+        return max(0, min(K.ADC_FULL, int(mv * K.ADC_FULL / 3300)))
 
     def i2c_recover(self):
         if self.hw._bus_stuck():
@@ -280,18 +291,30 @@ class SimHal(api.Hal):
 
     def data_mode(self, mode):
         self.hw.data_mode = mode
+        self.hw.data_pwm = None
+        self.hw.data_gpio = 0
 
     def data_write(self, grb):
         self.hw.ws2812(grb)
 
     def data_level(self, v):
-        pass
+        self.hw.data_pwm = None
+        self.hw.data_gpio = 1 if v else 0
+
+    def data_pwm(self, hz, permille):
+        self.hw.data_pwm = (hz, permille)
 
     def aux_mode(self, n, mode):
         self.hw.aux_modes[n] = mode
 
     def aux_value(self, n, v=None):
-        return 0
+        hw = self.hw
+        if v is not None:
+            hw.aux_out[n] = 1 if v else 0
+            return None
+        if hw.aux_modes[n] == api.AUX_OUT:
+            return hw.aux_out[n]
+        return hw.aux_in[n] if hw.anc_5v else 0
 
     def p2_write(self, data):
         self.hw.p2_from_host(data)
@@ -326,6 +349,15 @@ class SimHal(api.Hal):
     def settings_save(self, d):
         self.hw.settings = dict(d)
 
+    def reset_cause(self):
+        return self.hw.reset_cause
+
+    def user_stop(self):
+        pass
+
+    def plc_program(self):
+        return self.hw.plc_program
+
     def onboard_leds_off(self):
         pass
 
@@ -336,12 +368,14 @@ class SimHal(api.Hal):
 class Sim:
     """Runs the application against the simulated hardware on a virtual clock."""
 
-    def __init__(self, board='tree', settings=None, boot=True):
+    def __init__(self, board='tree', settings=None, boot=True, plc_program=None, reset_cause=api.RESET_POWER):
         from app.controller import App
         self._App = App
         self.clock = [0]
         self.hw = SimHardware(board)
         self.hw.settings = settings
+        self.hw.plc_program = plc_program
+        self.hw.reset_cause = reset_cause
         self.resets = 0
         self._boot()
         if not boot:
@@ -362,6 +396,7 @@ class Sim:
         self.hw.step(K.TICK_MS)
         if self.hw.wdt_fired:                   # watchdog reset: reboot the app (FLT-06)
             self.resets += 1
+            self.hw.reset_cause = api.RESET_WDT
             self._boot()
             return
         self.app.tick()

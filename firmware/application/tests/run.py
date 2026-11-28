@@ -11,6 +11,7 @@ import sys
 HERE = __file__.replace('\\', '/').rsplit('/', 1)[0] if '/' in __file__.replace('\\', '/') else '.'
 ROOT = HERE + '/..'
 sys.path.insert(0, ROOT)
+sys.path.insert(0, ROOT + '/../lib/mp_ironplc_vm/module')    # ironplc VM (SW-09)
 sys.path.insert(0, HERE)
 
 

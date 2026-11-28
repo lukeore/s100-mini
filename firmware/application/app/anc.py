@@ -12,6 +12,8 @@ class Anc:
         self.faults = faults          # app.faults.Faults
         self.state = OFF
         self.user_on = True
+        self.plc_req = None           # PLC mode: the program's ANC_REQ; None outside PLC mode (§7.5)
+        self.run_id = 0               # counts entries to RUN, so callers can re-apply pin set-up
         self.code = anc_id.NONE
         self.board = None
         self.dev_profile = None
@@ -37,6 +39,10 @@ class Anc:
         if self.code == anc_id.DEV:
             return self.dev_profile
         return self.board['profile'] if self.board else None
+
+    def wanted(self):
+        """The user switch is on and, in PLC mode, the program requests the port."""
+        return self.user_on and self.plc_req is not False
 
     def valid(self):
         return self.board is not None or (self.code == anc_id.DEV and self.dev_profile)
@@ -114,7 +120,15 @@ class Anc:
             for n in (1, 2, 3, 4):
                 h.aux_mode(n, api.AUX_SPI)
         self._t_run = now
+        self.run_id += 1
         self._set_state(RUN, now)
+
+    def set_plc_req(self, req, now):
+        """PLC mode: True/False from ANC_REQ; None when leaving PLC mode."""
+        self.plc_req = req
+        if req is False and self.en:
+            self._isolate()
+            self._set_state(OFF, now)
 
     def set_user_on(self, on, now):
         self.user_on = on
@@ -180,13 +194,13 @@ class Anc:
         elif s == RETRY:
             if h.ticks_diff(now, self._t_state) >= K.F1_RETRY_MS:
                 self._set_state(OFF, now)
-                if self.user_on and self.valid():
+                if self.wanted() and self.valid():
                     self.hal.data_mode(api.DATA_LOW)
                     self.hal.anc_en(1)
                     self._fault_low = 0
                     self._set_state(HOLD, now)
         elif s == OFF:
-            if self.user_on and self.valid() and not self._blocked():
+            if self.wanted() and self.valid() and not self._blocked():
                 self._enable(now)
 
     # ---- P2 serial ----

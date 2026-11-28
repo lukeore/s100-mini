@@ -269,16 +269,16 @@ mpremote cp firmware\application\board_constants.py ^
 mpremote cp -r firmware\lib\mp_ironplc_vm\module\ironplc :lib/
 mpremote cp plcapp.iplc :     <span class="c"># PLC program, page {{page:plc}}</span>
 mpremote reset</pre>
-      <p>Interrupt <code>main.py</code> from the REPL with <kbd>Ctrl-C</kbd>. Its <code>finally</code> block switches the port off. Re-run it with <code>import main</code>.</p>
+      <p>Interrupt <code>main.py</code> from the REPL with <kbd>Ctrl-C</kbd>. Its <code>finally</code> block switches the port off. The watchdog can't be stopped, so the board restarts within 8.3&nbsp;s and resumes as it was <span class="req">PLC-07c</span>. Run <code>import main</code> to start again sooner.</p>
       <h3>Web simulator <span class="req">SW-08</span></h3>
 <pre class="light">python firmware\simulator\serve.py    <span class="c"># → http://localhost:8000/simulator/</span></pre>
       <p>Runs the unchanged application in the browser, with the boards drawn from their renders. Tour and usage: page {{page:sim}}.</p>
       <h3>Terminal simulator and tests</h3>
 <pre class="light">cd firmware\application
-python tests\run.py        <span class="c"># or: micropython tests/run.py  → 38 passed</span>
+python tests\run.py        <span class="c"># or: micropython tests/run.py  → 55 passed</span>
 python run_sim.py          <span class="c"># device commands, plus bench commands:</span>
   !run ms   !press 1|2|3 ms   !board tree|none|dev|short|reserved
-  !oc on|off   !disp on|off   !stuck on|off   !show   !quit</pre>
+  !oc on|off   !disp on|off   !stuck on|off   !show   !plc [file]   !quit</pre>
       <p>After a PCB change, regenerate the simulator's images and LED positions with <code>firmware\simulator\tools\export_layout.py</code> (KiCad Python).</p>
     </div>
   </div>
@@ -349,7 +349,7 @@ python firmware\simulator\serve.py --no-browser <span class="c"># server only</s
         <li>Select your function with BTN1 or <code>FN n</code>, and watch the tree, the readout and the current meters.</li>
       </ol>
       <h3>Self-test</h3>
-      <p>Open <code>http://localhost:8000/simulator/?selftest</code>. A scripted scenario runs 12 checks on a synthetic clock: boot with the tree, display, both current limits, BTN1, <code>FN</code> over CDC#2, overcurrent and recovery, unplugging and replugging. The page title reads <code>SELFTEST PASS</code> when all pass, and the log lists each check.</p>
+      <p>Open <code>http://localhost:8000/simulator/?selftest</code>. A scripted scenario runs 13 checks on a synthetic clock: boot with the tree, display, both current limits, BTN1, <code>FN</code> over CDC#2, overcurrent and recovery, unplugging and replugging, and BTN1 long into PLC mode (14 with an <code>application/plcapp.iplc</code>). The page title reads <code>SELFTEST PASS</code> when all pass, and the log lists each check.</p>
       <div class="note"><h4>After a PCB change</h4>The board images and LED positions come from the KiCad files. Regenerate them with <code>firmware\simulator\tools\export_layout.py</code> (KiCad Python), then reload.</div>
     </div>
     <div class="c6 small stack">
@@ -426,7 +426,7 @@ python firmware\simulator\serve.py --no-browser <span class="c"># server only</s
         <li>Include the types from <code>firmware/plc/s100_io.st</code> (page {{page:plc-io}}) and declare <code>proc_in : S100_IN</code> and <code>proc_out : S100_OUT</code>.</li>
         <li>Compile it with IronPLC to <code>plcapp.iplc</code>, for example in the online playground (workflow, page {{page:plc-dev}}).</li>
         <li>Copy it to the board with mpremote (<code>pip install mpremote</code>, page {{page:host-tools}}): <code>mpremote cp plcapp.iplc :</code></li>
-        <li>Hold BTN1 for 1&nbsp;s. The file is read again on every entry, so a new program runs from the next entry.</li>
+        <li>Hold BTN1 for 1&nbsp;s. The running program is a copy in RAM, so a new file runs from the next entry, or at once with <code>PLC ON</code> <span class="req">PLC-02a</span>.</li>
       </ol>
       <h3>Limits <span class="req">PLC-03</span></h3>
       <p>One task, ≤&nbsp;16&nbsp;KiB of code and constants, 1&nbsp;KiB of operand stack. No REAL, LINT, LWORD or STRING. Time comes from the scan, so TON, TOF and TP work as normal.</p>
@@ -497,12 +497,12 @@ python firmware\simulator\serve.py --no-browser <span class="c"># server only</s
   <path class="w dash" d="M742 90V112H68V96"/><use href="#arrow-r" x="68" y="96" transform="rotate(-90 68 96)"/>
   <text class="t-s mid" x="405" y="108">change the program and go round again</text>
 </svg>
-      <figcaption><span class="fig-num">Figure 7.3</span> PLC development loop. The file is read on every entry to PLC mode, so after step 4 leave and re-enter the mode (BTN1 long, twice); no reset is needed <span class="req">PLC-01</span> <span class="req">PLC-02</span>.</figcaption>
+      <figcaption><span class="fig-num">Figure 7.3</span> PLC development loop. A copy never changes a running program <span class="req">PLC-02a</span>. On the board, the copy stops <code>main.py</code> as <kbd>Ctrl-C</kbd> does. The watchdog restarts the board within 8.3&nbsp;s, and PLC mode resumes with the new file <span class="req">PLC-07c</span>. Send <code>PLC ON</code> to reload it in place without a restart (the simulators); the mode stays saved.</figcaption>
     </figure>
     <div class="c4 small stack">
       <h3>1 · Write and test in the playground</h3>
       <p>Open <b>playground.ironplc.com</b>. Paste the types from <code>firmware/plc/s100_io.st</code> at the top of the editor, then your <code>PROGRAM</code> under them. The playground compiles only what is in the editor, so the types must be there too.</p>
-      <p>Compile and run it there until the logic is right. In the playground, <code>proc_in</code> stays at zero: no buttons, no board. Write test values into a copy of the inputs, or test the button logic on the board in step 6.</p>
+      <p>Compile and run it there until the logic is right. In the playground, <code>proc_in</code> stays at zero: no buttons, no board. Test button logic on the board in step 6.</p>
       <h3>3 · Desktop check (optional)</h3>
 <pre class="light">python firmware\lib\mp_ironplc_vm\simulator\^
 simulator.py plcapp.iplc</pre>

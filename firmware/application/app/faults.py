@@ -1,6 +1,6 @@
 # Active fault register (firmware_spec §6). Changes are queued for CDC#2 reporting.
 
-PRIORITY = ('F1', 'F3', 'F5', 'F6', 'F4')    # display order when several are active
+PRIORITY = ('F1', 'F3', 'F5', 'F6', 'F7', 'F4')    # display order when several are active
 
 
 class Faults:

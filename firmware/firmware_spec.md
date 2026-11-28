@@ -207,6 +207,10 @@ PLC mode runs a user program, compiled by IronPLC to a `.iplc` container, in pla
 ### 7.1 Program
 - **PLC-01** The program is the file `/plcapp.iplc` on the board filesystem, copied with `mpremote cp plcapp.iplc :`. In the simulators it is `application/plcapp.iplc`.
 - **PLC-02** The file is read and loaded (`ironplc.Runtime(bytes)`) each time the mode is entered, so a new program takes effect on the next entry. The runtime and its buffer are released (`gc.collect()`) on exit.
+- **PLC-02a** Copying a new file does not change the running program; the VM holds its own copy in RAM. `PLC ON` while PLC mode runs reloads the file:
+  - The running program stops as PLC-06 describes, but `plc` stays set, "Ld" is not shown and `PLC OFF` is not reported.
+  - The file is then loaded as PLC-05 describes. A good file gives "PL" and `PLC RUN <bytes>`. A missing file gives "nP" and `PLC NONE`, and a load error gives F7. In both cases the controller is left in function mode with `plc` cleared.
+  - On the target, an mpremote copy interrupts `main.py` (it enters the raw REPL with Ctrl-C), so the copy itself stops the program. The watchdog then restarts the controller, and PLC mode resumes with the new file (PLC-07c).
 - **PLC-03** The program must fit the VM's limits: one task, ≤ 16 KiB of code and constants, and no floats, 64-bit types or strings.
 
 ### 7.2 Entering and leaving
@@ -226,6 +230,11 @@ PLC mode runs a user program, compiled by IronPLC to a `.iplc` container, in pla
   - **Written immediately:** these writes skip the 10 s settings delay, because they only happen on a user action or a fault.
 - **PLC-07a** At power-up, with `plc` saved, the controller enters PLC mode at the end of step 4 of the power-up sequence (§3), exactly as PLC-05 describes, whatever the ID read. With no board or an invalid ID, the display shows "--" or "F3" as §3 requires, ANC_EN stays low, and the program starts with BOARD = −1 or −2. A missing program gives "nP", and a load error gives F7; both clear `plc`.
 - **PLC-07b** Reset-loop guard: if the reset cause was the watchdog (`machine.reset_cause() == WDT_RESET`), the controller does not resume PLC mode. It clears `plc`, raises F7 and reports `PLC OFF watchdog`. A program that hangs the loop therefore costs one reset, not a loop of them.
+- **PLC-07c** User interrupts: the rp2 watchdog cannot be stopped, so stopping `main.py` (Ctrl-C, or any mpremote command) always ends in a watchdog reset. On `KeyboardInterrupt`, `main.py` therefore calls `Hal.user_stop()`, which:
+  - sets the watchdog to its 8.3 s maximum, so the REPL or an mpremote copy has 8.3 s before the restart;
+  - writes the marker file `/user_stop`.
+
+  At start-up the HAL reads and removes the marker. A watchdog reset with the marker present is reported as `RESET_USER`, which PLC-07b accepts, so PLC mode resumes as it does after a power cycle.
 
 ### 7.3 Scan cycle
 - **PLC-08** One scan every `PLC_SCAN_MS` (default 20 ms, matching FRAME_MS), driven from `App.tick()`:
@@ -390,3 +399,4 @@ Slot encoding (host side):
 3. PLC scan time of the pure-Python VM on the RP2040: measure it, and decide whether `ironplc` must be frozen (`embedded/manifest.py`) or shipped as `.mpy` to fit the heap and the 20 ms scan.
 4. PLC mode: whether to also offer P2 (`ANC TX`/`RX` as a byte stream) and P4 (SPI) to the program.
 5. STRUCT process images are allowed by the VM spec but not yet covered by its tests. The VM works out the image size from the array descriptors the bytecode uses, so a struct may come out the wrong size or be missing. Arrays nested in a struct (`PIX`, `USB_IN`, `USB_OUT`) may not take one slot per element. Add a `mp_ironplc_vm` test that compiles §7.6 and checks `image_size` = 256 / 512 bytes and the `PIX[1]` offset = 128.
+6. Uploads and the watchdog (PLC-07c). At bring-up, confirm that a `KeyboardInterrupt` reaches `main.py` when mpremote connects, that `machine.WDT` can be re-created with a longer timeout, and what `machine.reset_cause()` returns after `mpremote reset`. A copy or REPL session longer than 8.3 s is still cut short by the restart, so a large application upload may need `mpremote` with `soft-reset` first, or a `main.py` bypass.

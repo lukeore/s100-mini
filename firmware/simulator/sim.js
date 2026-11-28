@@ -12,6 +12,7 @@ let target = 'sim';
 let serial = null;        // { port, writer }
 const history = [];
 let histPos = 0;
+let plcFile = false;      // application/plcapp.iplc was loaded
 
 // ---------------- console ----------------
 function log(text, cls = '') {
@@ -45,12 +46,17 @@ async function boot() {
   msg.textContent = 'Loading application files…';
   const manifest = await (await fetch('manifest.json', { cache: 'no-store' })).json();
   const files = manifest.files.map((f) => ['../application/' + f, '/app/' + f]);
+  for (const [url, dst] of manifest.lib || []) files.push([url, '/app/' + dst]);   // ironplc VM (SW-09)
   files.push(['hal_web.py', '/app/hal_web.py']);
   for (const [url, dst] of files) {
     const r = await fetch(url, { cache: 'no-store' });
     if (!r.ok) throw new Error('fetch ' + url + ': ' + r.status);
     mkdirs(mp.FS, dst);
     mp.FS.writeFile(dst, await r.text());
+  }
+  if (manifest.plc) {                                   // PLC program, binary (PLC-01)
+    const r = await fetch('../application/' + manifest.plc, { cache: 'no-store' });
+    if (r.ok) { mp.FS.writeFile('/app/plcapp.iplc', new Uint8Array(await r.arrayBuffer())); plcFile = true; }
   }
   layout = await (await fetch('assets/layout.json')).json();
   mp.runPython("import sys\nsys.path.insert(0, '/app')\nimport hal_web\nhal_web.init('tree')");
@@ -103,6 +109,14 @@ function selftest() {
   hw.set_input('board', 'tree'); run(1500);
   check('replug -> running again', st.anc_en === 1);
   hw.command('FN 4'); run(1500);
+  press(1, 1100);                                      // PLC mode (firmware_spec §7)
+  if (plcFile) {
+    check('BTN1 long enters PLC mode', st.plc && st.plc_saved);
+    press(1, 1100);
+    check('BTN1 long leaves PLC mode', !st.plc && !st.plc_saved && st.fn === 4);
+  } else {
+    check('BTN1 long without plcapp.iplc -> "nP"', !st.plc && st.text === 'nP');
+  }
   document.title = failed ? 'SELFTEST FAIL ' + failed : 'SELFTEST PASS';
   log('-- selftest ' + (failed ? 'FAILED: ' + failed : 'passed') + ' --', failed ? 'err' : 'sys');
 }
