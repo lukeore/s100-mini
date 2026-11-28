@@ -14,7 +14,7 @@ Requirement sources: `doc/s100-tree-system-spec.md` (v0.21) and `doc/anc-interfa
 | `plc/` | IEC 61131-3 sources for PLC mode: the process image types `s100_io.st` (§7.6) |
 
 - **SW-01** Runtime: the official MicroPython **rp2 port** (RP2040), **v1.29.0**. No custom C modules. The unix and webassembly builds used for simulation shall be the same version.
-- **SW-02** The application shall be written in MicroPython and kept in `application/`. It is deployed to the board filesystem (`boot.py`, `main.py`, modules) with **mpremote**, MicroPython's command-line tool (`pip install mpremote`). The PLC program `plcapp.iplc` is transferred the same way (PLC-01).
+- **SW-02** The application shall be written in MicroPython and kept in `application/`. It is deployed to the board filesystem (`boot.py`, `main.py`, modules) with **mpremote**, MicroPython's command-line tool, as source or precompiled to `.mpy` by **mpy-cross**, the MicroPython cross compiler (`tools/build_mpy.py`). Both are pinned to the board's MicroPython version in `requirements.txt`. Every mpremote command uses `resume`, because a soft reset removes CDC#2 and drops the USB port. The PLC program `plcapp.iplc` is transferred the same way (PLC-01).
 - **SW-03** The application shall be developable and testable **without hardware**:
   - Only a hardware abstraction layer (HAL) may import `machine`, `rp2`, `neopixel` or `usb.device`.
   - All HAL implementations share one interface: `hal_rp2` (target), `hal_sim` (PC, for tests) and `hal_web` (browser, SW-08).
@@ -205,7 +205,7 @@ All faults are shown on the display and reported on CDC#2. A watchdog resets the
 PLC mode runs a user program, compiled by IronPLC to a `.iplc` container, in place of the built-in lighting functions. The VM is the `ironplc` package from `lib/mp_ironplc_vm` (SW-09).
 
 ### 7.1 Program
-- **PLC-01** The program is the file `/plcapp.iplc` on the board filesystem, copied with `mpremote cp plcapp.iplc :`. In the simulators it is `application/plcapp.iplc`.
+- **PLC-01** The program is the file `/plcapp.iplc` on the board filesystem, copied with `mpremote resume cp plcapp.iplc :`. In the simulators it is `application/plcapp.iplc`.
 - **PLC-02** The file is read and loaded (`ironplc.Runtime(bytes)`) each time the mode is entered, so a new program takes effect on the next entry. The runtime and its buffer are released (`gc.collect()`) on exit.
 - **PLC-02a** Copying a new file does not change the running program; the VM holds its own copy in RAM. `PLC ON` while PLC mode runs reloads the file:
   - The running program stops as PLC-06 describes, but `plc` stays set, "Ld" is not shown and `PLC OFF` is not reported.
@@ -399,4 +399,4 @@ Slot encoding (host side):
 3. PLC scan time of the pure-Python VM on the RP2040: measure it, and decide whether `ironplc` must be frozen (`embedded/manifest.py`) or shipped as `.mpy` to fit the heap and the 20 ms scan.
 4. PLC mode: whether to also offer P2 (`ANC TX`/`RX` as a byte stream) and P4 (SPI) to the program.
 5. STRUCT process images are allowed by the VM spec but not yet covered by its tests. The VM works out the image size from the array descriptors the bytecode uses, so a struct may come out the wrong size or be missing. Arrays nested in a struct (`PIX`, `USB_IN`, `USB_OUT`) may not take one slot per element. Add a `mp_ironplc_vm` test that compiles §7.6 and checks `image_size` = 256 / 512 bytes and the `PIX[1]` offset = 128.
-6. Uploads and the watchdog (PLC-07c). At bring-up, confirm that a `KeyboardInterrupt` reaches `main.py` when mpremote connects, that `machine.WDT` can be re-created with a longer timeout, and what `machine.reset_cause()` returns after `mpremote reset`. A copy or REPL session longer than 8.3 s is still cut short by the restart, so a large application upload may need `mpremote` with `soft-reset` first, or a `main.py` bypass.
+6. Uploads and the watchdog (PLC-07c). At bring-up, confirm that a `KeyboardInterrupt` reaches `main.py` when mpremote connects, that `machine.WDT` can be re-created with a longer timeout, and what `machine.reset_cause()` returns after `mpremote reset`. A copy or REPL session longer than 8.3 s is still cut short by the restart, so a large application upload may need splitting into smaller commands, or a `main.py` bypass. (mpremote's own soft reset is no fix: it removes CDC#2 and drops the port, so every command uses `resume`.)

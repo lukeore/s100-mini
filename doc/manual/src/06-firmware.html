@@ -39,7 +39,7 @@
     </figure>
     <div class="c4 small"><h3>Status, 27 Nov 2026</h3><p>The application is complete for P1, P2 and PLC mode. <b>55 tests pass</b> on CPython, and the web simulator's <code>?selftest</code> passes its 13 checks. <code>hal_rp2</code>, <code>boot.py</code> and <code>main.py</code> are written and compile cleanly with <code>mpy-cross</code> v1.29.0. They are waiting for the boards for bring-up.</p></div>
     <div class="c4 small"><h3>Rules that keep the three in step</h3><p>Same MicroPython version everywhere: change the target, unix and wasm builds together. Use only modules that exist on both rp2 and webassembly. Make no CPU timing assumptions: all timing comes from the HAL clock.</p></div>
-    <div class="c4 small"><h3>Dependencies</h3><p>MicroPython v1.29.0 rp2 firmware for the XIAO RP2040 (2&nbsp;MB flash), plus <code>usb-device-cdc</code> from micropython-lib, installed with <code>mpremote mip install usb-device-cdc</code>. PLC mode adds the pure-Python <code>ironplc</code> package from the <code>lib/mp_ironplc_vm</code> submodule, copied to <code>/lib</code>.</p></div>
+    <div class="c4 small"><h3>Dependencies</h3><p>MicroPython v1.29.0 rp2 firmware for the XIAO RP2040 (2&nbsp;MB flash), plus <code>usb-device-cdc</code> from micropython-lib, installed with <code>mpremote resume mip install usb-device-cdc</code>. PLC mode adds the pure-Python <code>ironplc</code> package from the <code>lib/mp_ironplc_vm</code> submodule, copied to <code>/lib</code>.</p></div>
   </div>
 </section>
 
@@ -101,6 +101,7 @@
           <tr><td class="mono">…/application/hal/*.py</td><td>HAL interface and the target and PC implementations</td></tr>
           <tr><td class="mono">…/application/tests/</td><td><code>run.py</code>: unit, scenario and PLC tests, 55 cases</td></tr>
           <tr><td class="mono">…/application/run_sim.py</td><td>Terminal simulator with bench commands</td></tr>
+          <tr><td class="mono">firmware/tools/build_mpy.py</td><td>Compiles the target files to <code>.mpy</code> (page {{page:host-tools}})</td></tr>
           <tr><td class="mono">firmware/simulator/</td><td>Web simulator: <code>index.html</code>, <code>hal_web.py</code>, assets, tools</td></tr>
         </tbody>
       </table>

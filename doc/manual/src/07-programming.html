@@ -255,24 +255,6 @@ s.write(<span class="s">b'PIX ALL 0 40 0\n'</span>); print(s.readline())</pre>
 <span class="k">await</span> port.open({ baudRate: <span class="s">115200</span> });
 <span class="k">const</span> w = port.writable.getWriter();
 <span class="k">await</span> w.write(<span class="k">new</span> TextEncoder().encode(<span class="s">'FN 4\n'</span>));</pre>
-    </div>
-    <div class="c6 small stack">
-      <h3>Deploying to the board</h3>
-      <p><b>mpremote</b>, MicroPython's own command-line tool, copies files to the board over USB. Use it for both the MicroPython application and the PLC program, <code>plcapp.iplc</code>. Install it once on the PC with Python 3: <code>pip install mpremote</code>. It finds the board by itself. If several are plugged in, add <code>connect COMn</code> after <code>mpremote</code>.</p>
-<pre class="light"><span class="c"># once: flash MicroPython v1.29.0 (hold BOOT, drop the UF2 on RPI-RP2)</span>
-pip install mpremote
-mpremote mip install usb-device-cdc
-mpremote cp -r firmware\application\app firmware\application\hal :
-mpremote cp firmware\application\board_constants.py ^
-            firmware\application\usbcdc.py ^
-            firmware\application\boot.py firmware\application\main.py :
-mpremote cp -r firmware\lib\mp_ironplc_vm\module\ironplc :lib/
-mpremote cp plcapp.iplc :     <span class="c"># PLC program, page {{page:plc}}</span>
-mpremote reset</pre>
-      <p>Interrupt <code>main.py</code> from the REPL with <kbd>Ctrl-C</kbd>. Its <code>finally</code> block switches the port off. The watchdog can't be stopped, so the board restarts within 8.3&nbsp;s and resumes as it was <span class="req">PLC-07c</span>. Run <code>import main</code> to start again sooner.</p>
-      <h3>Web simulator <span class="req">SW-08</span></h3>
-<pre class="light">python firmware\simulator\serve.py    <span class="c"># → http://localhost:8000/simulator/</span></pre>
-      <p>Runs the unchanged application in the browser, with the boards drawn from their renders. Tour and usage: page {{page:sim}}.</p>
       <h3>Terminal simulator and tests</h3>
 <pre class="light">cd firmware\application
 python tests\run.py        <span class="c"># or: micropython tests/run.py  → 55 passed</span>
@@ -280,6 +262,33 @@ python run_sim.py          <span class="c"># device commands, plus bench command
   !run ms   !press 1|2|3 ms   !board tree|none|dev|short|reserved
   !oc on|off   !disp on|off   !stuck on|off   !show   !plc [file]   !quit</pre>
       <p>After a PCB change, regenerate the simulator's images and LED positions with <code>firmware\simulator\tools\export_layout.py</code> (KiCad Python).</p>
+    </div>
+    <div class="c6 small stack">
+      <h3>Deploying to the board</h3>
+      <p><b>mpremote</b> copies the application and <code>plcapp.iplc</code> to the board over USB; <b>mpy-cross</b>, the MicroPython cross compiler, makes <code>.mpy</code> files. Both are pinned to v1.29.0 in <code>firmware\requirements.txt</code>. Always add <code>resume</code>: without it mpremote soft-resets the board, which removes CDC#2 and drops the port (<code>ClearCommError</code>). With several boards, add <code>connect COMn</code> (the REPL port) first.</p>
+<pre class="light"><span class="c"># once: flash MicroPython v1.29.0 (hold BOOT, drop the UF2 on RPI-RP2)</span>
+python -m pip install -r firmware\requirements.txt
+mpremote resume mip install usb-device-cdc
+mpremote resume cp -r firmware\application\app firmware\application\hal :
+mpremote resume cp firmware\application\board_constants.py ^
+     firmware\application\usbcdc.py ^
+     firmware\application\boot.py firmware\application\main.py :
+mpremote resume cp -r firmware\lib\mp_ironplc_vm\module\ironplc :lib/
+mpremote resume cp plcapp.iplc :   <span class="c"># PLC program, page {{page:plc}}</span>
+mpremote resume reset</pre>
+      <p>Each command stops <code>main.py</code>, like <kbd>Ctrl-C</kbd>. The watchdog can't be stopped, so the board restarts within 8.3&nbsp;s and resumes as it was <span class="req">PLC-07c</span>.</p>
+      <h3>Compiled .mpy files (optional)</h3>
+      <p>Faster to import, lighter on RAM. <code>build_mpy.py</code> stops unless mpy-cross is v1.29.0, and keeps <code>boot.py</code>, <code>main.py</code> as source. Remove the <code>.py</code> copies first, or they are imported instead.</p>
+<pre class="light">python firmware\tools\build_mpy.py --clean   <span class="c"># → firmware\build\mpy</span>
+mpremote resume rm -r :app :hal :lib/ironplc
+mpremote resume rm :board_constants.py :usbcdc.py
+cd firmware\build\mpy
+mpremote resume cp -r app hal :      <span class="c"># each call under 8.3 s</span>
+mpremote resume cp -r lib\ironplc :lib/
+mpremote resume cp board_constants.mpy usbcdc.mpy boot.py main.py :</pre>
+      <h3>Web simulator <span class="req">SW-08</span></h3>
+<pre class="light">python firmware\simulator\serve.py    <span class="c"># → http://localhost:8000/simulator/</span></pre>
+      <p>Runs the unchanged application in the browser, with the boards drawn from their renders. Tour and usage: page {{page:sim}}.</p>
     </div>
   </div>
 </section>
@@ -425,7 +434,7 @@ python firmware\simulator\serve.py --no-browser <span class="c"># server only</s
       <ol>
         <li>Include the types from <code>firmware/plc/s100_io.st</code> (page {{page:plc-io}}) and declare <code>proc_in : S100_IN</code> and <code>proc_out : S100_OUT</code>.</li>
         <li>Compile it with IronPLC to <code>plcapp.iplc</code>, for example in the online playground (workflow, page {{page:plc-dev}}).</li>
-        <li>Copy it to the board with mpremote (<code>pip install mpremote</code>, page {{page:host-tools}}): <code>mpremote cp plcapp.iplc :</code></li>
+        <li>Copy it to the board with mpremote (page {{page:host-tools}}): <code>mpremote resume cp plcapp.iplc :</code></li>
         <li>Hold BTN1 for 1&nbsp;s. The running program is a copy in RAM, so a new file runs from the next entry, or at once with <code>PLC ON</code> <span class="req">PLC-02a</span>.</li>
       </ol>
       <h3>Limits <span class="req">PLC-03</span></h3>
@@ -487,7 +496,7 @@ python firmware\simulator\serve.py --no-browser <span class="c"># server only</s
   <text class="t-mb mid" x="320" y="50">3 · Desktop</text><text class="t-s mid" x="320" y="65">optional check</text><text class="t-m mid" x="320" y="79">simulator.py</text>
   <path class="w" d="M376 61H384"/><use href="#arrow-r" x="384" y="61"/>
   <rect class="blk" x="390" y="32" width="112" height="58" rx="4"/>
-  <text class="t-mb mid" x="446" y="50">4 · Transfer</text><text class="t-m mid" x="446" y="65">mpremote cp</text><text class="t-m mid" x="446" y="79">plcapp.iplc :</text>
+  <text class="t-mb mid" x="446" y="50">4 · Transfer</text><text class="t-m mid" x="446" y="65">mpremote resume cp</text><text class="t-m mid" x="446" y="79">plcapp.iplc :</text>
   <path class="w data" d="M502 61H530"/><use href="#arrow-r" x="530" y="61" style="color:var(--n-data)"/><text class="t-s tdata mid" x="516" y="54">USB</text>
   <rect class="blk-a" x="536" y="32" width="124" height="58" rx="4"/>
   <text class="t-mb mid" x="598" y="50">5 · Run</text><text class="t-s mid" x="598" y="65">BTN1 long or PLC ON</text><text class="t-s mid" x="598" y="79">display "PL"</text>
@@ -532,9 +541,9 @@ a.click();</pre>
     </div>
     <div class="c4 small stack">
       <h3>4 · Transfer · 5 · Run</h3>
-<pre class="light">mpremote cp plcapp.iplc :   <span class="c"># to /</span>
-mpremote ls :               <span class="c"># check</span></pre>
-      <p>Install mpremote with <code>pip install mpremote</code> (page {{page:host-tools}}) and close any terminal using the REPL port. Then hold BTN1 for 1&nbsp;s or send <code>PLC ON</code>. "nP" means no <code>/plcapp.iplc</code>.</p>
+<pre class="light">mpremote resume cp plcapp.iplc :   <span class="c"># to /</span>
+mpremote resume ls :               <span class="c"># check</span></pre>
+      <p>Install mpremote from <code>firmware\requirements.txt</code> (page {{page:host-tools}}). Keep <code>resume</code>: it stops a soft reset dropping the port and close any terminal using the REPL port. Then hold BTN1 for 1&nbsp;s or send <code>PLC ON</code>. "nP" means no <code>/plcapp.iplc</code>.</p>
       <h3>6 · Check over CDC#2</h3>
       <p>Use the web simulator's console with <i>Connect device…</i> (page {{page:sim}}), or any serial terminal on the CDC#2 port.</p>
       <table class="tight zebra">

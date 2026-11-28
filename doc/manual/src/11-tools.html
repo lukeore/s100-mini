@@ -19,8 +19,8 @@
           <tr><td colspan="3"><b>Firmware</b></td></tr>
           <tr><td>MicroPython, rp2 port</td><td class="mono">v1.29.0 †</td><td>Runtime on the XIAO RP2040 <span class="req">SW-01</span></td></tr>
           <tr><td>micropython-lib usb-device-cdc</td><td>latest via <code>mip</code></td><td>CDC#2. Not pinned: record the version installed at bring-up</td></tr>
-          <tr><td>mpremote</td><td>not recorded</td><td>Copies the MicroPython application and the PLC program to the board; REPL. <code>pip install mpremote</code></td></tr>
-          <tr><td>mpy-cross</td><td class="mono">v1.29.0 †</td><td>Compile check of the target files</td></tr>
+          <tr><td>mpremote</td><td class="mono">1.29.0</td><td>Copies the application and the PLC program to the board; REPL. Always with <code>resume</code></td></tr>
+          <tr><td>mpy-cross</td><td class="mono">1.29.0.post2</td><td>Cross compiler: target files to <code>.mpy</code></td></tr>
           <tr><td>IronPLC compiler</td><td class="mono" style="white-space:nowrap">v0.254.0 †</td><td>ST → <code>plcapp.iplc</code> (PLC mode). <code>github.com/ironplc/ironplc</code></td></tr>
           <tr><td colspan="3"><b>Simulation and tests</b></td></tr>
           <tr><td>CPython</td><td class="mono">3.12.10</td><td><code>tests/run.py</code> (55 pass), <code>run_sim.py</code>, <code>serve.py</code></td></tr>
@@ -49,7 +49,7 @@
         </tbody>
       </table>
       <div class="warn"><h4>Change versions together</h4>Keep MicroPython at the same version on the target, the unix port and the webassembly build. If they drift apart, passing in the simulator no longer tells you the board will work. KiCad 10 files (format 20260206) don't open in KiCad 9 or earlier.</div>
-      <div class="note"><h4>Pinning the unpinned</h4>When you next install KiKit, the Fabrication Toolkit, mpremote or usb-device-cdc, record its version here. Run <code>pip show kikit</code> in KiCad's Python, and <code>mpremote --version</code>. KiCad's Plugin and Content Manager lists the plugin versions.</div>
+      <div class="note"><h4>Pinning the unpinned</h4>When you next install KiKit, the Fabrication Toolkit or usb-device-cdc, record its version here. Run <code>pip show kikit</code> in KiCad's Python. mpremote and mpy-cross are pinned in <code>firmware/requirements.txt</code>. KiCad's Plugin and Content Manager lists the plugin versions.</div>
     </div>
   </div>
 </section>
@@ -74,6 +74,7 @@
           <tr><td class="mono">tools/assembly_maps.py</td><td>KiCad Python</td><td>pcbnew, Pillow</td><td>One locator page per part number, plus the hand-fit order list</td><td class="mono">assembly/*</td></tr>
           <tr><td class="mono">firmware/simulator/tools/export_layout.py</td><td>KiCad Python</td><td>pcbnew, kicad-cli</td><td>Board images and LED/key positions for the web simulator</td><td class="mono">simulator/assets/*</td></tr>
           <tr><td class="mono">firmware/simulator/tools/make_manifest.py</td><td>any Python 3</td><td>–</td><td>The list of application files the web page loads</td><td class="mono">simulator/manifest.json</td></tr>
+          <tr><td class="mono">firmware/tools/build_mpy.py</td><td>any Python 3</td><td>mpy-cross v1.29.0</td><td>Compiles the target files to <code>.mpy</code> for deployment</td><td class="mono">firmware/build/mpy/*</td></tr>
           <tr><td class="mono">firmware/simulator/serve.py</td><td>any Python 3</td><td>–</td><td>Local web server for the simulator (wasm can't load from file://)</td><td>–</td></tr>
           <tr><td class="mono">firmware/application/tests/run.py</td><td>CPython or MicroPython unix</td><td>–</td><td>Unit and scenario tests against <code>hal_sim</code></td><td>–</td></tr>
           <tr><td class="mono">firmware/application/run_sim.py</td><td>CPython or MicroPython unix</td><td>–</td><td>Terminal simulator with bench commands</td><td>–</td></tr>

@@ -1,0 +1,5 @@
+# PC tools for the S100 firmware: python -m pip install -r firmware/requirements.txt
+# Keep both at the MicroPython version on the board (v1.29.0); a mismatched mpy-cross
+# writes .mpy files the board refuses to import.
+mpremote==1.29.0            # copies the application and plcapp.iplc to the board; REPL
+mpy-cross==1.29.0.post2     # compiles the target files to .mpy (tools/build_mpy.py)

@@ -16,3 +16,6 @@ doc/manual/.cache/
 doc/manual/*.pdf
 doc/manual/manual.print.html
 doc/manual/manual.check.html
+
+# firmware .mpy build output (firmware/tools/build_mpy.py)
+firmware/build/
