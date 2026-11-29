@@ -366,14 +366,14 @@ PROGRAM main
     proc_in  : S100_IN;
     proc_out : S100_OUT;
     blink    : TON;
-    on       : BOOL;
+    lit      : BOOL;
   END_VAR
 
   blink(IN := NOT blink.Q, PT := T#500ms);
-  IF blink.Q THEN on := NOT on; END_IF;
+  IF blink.Q THEN lit := NOT lit; END_IF;
   IF proc_in.BTN1_SHORT THEN proc_out.ANC_REQ := NOT proc_out.ANC_REQ; END_IF;
 
-  IF on THEN
+  IF lit THEN
     proc_out.PIX[16] := DWORD#16#FFC000;               (* star, front: warm yellow *)
   ELSE
     proc_out.PIX[16] := DWORD#0;

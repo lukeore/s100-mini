@@ -93,7 +93,7 @@ def main():
             count += 1
             print('  %-28s %6d bytes' % (board + '.mpy', os.path.getsize(dst)))
     for name in AS_SOURCE:
-        shutil.copy2(os.path.join(APP, name), os.path.join(args.out, name))
+        shutil.copyfile(os.path.join(APP, name), os.path.join(args.out, name))   # contents only
         print('  %-28s (source)' % name)
 
     print('%d compiled, %d failed -> %s' % (count, errors, args.out))

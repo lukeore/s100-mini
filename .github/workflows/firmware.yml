@@ -1,0 +1,74 @@
+# Firmware checks in the dev container image (.devcontainer/), so CI runs the same tools as local work.
+# Pull requests and pushes to main that touch the firmware or the image:
+# - firmware tests on CPython and on the MicroPython v1.29.0 unix port;
+# - the ironplc VM tests;
+# - firmware/plc/examples/*.st compiled with ironplcc, then run in the firmware simulator
+#   on both interpreters (catches IronPLC output the VM can't load);
+# - the .mpy build with mpy-cross.
+name: firmware
+
+on:
+  pull_request:
+    paths: ['firmware/**', '.devcontainer/**', '.dockerignore', '.github/workflows/firmware.yml']
+  push:
+    branches: [main]
+    paths: ['firmware/**', '.devcontainer/**', '.dockerignore', '.github/workflows/firmware.yml']
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build the dev container image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: .devcontainer/Dockerfile
+          tags: s100-dev
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max     # MicroPython is only rebuilt when the Dockerfile changes
+
+      - name: Set up the container command
+        run: |
+          echo "IN_IMAGE=docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -v $PWD:/work -w /work s100-dev" >> "$GITHUB_ENV"
+
+      - name: Firmware tests, CPython
+        run: $IN_IMAGE sh -c 'cd firmware/application && python tests/run.py'
+
+      - name: Firmware tests, MicroPython
+        run: $IN_IMAGE sh -c 'cd firmware/application && micropython tests/run.py'
+
+      - name: VM tests
+        run: $IN_IMAGE python -m unittest discover -s firmware/lib/mp_ironplc_vm/module/tests
+
+      - name: Compile the PLC examples with ironplcc
+        run: |
+          $IN_IMAGE sh -c 'ironplcc version && mkdir -p firmware/build/plc && for f in firmware/plc/examples/*.st; do
+            ironplcc compile firmware/plc/s100_io.st "$f" --output "firmware/build/plc/$(basename "$f" .st).iplc" || exit 1
+          done'
+
+      - name: Run the PLC examples, CPython
+        if: success() || failure()
+        run: $IN_IMAGE sh -c 'python firmware/tools/check_plc.py firmware/build/plc/*.iplc'
+
+      - name: Run the PLC examples, MicroPython
+        if: success() || failure()
+        run: $IN_IMAGE sh -c 'micropython firmware/tools/check_plc.py firmware/build/plc/*.iplc'
+
+      - name: Build .mpy files
+        if: success() || failure()
+        run: $IN_IMAGE python firmware/tools/build_mpy.py
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: plc-examples
+          path: firmware/build/plc/*.iplc
+          if-no-files-found: ignore

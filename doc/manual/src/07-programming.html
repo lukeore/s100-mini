@@ -447,14 +447,14 @@ python firmware\simulator\serve.py --no-browser <span class="c"># server only</s
     proc_in  : S100_IN;
     proc_out : S100_OUT;
     blink    : TON;
-    on       : BOOL;
+    lit      : BOOL;
   <span class="k">END_VAR</span>
   blink(IN := <span class="k">NOT</span> blink.Q, PT := <span class="n">T#500ms</span>);
-  <span class="k">IF</span> blink.Q <span class="k">THEN</span> on := <span class="k">NOT</span> on; <span class="k">END_IF</span>;
+  <span class="k">IF</span> blink.Q <span class="k">THEN</span> lit := <span class="k">NOT</span> lit; <span class="k">END_IF</span>;
   <span class="k">IF</span> proc_in.BTN1_SHORT <span class="k">THEN</span>
     proc_out.ANC_REQ := <span class="k">NOT</span> proc_out.ANC_REQ;
   <span class="k">END_IF</span>;
-  <span class="k">IF</span> on <span class="k">THEN</span> proc_out.PIX[<span class="n">16</span>] := <span class="n">DWORD#16#FFC000</span>;
+  <span class="k">IF</span> lit <span class="k">THEN</span> proc_out.PIX[<span class="n">16</span>] := <span class="n">DWORD#16#FFC000</span>;
   <span class="k">ELSE</span> proc_out.PIX[<span class="n">16</span>] := <span class="n">DWORD#0</span>; <span class="k">END_IF</span>;
   proc_out.PIX[<span class="n">26</span>] := proc_out.PIX[<span class="n">16</span>];
 <span class="k">END_PROGRAM</span></pre>
