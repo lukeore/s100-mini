@@ -92,7 +92,7 @@ firmware/
 - Choose the firmware image: the official MicroPython v1.29.0 rp2 release that suits the XIAO RP2040 (2 MB flash). If no build fits, record a board definition in `embedded/` and build from the v1.29.0 tag.
 - Write `tests/hw/` bring-up scripts. These are manual or semi-automatic, and run on the target with `mpremote`:
   1. ANC_EN off: measure that ANC_5V = 0 V and DATA = 0 V.
-  2. Walk the display segments one by one; check the segment map against S5.
+  2. Walk the display segments one by one; check the segment map against S5. Done 28 Nov 2026: the wiring matches.
   3. Print the button ADC for each state; compare it with the decode windows.
   4. Read the ID ADC with no tree, then with the tree; compare with the model.
   5. ANC_EN on: chase one pixel through D1–D38; check the chain order against TREE-02.

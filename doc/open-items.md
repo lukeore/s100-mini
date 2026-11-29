@@ -16,7 +16,7 @@ from.
 | Power | Measure the WS2812B-MINI-V3J current; set `LED_MA_PER_CH` and `LED_IDLE_MA` | bring-up 10 |
 | Power | Confirm the XIAO 3V3 regulator margin (≈ 80 mA load; no Seeed rating) | soak |
 | ID | Confirm the ±0.04 ratio windows against measured RP2040 ADC error | bring-up 8 |
-| Display | XL9555 power-up state and sink current; 820 Ω brightness behind the mask | bring-up 6, 13 |
+| Display | XL9555 power-up state and sink current; 820 Ω brightness behind the mask. (Segment wiring confirmed on hardware 28 Nov 2026: matches the S5 map, bring-up 6.) | bring-up 13 |
 | Signal | DATA edge quality at D1 (scope) | bring-up 12 |
 | Mech | Baseplate socket mating height with the PZ200 pins (test fit) | first assembly |
 | Mech | Enclosure: holes for BOOT/RESET, support behind J1, USB-C and under SW1/SW2; 4–5 mm under the board for the XIAO | enclosure design |
