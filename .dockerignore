@@ -1,0 +1,4 @@
+# The dev container image (.devcontainer/Dockerfile) only copies this file from the repo;
+# everything else stays out of the build context.
+*
+!firmware/requirements.txt

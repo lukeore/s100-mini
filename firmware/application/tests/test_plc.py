@@ -1,6 +1,6 @@
 # PLC mode scenarios (firmware_spec §7), run against the simulated hardware.
 # Programs are built with the VM's own container builder (lib/mp_ironplc_vm/module/tests),
-# plus one real IronPLC-compiled example from lib/mp_ironplc_vm/.examples.
+# plus one real IronPLC-compiled example from lib/mp_ironplc_vm/examples.
 import sys
 
 import board_constants as K
@@ -257,7 +257,7 @@ def test_inputs_reach_program():
 def test_ironplc_compiled_example():
     # Compiled by IronPLC: proc_in ARRAY[0..9] OF BYTE, proc_out ARRAY[0..4] OF UINT,
     # proc_out[0] := count (so ANC_REQ is set), proc_out[1] := proc_in[0]*255 + proc_in[1].
-    with open(LIB + '/../.examples/program.iplc', 'rb') as f:
+    with open(LIB + '/../examples/program.iplc', 'rb') as f:
         data = f.read()
     s = Sim('tree', boot=False, plc_program=data)
     assert s.cmd('PLC ON')[0] == 'PLC RUN %d' % len(data)
