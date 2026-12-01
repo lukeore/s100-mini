@@ -293,7 +293,7 @@ def place_leds(b, pts, first, back=False):
     n = first
     for x, z in pts:
         f = load(KFP + '/LED_SMD.pretty', 'LED_WS2812B-Mini_PLCC4_3.5x3.5mm')
-        f.SetValue('WS2812B-MINI-V3J (Worldsemi C22371519)')
+        f.SetValue('WS2812B-Mini (Worldsemi C114583)')
         if back:
             f.SetDNP(True)
             f.SetExcludedFromPosFiles(True)
@@ -423,11 +423,11 @@ ps.Simplify()
 outline(A, ps)
 n = place_leds(A, [(-x, z) for x, z in FRONT_A], 2 * len(FRONT_B) + 1)   # front: left side bottom -> top
 fs = load(KFP + '/LED_SMD.pretty', 'LED_WS2812B-Mini_PLCC4_3.5x3.5mm')
-fs.SetReference(f'D{n}'); fs.SetValue('WS2812B-MINI-V3J (Worldsemi C22371519)'); fs.SetPosition(V(*K(0, STAR_C))); A.Add(fs); n += 1
+fs.SetReference(f'D{n}'); fs.SetValue('WS2812B-Mini (Worldsemi C114583)'); fs.SetPosition(V(*K(0, STAR_C))); A.Add(fs); n += 1
 n = place_leds(A, list(reversed(FRONT_A)), n)                # front: right side top -> bottom
 n = place_leds(A, [(-x, z) for x, z in BACK_A], n, back=True)            # back: left side up
 fb = load(KFP + '/LED_SMD.pretty', 'LED_WS2812B-Mini_PLCC4_3.5x3.5mm')
-fb.SetReference(f'D{n}'); fb.SetValue('WS2812B-MINI-V3J (Worldsemi C22371519)'); fb.SetDNP(True); fb.SetExcludedFromPosFiles(True)
+fb.SetReference(f'D{n}'); fb.SetValue('WS2812B-Mini (Worldsemi C114583)'); fb.SetDNP(True); fb.SetExcludedFromPosFiles(True)
 fb.SetPosition(V(*K(0, STAR_C))); A.Add(fb); fb.Flip(fb.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT); n += 1
 MARGINS.append(('board A', f'D{n - 1}', True, 0, STAR_C))
 place_leds(A, list(reversed(BACK_A)), n, back=True)                   # back: right side down

@@ -1425,7 +1425,7 @@
 				(justify left top)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 2.54 -9.525 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1937,16 +1937,16 @@
 				)
 				(justify right bottom)
 			))
-    (property "Value" "WS2812B-MINI-V3J" (at 46.99 132.715 0) (show_name no) (do_not_autoplace no) (effects
+    (property "Value" "WS2812B-Mini" (at 46.99 132.715 0) (show_name no) (do_not_autoplace no) (effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
 			))
     (property "Footprint" "LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm" (at 45.72 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf" (at 45.72 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf" (at 45.72 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Description" "RGB LED with integrated controller, 3.5 x 3.5 mm" (at 45.72 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "LCSC" "C22371519" (at 45.72 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "LCSC" "C114583" (at 45.72 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Manufacturer" "Worldsemi" (at 45.72 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Assembly" "JLC Standard PCBA, front face (Extended part)" (at 45.72 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Pixel" "Pixel 1" (at 45.72 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
@@ -1988,16 +1988,16 @@
 				)
 				(justify right bottom)
 			))
-    (property "Value" "WS2812B-MINI-V3J" (at 72.39 132.715 0) (show_name no) (do_not_autoplace no) (effects
+    (property "Value" "WS2812B-Mini" (at 72.39 132.715 0) (show_name no) (do_not_autoplace no) (effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
 			))
     (property "Footprint" "LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm" (at 71.12 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf" (at 71.12 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf" (at 71.12 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Description" "RGB LED with integrated controller, 3.5 x 3.5 mm" (at 71.12 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "LCSC" "C22371519" (at 71.12 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "LCSC" "C114583" (at 71.12 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Manufacturer" "Worldsemi" (at 71.12 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Assembly" "JLC Standard PCBA, front face (Extended part)" (at 71.12 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Pixel" "Pixel 2" (at 71.12 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
@@ -2038,16 +2038,16 @@
 				)
 				(justify right bottom)
 			))
-    (property "Value" "WS2812B-MINI-V3J" (at 97.79 132.715 0) (show_name no) (do_not_autoplace no) (effects
+    (property "Value" "WS2812B-Mini" (at 97.79 132.715 0) (show_name no) (do_not_autoplace no) (effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
 			))
     (property "Footprint" "LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm" (at 96.52 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf" (at 96.52 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf" (at 96.52 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Description" "RGB LED with integrated controller, 3.5 x 3.5 mm" (at 96.52 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "LCSC" "C22371519" (at 96.52 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "LCSC" "C114583" (at 96.52 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Manufacturer" "Worldsemi" (at 96.52 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Assembly" "JLC Standard PCBA, front face (Extended part)" (at 96.52 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Pixel" "Pixel 3" (at 96.52 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
@@ -2088,16 +2088,16 @@
 				)
 				(justify right bottom)
 			))
-    (property "Value" "WS2812B-MINI-V3J" (at 123.19 132.715 0) (show_name no) (do_not_autoplace no) (effects
+    (property "Value" "WS2812B-Mini" (at 123.19 132.715 0) (show_name no) (do_not_autoplace no) (effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
 			))
     (property "Footprint" "LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm" (at 121.92 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf" (at 121.92 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf" (at 121.92 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Description" "RGB LED with integrated controller, 3.5 x 3.5 mm" (at 121.92 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "LCSC" "C22371519" (at 121.92 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "LCSC" "C114583" (at 121.92 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Manufacturer" "Worldsemi" (at 121.92 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Assembly" "JLC Standard PCBA, front face (Extended part)" (at 121.92 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Pixel" "Pixel 4" (at 121.92 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
@@ -2138,16 +2138,16 @@
 				)
 				(justify right bottom)
 			))
-    (property "Value" "WS2812B-MINI-V3J" (at 148.59 132.715 0) (show_name no) (do_not_autoplace no) (effects
+    (property "Value" "WS2812B-Mini" (at 148.59 132.715 0) (show_name no) (do_not_autoplace no) (effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
 			))
     (property "Footprint" "LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm" (at 147.32 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf" (at 147.32 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf" (at 147.32 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Description" "RGB LED with integrated controller, 3.5 x 3.5 mm" (at 147.32 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "LCSC" "C22371519" (at 147.32 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "LCSC" "C114583" (at 147.32 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Manufacturer" "Worldsemi" (at 147.32 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Assembly" "JLC Standard PCBA, front face (Extended part)" (at 147.32 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Pixel" "Pixel 5" (at 147.32 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
@@ -2188,16 +2188,16 @@
 				)
 				(justify right bottom)
 			))
-    (property "Value" "WS2812B-MINI-V3J" (at 173.99 132.715 0) (show_name no) (do_not_autoplace no) (effects
+    (property "Value" "WS2812B-Mini" (at 173.99 132.715 0) (show_name no) (do_not_autoplace no) (effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
 			))
     (property "Footprint" "LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm" (at 172.72 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf" (at 172.72 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf" (at 172.72 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Description" "RGB LED with integrated controller, 3.5 x 3.5 mm" (at 172.72 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "LCSC" "C22371519" (at 172.72 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "LCSC" "C114583" (at 172.72 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Manufacturer" "Worldsemi" (at 172.72 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Assembly" "JLC Standard PCBA, front face (Extended part)" (at 172.72 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Pixel" "Pixel 6" (at 172.72 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
@@ -2238,16 +2238,16 @@
 				)
 				(justify right bottom)
 			))
-    (property "Value" "WS2812B-MINI-V3J" (at 199.39 132.715 0) (show_name no) (do_not_autoplace no) (effects
+    (property "Value" "WS2812B-Mini" (at 199.39 132.715 0) (show_name no) (do_not_autoplace no) (effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
 			))
     (property "Footprint" "LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm" (at 198.12 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf" (at 198.12 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf" (at 198.12 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Description" "RGB LED with integrated controller, 3.5 x 3.5 mm" (at 198.12 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "LCSC" "C22371519" (at 198.12 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "LCSC" "C114583" (at 198.12 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Manufacturer" "Worldsemi" (at 198.12 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Assembly" "JLC Standard PCBA, front face (Extended part)" (at 198.12 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Pixel" "Pixel 7" (at 198.12 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
@@ -2288,16 +2288,16 @@
 				)
 				(justify right bottom)
 			))
-    (property "Value" "WS2812B-MINI-V3J" (at 224.79 132.715 0) (show_name no) (do_not_autoplace no) (effects
+    (property "Value" "WS2812B-Mini" (at 224.79 132.715 0) (show_name no) (do_not_autoplace no) (effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
 			))
     (property "Footprint" "LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm" (at 223.52 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf" (at 223.52 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf" (at 223.52 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Description" "RGB LED with integrated controller, 3.5 x 3.5 mm" (at 223.52 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "LCSC" "C22371519" (at 223.52 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "LCSC" "C114583" (at 223.52 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Manufacturer" "Worldsemi" (at 223.52 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Assembly" "JLC Standard PCBA, front face (Extended part)" (at 223.52 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Pixel" "Pixel 8" (at 223.52 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
@@ -2338,16 +2338,16 @@
 				)
 				(justify right bottom)
 			))
-    (property "Value" "WS2812B-MINI-V3J" (at 250.19 132.715 0) (show_name no) (do_not_autoplace no) (effects
+    (property "Value" "WS2812B-Mini" (at 250.19 132.715 0) (show_name no) (do_not_autoplace no) (effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
 			))
     (property "Footprint" "LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm" (at 248.92 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf" (at 248.92 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf" (at 248.92 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Description" "RGB LED with integrated controller, 3.5 x 3.5 mm" (at 248.92 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "LCSC" "C22371519" (at 248.92 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "LCSC" "C114583" (at 248.92 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Manufacturer" "Worldsemi" (at 248.92 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Assembly" "JLC Standard PCBA, front face (Extended part)" (at 248.92 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Pixel" "Pixel 9" (at 248.92 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
@@ -2388,16 +2388,16 @@
 				)
 				(justify right bottom)
 			))
-    (property "Value" "WS2812B-MINI-V3J" (at 275.59 132.715 0) (show_name no) (do_not_autoplace no) (effects
+    (property "Value" "WS2812B-Mini" (at 275.59 132.715 0) (show_name no) (do_not_autoplace no) (effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
 			))
     (property "Footprint" "LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm" (at 274.32 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf" (at 274.32 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf" (at 274.32 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Description" "RGB LED with integrated controller, 3.5 x 3.5 mm" (at 274.32 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "LCSC" "C22371519" (at 274.32 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "LCSC" "C114583" (at 274.32 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Manufacturer" "Worldsemi" (at 274.32 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Assembly" "JLC Standard PCBA, front face (Extended part)" (at 274.32 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Pixel" "Pixel 10" (at 274.32 127 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
@@ -2441,16 +2441,16 @@
 				)
 				(justify right bottom)
 			))
-    (property "Value" "WS2812B-MINI-V3J" (at 46.99 178.435 0) (show_name no) (do_not_autoplace no) (effects
+    (property "Value" "WS2812B-Mini" (at 46.99 178.435 0) (show_name no) (do_not_autoplace no) (effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
 			))
     (property "Footprint" "LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm" (at 45.72 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf" (at 45.72 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf" (at 45.72 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Description" "RGB LED with integrated controller, 3.5 x 3.5 mm" (at 45.72 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "LCSC" "C22371519" (at 45.72 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "LCSC" "C114583" (at 45.72 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Manufacturer" "Worldsemi" (at 45.72 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Assembly" "Hand-fit on the back face after delivery (DNP at JLCPCB)" (at 45.72 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Pixel" "Pixel 31" (at 45.72 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
@@ -2492,16 +2492,16 @@
 				)
 				(justify right bottom)
 			))
-    (property "Value" "WS2812B-MINI-V3J" (at 72.39 178.435 0) (show_name no) (do_not_autoplace no) (effects
+    (property "Value" "WS2812B-Mini" (at 72.39 178.435 0) (show_name no) (do_not_autoplace no) (effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
 			))
     (property "Footprint" "LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm" (at 71.12 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf" (at 71.12 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf" (at 71.12 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Description" "RGB LED with integrated controller, 3.5 x 3.5 mm" (at 71.12 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "LCSC" "C22371519" (at 71.12 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "LCSC" "C114583" (at 71.12 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Manufacturer" "Worldsemi" (at 71.12 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Assembly" "Hand-fit on the back face after delivery (DNP at JLCPCB)" (at 71.12 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Pixel" "Pixel 32" (at 71.12 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
@@ -2542,16 +2542,16 @@
 				)
 				(justify right bottom)
 			))
-    (property "Value" "WS2812B-MINI-V3J" (at 97.79 178.435 0) (show_name no) (do_not_autoplace no) (effects
+    (property "Value" "WS2812B-Mini" (at 97.79 178.435 0) (show_name no) (do_not_autoplace no) (effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
 			))
     (property "Footprint" "LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm" (at 96.52 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf" (at 96.52 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf" (at 96.52 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Description" "RGB LED with integrated controller, 3.5 x 3.5 mm" (at 96.52 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "LCSC" "C22371519" (at 96.52 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "LCSC" "C114583" (at 96.52 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Manufacturer" "Worldsemi" (at 96.52 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Assembly" "Hand-fit on the back face after delivery (DNP at JLCPCB)" (at 96.52 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Pixel" "Pixel 33" (at 96.52 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
@@ -2592,16 +2592,16 @@
 				)
 				(justify right bottom)
 			))
-    (property "Value" "WS2812B-MINI-V3J" (at 123.19 178.435 0) (show_name no) (do_not_autoplace no) (effects
+    (property "Value" "WS2812B-Mini" (at 123.19 178.435 0) (show_name no) (do_not_autoplace no) (effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
 			))
     (property "Footprint" "LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm" (at 121.92 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf" (at 121.92 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf" (at 121.92 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Description" "RGB LED with integrated controller, 3.5 x 3.5 mm" (at 121.92 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "LCSC" "C22371519" (at 121.92 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "LCSC" "C114583" (at 121.92 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Manufacturer" "Worldsemi" (at 121.92 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Assembly" "Hand-fit on the back face after delivery (DNP at JLCPCB)" (at 121.92 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Pixel" "Pixel 34" (at 121.92 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
@@ -2642,16 +2642,16 @@
 				)
 				(justify right bottom)
 			))
-    (property "Value" "WS2812B-MINI-V3J" (at 148.59 178.435 0) (show_name no) (do_not_autoplace no) (effects
+    (property "Value" "WS2812B-Mini" (at 148.59 178.435 0) (show_name no) (do_not_autoplace no) (effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
 			))
     (property "Footprint" "LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm" (at 147.32 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf" (at 147.32 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf" (at 147.32 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Description" "RGB LED with integrated controller, 3.5 x 3.5 mm" (at 147.32 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "LCSC" "C22371519" (at 147.32 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "LCSC" "C114583" (at 147.32 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Manufacturer" "Worldsemi" (at 147.32 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Assembly" "Hand-fit on the back face after delivery (DNP at JLCPCB)" (at 147.32 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Pixel" "Pixel 35" (at 147.32 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
@@ -2692,16 +2692,16 @@
 				)
 				(justify right bottom)
 			))
-    (property "Value" "WS2812B-MINI-V3J" (at 173.99 178.435 0) (show_name no) (do_not_autoplace no) (effects
+    (property "Value" "WS2812B-Mini" (at 173.99 178.435 0) (show_name no) (do_not_autoplace no) (effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
 			))
     (property "Footprint" "LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm" (at 172.72 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf" (at 172.72 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf" (at 172.72 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Description" "RGB LED with integrated controller, 3.5 x 3.5 mm" (at 172.72 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "LCSC" "C22371519" (at 172.72 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "LCSC" "C114583" (at 172.72 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Manufacturer" "Worldsemi" (at 172.72 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Assembly" "Hand-fit on the back face after delivery (DNP at JLCPCB)" (at 172.72 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Pixel" "Pixel 36" (at 172.72 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
@@ -2742,16 +2742,16 @@
 				)
 				(justify right bottom)
 			))
-    (property "Value" "WS2812B-MINI-V3J" (at 199.39 178.435 0) (show_name no) (do_not_autoplace no) (effects
+    (property "Value" "WS2812B-Mini" (at 199.39 178.435 0) (show_name no) (do_not_autoplace no) (effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
 			))
     (property "Footprint" "LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm" (at 198.12 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf" (at 198.12 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf" (at 198.12 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Description" "RGB LED with integrated controller, 3.5 x 3.5 mm" (at 198.12 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "LCSC" "C22371519" (at 198.12 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "LCSC" "C114583" (at 198.12 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Manufacturer" "Worldsemi" (at 198.12 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Assembly" "Hand-fit on the back face after delivery (DNP at JLCPCB)" (at 198.12 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Pixel" "Pixel 37" (at 198.12 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
@@ -2792,16 +2792,16 @@
 				)
 				(justify right bottom)
 			))
-    (property "Value" "WS2812B-MINI-V3J" (at 224.79 178.435 0) (show_name no) (do_not_autoplace no) (effects
+    (property "Value" "WS2812B-Mini" (at 224.79 178.435 0) (show_name no) (do_not_autoplace no) (effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
 			))
     (property "Footprint" "LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm" (at 223.52 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf" (at 223.52 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf" (at 223.52 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Description" "RGB LED with integrated controller, 3.5 x 3.5 mm" (at 223.52 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-    (property "LCSC" "C22371519" (at 223.52 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+    (property "LCSC" "C114583" (at 223.52 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Manufacturer" "Worldsemi" (at 223.52 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Assembly" "Hand-fit on the back face after delivery (DNP at JLCPCB)" (at 223.52 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
     (property "Pixel" "Pixel 38" (at 223.52 172.72 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))

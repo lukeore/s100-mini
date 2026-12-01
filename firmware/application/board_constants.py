@@ -2,7 +2,7 @@
 # Sources: doc/s100-tree-system-spec.md v0.20, doc/anc-interface-spec.md rev 1.8.
 # Values marked TBC are to be measured at bring-up (plc_sim.md Phase 5).
 
-VERSION = '0.1.0'
+VERSION = '0.2.0'
 
 # ADC (read_u16 full scale) and reference
 ADC_FULL = 65535
@@ -37,7 +37,7 @@ F1_RETRY_MS = 2000
 F1_CLEAR_MS = 5000           # F1 indication clears after this long running cleanly
 DATA_HOLD_MS = 10            # DATA low after enable (IF-E13)
 
-# WS2812B-MINI-V3J current model (TBC from datasheet / Phase 5 measurement)
+# WS2812B-Mini current model (TBC from datasheet / Phase 5 measurement)
 LED_MA_PER_CH = 12.0         # mA per colour channel at 255
 LED_IDLE_MA = 0.7            # mA per LED, all channels off
 

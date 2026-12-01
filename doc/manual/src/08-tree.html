@@ -3,7 +3,7 @@
   <div class="side">
     <div class="no">08</div>
     <h1>The tree accessory <span style="color:var(--accent)">LO-003 · LO-004</span></h1>
-    <p>Two 1.6&nbsp;mm boards slot together into a cross, 140&nbsp;mm tall, with a star cut into board A's outline. It is the simplest possible P1 board: one chain of <b style="color:#fff">38 WS2812B-MINI-V3J</b> pixels, one decoupling capacitor per pixel, one bulk capacitor and the ID resistor <span class="req" style="background:#22302a;color:#6ee7a8">TREE-05</span>.</p>
+    <p>Two 1.6&nbsp;mm boards slot together into a cross, 140&nbsp;mm tall, with a star cut into board A's outline. It is the simplest possible P1 board: one chain of <b style="color:#fff">38 WS2812B-Mini</b> pixels, one decoupling capacitor per pixel, one bulk capacitor and the ID resistor <span class="req" style="background:#22302a;color:#6ee7a8">TREE-05</span>.</p>
     <p>Numbers on these pages are <b style="color:#fff">pixel numbers</b>: the position in the chain, counted from 1. Pixel <i>n</i> is always reference D<i>n</i>.</p>
     <div class="legend" style="color:#b9c8c0;margin-top:2mm">
       <span><span class="dot" style="background:#17b26a"></span>front, 1–21</span><span><span class="dot" style="background:#2f6fe4"></span>back, 22–38</span><span><span class="dot" style="background:#e0a100"></span>star, 16 and 26</span>
@@ -59,7 +59,7 @@
 </section>
 
 <!-- ============================================================ ELECTRICAL -->
-<section class="page" data-ref>
+<section class="page" data-ref id="tree-joint">
   <div class="body">
     <div class="c12"><h2>Tree electrical design</h2></div>
     <figure class="c12">
@@ -103,7 +103,7 @@
     </div>
     <div class="c4 small stack">
       <h3>Interface use <span class="req">TREE-05 · IF-P1-03</span></h3>
-      <p>The tree uses ANC_5V, GND, DATA and ID only. ANC_3V3, I²C and AUX1–4 are not connected. There is no loopback, EEPROM or active logic. The WS2812B-MINI-V3J takes the host's 5&nbsp;V DATA directly.</p>
+      <p>The tree uses ANC_5V, GND, DATA and ID only. ANC_3V3, I²C and AUX1–4 are not connected. There is no loopback, EEPROM or active logic. The WS2812B-Mini takes the host's 5&nbsp;V DATA directly.</p>
       <h3>Current</h3>
       <p>38 pixels × 3 channels at an estimated 12&nbsp;mA each would draw about 1.4&nbsp;A at full white. The host limiter scales that to 300&nbsp;mA (<a href="#p{{page:ch3}}">chapter 3</a>), so the tree relies on the profile limit <span class="req">IF-E01</span>. Bulk capacitance is 10&nbsp;µF + 38 × 100&nbsp;nF ≈ 13.8&nbsp;µF, well under the 100&nbsp;µF limit.</p>
       <h3>Track widths</h3>
@@ -114,7 +114,7 @@
       <table class="tight zebra">
         <thead><tr><th>Ref</th><th>Part</th><th>LCSC</th><th class="num">Qty</th></tr></thead>
         <tbody>
-          <tr><td>D1–D38</td><td>Worldsemi WS2812B-MINI-V3J, 3.5 × 3.5 mm</td><td class="mono">C22371519</td><td class="num">38</td></tr>
+          <tr><td>D1–D38</td><td>Worldsemi WS2812B-Mini, 3.5 × 3.5 mm</td><td class="mono">C114583</td><td class="num">38</td></tr>
           <tr><td>C1–C38</td><td>100 nF X7R 0805, YAGEO CC0805KRX7R9BB104</td><td class="mono">C49678</td><td class="num">38</td></tr>
           <tr><td>C39 (B)</td><td>10 µF 0805, Samsung CL21A106KAYNNNE</td><td class="mono">C15850</td><td class="num">1</td></tr>
           <tr><td>R1 (B)</td><td>1.10 kΩ 1 % 0805, UNI-ROYAL 0805W8F1101T5E</td><td class="mono">C17375</td><td class="num">1</td></tr>

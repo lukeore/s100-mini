@@ -1,7 +1,7 @@
 # S100 Controller – Firmware Specification (draft v0.2)
 
 Target: LO-002 S100-Mini controller, Seeed XIAO RP2040.
-Requirement sources: `doc/s100-tree-system-spec.md` (v0.21) and `doc/anc-interface-spec.md` (ANC-IF rev 1.9). Where this document and those differ, those take precedence.
+Requirement sources: `doc/s100-tree-system-spec.md` (v0.22) and `doc/anc-interface-spec.md` (ANC-IF rev 1.9). Where this document and those differ, those take precedence.
 
 ## 1. Platform and structure
 
@@ -185,7 +185,7 @@ Disable internal pulls on GP27 and GP28. XIAO on-board LEDs (RGB on GP11/GP12, u
 
 Keyed by ID code. Each entry: profile, LED count, colour order, max current per LED at full white, pixel geometry, function list.
 
-Tree v1 (ID1): P1, 38 pixels, GRB, WS2812B-MINI-V3J (per-LED current TBC from datasheet). Pixel map as system spec TREE-02; star = pixels 16 and 26, normally driven together.
+Tree v1 (ID1): P1, 38 pixels, GRB, WS2812B-Mini (per-LED current TBC from datasheet). Pixel map as system spec TREE-02; star = pixels 16 and 26, normally driven together.
 
 ## 6. Faults
 
@@ -394,7 +394,7 @@ Slot encoding (host side):
 - **PLC-14** A `proc_out` value outside its range is clamped (BRI, DATA, DATA_HZ, pixel channels) or ignored (AUX, DSP_MODE). It does not raise an error.
 
 ## 8. Open items
-1. WS2812B-MINI-V3J full-white current for the power estimate.
+1. WS2812B-Mini full-white current for the power estimate.
 2. Tree lighting function list (TREE-04).
 3. PLC scan time of the pure-Python VM on the RP2040: measure it, and decide whether `ironplc` must be frozen (`embedded/manifest.py`) or shipped as `.mpy` to fit the heap and the 20 ms scan.
 4. PLC mode: whether to also offer P2 (`ANC TX`/`RX` as a byte stream) and P4 (SPI) to the program.

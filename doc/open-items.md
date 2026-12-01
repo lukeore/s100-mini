@@ -13,7 +13,7 @@ from.
 | Area | Item | Closes at |
 |---|---|---|
 | Power | Confirm the R1 = 71.5 kΩ trip window (330–420 mA) against the TPS2553 I<sub>OS</sub> equations. If 75 kΩ is ever substituted, lower `ANC_LIMIT_MA` to 280. | bench |
-| Power | Measure the WS2812B-MINI-V3J current; set `LED_MA_PER_CH` and `LED_IDLE_MA` | bring-up 10 |
+| Power | Measure the WS2812B-Mini (C114583) current; set `LED_MA_PER_CH` and `LED_IDLE_MA` | bring-up 10 |
 | Power | Confirm the XIAO 3V3 regulator margin (≈ 80 mA load; no Seeed rating) | soak |
 | ID | Confirm the ±0.04 ratio windows against measured RP2040 ADC error | bring-up 8 |
 | Display | XL9555 power-up state and sink current; 820 Ω brightness behind the mask. (Segment wiring confirmed on hardware 28 Nov 2026: matches the S5 map, bring-up 6.) | bring-up 13 |
@@ -37,3 +37,10 @@ from.
   unlike the other three faces. This makes the 5V pads of C11–C21 and D11–D21
   slow to hand-solder. Consider switching it to thermal reliefs at the next
   board issue.
+- Tree LED footprint vs part (found at the first build, 1 Dec 2026): C22371519
+  (sold as WS2812B-MINI-V3J) has gull-wing leads, but the tree footprint
+  (`LED_WS2812B-Mini_PLCC4_3.5x3.5mm`) suits the J-lead form. Resolved by a BOM
+  change, not a new board issue: the J-lead form soldered without trouble, so
+  the tree LED is now Worldsemi WS2812B-Mini, C114583 (system spec v0.22).
+  Boards built with C22371519 need the leads bent under the body before
+  soldering (manual ch. 9, "Hand-soldering the tree").

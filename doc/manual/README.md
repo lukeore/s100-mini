@@ -1,6 +1,6 @@
 # S100-Mini Project Manual: sources
 
-The PDF is published as a GitHub release for each issue: [Issue 0](https://github.com/lukeore/s100-mini/releases/download/manual-issue-0/S100-Mini_Project_Manual.pdf). It is built by CI and not committed.
+The PDF is published as a GitHub release for each issue: [Issue 1](https://github.com/lukeore/s100-mini/releases/download/manual-issue-1/S100-Mini_Project_Manual.pdf). It is built by CI and not committed.
 This folder holds its sources:
 
 | Path | Contents |

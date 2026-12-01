@@ -174,7 +174,7 @@ The host decodes the ID ratio into a code. Ratio windows are ±0.04 around nomin
 | Code | R_ID (1 %, E96) | Nominal ratio | Nominal V | Assignment | Profile |
 |---|---|---|---|---|---|
 | NONE | open | 1.00 | 3.30 | No board fitted | – |
-| ID1 | 1.10 kΩ | 0.099 | 0.33 | **Tree v1** (38 × WS2812B-MINI-V3J, 21 front and 17 back; star = pixels 16 and 26) | P1 |
+| ID1 | 1.10 kΩ | 0.099 | 0.33 | **Tree v1** (38 × WS2812B-Mini, 21 front and 17 back; star = pixels 16 and 26) | P1 |
 | ID2 | 2.49 kΩ | 0.199 | 0.66 | Reserved | – |
 | ID3 | 4.32 kΩ | 0.302 | 1.00 | Reserved | – |
 | ID4 | 6.65 kΩ | 0.399 | 1.32 | Reserved | – |
@@ -276,4 +276,4 @@ The profile defines how DATA and AUX1–4 are used. The I²C bus (§5.3) is avai
 | 1.6 draft | 2026-11-10 | Optional host 4.7 kΩ AUX pull-downs (RP2350 A2 erratum E9); AUX drive requirement added to IF-E31 |
 | 1.7 draft | 2026-11-12 | **Pinout changed** (§4): supplies at pins 13–16, AUX1–4 on pins 4/2/3/1, SCL 5, SDA 7, ID 9, DATA 11, GND on 6/8/10/12/14. GND count corrected to five. Connector pitch 2.54 → 2.0 mm (IF-M01). |
 | 1.8 draft | 2026-11-15 | IF-M01a: ancillary board may use the host header through a passive baseplate with two receptacles. ID1 tree is now 38 LEDs. |
-| 1.9 draft | 2026-11-24 | Editorial only, no interface change: ID1 description updated to the fitted LED part (all WS2812B-MINI-V3J); document paths corrected to `doc/`. |
+| 1.9 draft | 2026-11-24 | Editorial only, no interface change: ID1 description updated to the fitted LED part (all WS2812B-Mini, C114583); document paths corrected to `doc/`. |

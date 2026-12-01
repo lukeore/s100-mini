@@ -1,10 +1,11 @@
-# S100 Tree – System Specification (draft v0.21)
+# S100 Tree – System Specification (draft v0.22)
 
 Status: DRAFT for review.
 - The ancillary interface is defined in **`doc/anc-interface-spec.md` (ANC-IF)**, which is authoritative for the interface.
 - The project manual, `doc/manual/S100-Mini_Project_Manual.pdf`, collects this spec, ANC-IF, the firmware spec and the CAD into one reference.
 
 Change log:
+- v0.22: tree LED BOM change, no board change (2026-12-01). The first build found that C22371519 (sold as WS2812B-MINI-V3J) has gull-wing leads, while the tree footprint `LED_WS2812B-Mini_PLCC4_3.5x3.5mm` suits the J-lead form. All 38 LEDs are now Worldsemi WS2812B-Mini, C114583 (TREE-05, TREE-06). Boards already built with C22371519 work if the leads are bent under the body before soldering (manual chapter 9).
 - v0.21: records the Issue 0 order as built (2026-11-18, confirmed 2026-11-24). Two panels replace the single combined panel (PNL-01 to PNL-05). Panel 1 (controller + baseplate) has JLC PCBA of the top-side SMD parts only; U1 (XIAO), J1 and the baseplate sockets are hand-fitted. Panel 2 (trees A and B) is ordered as bare boards and **all** tree parts are hand-fitted (TREE-02, TREE-05, TREE-06). Tree passives are 0805 on the same face as their LED (C49678, C15850 C39, C17375 R1). Baseplate is 110.7 × 41.8 mm with three M2.5 holes (BASE-03). Test pads are TP1–TP4 including +3V3 (CTL-07). Display current figures aligned with DSP-03 (DSP-B1). Paths and the ANC-IF revision reference corrected.
 - v0.20: all 38 tree LEDs changed to Worldsemi WS2812B-MINI-V3J (C22371519, 3.5 × 3.5 mm); the 21 front LEDs are JLC-placed under Standard PCBA because the part is Extended, while the 17 back LEDs remain hand-fitted.
 - v0.19: tree redefined as a pluggable cross of two boards (A with an integral star, B), 140 mm tall, 38 LEDs (21 × 2020 on the front faces, JLC placed, Economic PCBA; 17 × 5050 on the back faces, hand-fitted; bottom row of 4 per face on A, second row of 4 per face on B; star (R14, on a 9 mm neck, silkscreen outline both faces) lit both sides = pixels 16 and 26; all JLC-placed LEDs first in the chain; none near the centre line), outline inside corners ≥ R 1.0 for the JLC router, JLC assembles the top side only (TREE-01–07). Chain now runs B → A through a board-to-board joint instead of through the baseplate. ID resistor and bulk capacitance moved from the baseplate to board B. Tree uses the same C9131 header as J1; the baseplate is passive with two mating receptacles (§3.5.1). Single green panel for all boards (§3.5.2).
@@ -151,14 +152,14 @@ Display driver – **I²C 16-bit I/O expander (selected)**:
 
   | Pixels (1-based) | Where | Part |
   |---|---|---|
-  | 1–10 | Board B front: 5 up the left side, 5 down the right | WS2812B-MINI-V3J, hand-fitted |
-  | 11–15 | Board A front, up the left side | WS2812B-MINI-V3J, hand-fitted |
-  | **16** | **Star, front** (board A) | WS2812B-MINI-V3J, hand-fitted |
-  | 17–21 | Board A front, down the right side | WS2812B-MINI-V3J, hand-fitted |
-  | 22–25 | Board A back, up the left side | WS2812B-MINI-V3J, hand-fitted |
-  | **26** | **Star, back** (board A) | WS2812B-MINI-V3J, hand-fitted |
-  | 27–30 | Board A back, down the right side | WS2812B-MINI-V3J, hand-fitted |
-  | 31–38 | Board B back (end of chain) | WS2812B-MINI-V3J, hand-fitted |
+  | 1–10 | Board B front: 5 up the left side, 5 down the right | WS2812B-Mini, hand-fitted |
+  | 11–15 | Board A front, up the left side | WS2812B-Mini, hand-fitted |
+  | **16** | **Star, front** (board A) | WS2812B-Mini, hand-fitted |
+  | 17–21 | Board A front, down the right side | WS2812B-Mini, hand-fitted |
+  | 22–25 | Board A back, up the left side | WS2812B-Mini, hand-fitted |
+  | **26** | **Star, back** (board A) | WS2812B-Mini, hand-fitted |
+  | 27–30 | Board A back, down the right side | WS2812B-Mini, hand-fitted |
+  | 31–38 | Board B back (end of chain) | WS2812B-Mini, hand-fitted |
 
   - ANC DATA reaches board B's header through the baseplate.
   - The **board-to-board joint** carries ANC_5V, GND, DATA B→A (after pixel 10) and DATA A→B (after pixel 30). It is four hand-soldered right-angle pad pairs on the two back faces, next to the slot, so it can't be seen from the front.
@@ -171,7 +172,7 @@ Display driver – **I²C 16-bit I/O expander (selected)**:
 - **TREE-03** The "Tree v1" ID resistor and the bulk capacitance shall be on **board B**, next to the header, within the ANC-IF §5.1 limit (≤ 100 µF). The ID therefore goes wherever the tree goes; with the tree unplugged the host reads "no board".
 - **TREE-04** A selectable set of lighting functions shall be provided (initial list in `design/tree-led-circuit.md`). The star is a separately addressable pixel.
 - **TREE-05** **The tree shall be as simple as possible.** It uses only ANC_5V, GND, DATA and ID; ANC_3V3, I²C and AUX1–4 are left unconnected. Its only components are:
-  - 38 × Worldsemi WS2812B-MINI-V3J LEDs (C22371519, 3.5 × 3.5 mm, 1.57 mm high), using footprint `LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm`: 21 on the front faces (10 on board B, 11 on board A including the star) and 17 on the back faces (8 on board B, 9 on board A including the star).
+  - 38 × Worldsemi WS2812B-Mini LEDs (C114583, 3.5 × 3.5 mm), using footprint `LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm`: 21 on the front faces (10 on board B, 11 on board A including the star) and 17 on the back faces (8 on board B, 9 on board A including the star).
   - one 100 nF capacitor per LED, on the same face as its LED, 3.3 mm below it (above it where the edge is too close: C1, C10, C11, C21): 0805 X7R, YAGEO CC0805KRX7R9BB104, C49678, HandSolder footprint. Cn decouples Dn.
   - bulk capacitance on board B (≤ 100 µF): C39, 10 µF 0805, Samsung CL21A106KAYNNNE, C15850, front face above J1
   - the 1.10 kΩ 1 % ID resistor: R1, 0805, UNI-ROYAL 0805W8F1101T5E, C17375, ANC_ID to GND, front face above J1
@@ -179,10 +180,10 @@ Display driver – **I²C 16-bit I/O expander (selected)**:
   All tree parts are hand-fitted (TREE-06).
   There is no loopback, EEPROM or active logic on the tree.
   - Schematics: `tree/tree_a.kicad_sch`, `tree/tree_b.kicad_sch` and `plate/plate.kicad_sch`. Reference Dn is pixel n. The A–B joint is JP1 on both boards (footprint `tree:Joint_AB_4Pad`, not a part): 1 GND, 2 DATA B→A, 3 ANC_5V, 4 DATA A→B.
-- **TREE-06** **The tree boards are ordered bare and all parts are hand-fitted** (Issue 0). The WS2812B-MINI-V3J is "Standard only" at JLC, and Standard PCBA adds fixed fees out of proportion to 79 parts per set. Locator maps and the order list come from `tools/assembly_maps.py` (`assembly/tree/`, `assembly/handfit_order.csv`). All LEDs use the same part and should have matching color/brightness characteristics.
+- **TREE-06** **The tree boards are ordered bare and all parts are hand-fitted** (Issue 0). JLC PCBA fees are out of proportion to 79 parts per set. Locator maps and the order list come from `tools/assembly_maps.py` (`assembly/tree/`, `assembly/handfit_order.csv`). All LEDs use the same part and should have matching color/brightness characteristics.
 - **TREE-07** Mechanics:
   - **Height 140 mm** from the baseplate surface to the star tip; nominal width about 84 mm.
-  - The **star is part of board A's outline**: outer radius 14 mm, inner radius 6 mm, centred 126 mm above the base, so its tip is at 140 mm. It carries a WS2812B-MINI-V3J on both faces, at its centre, and a silkscreen outline of the star 0.8 mm inside its edge on both faces.
+  - The **star is part of board A's outline**: outer radius 14 mm, inner radius 6 mm, centred 126 mm above the base, so its tip is at 140 mm. It carries a WS2812B-Mini on both faces, at its centre, and a silkscreen outline of the star 0.8 mm inside its edge on both faces.
   - The star sits on a **9 mm wide neck** rising from the top tier, whose apex is at 118 mm. All five points stand clear, so the two lower points read as clearly as the others.
   - Board B's slotted top is cut off at 104 mm, so each shoulder is about 9 mm wide.
   - **Router radius:** every inside corner of every outline shall be at least **R 1.0 mm**, so it can be cut with a JLC standard router bit of up to 2.0 mm. The exceptions are the 1.8 mm slots, whose closed ends are R 0.9 by construction (JLC uses a bit no wider than the slot). Board A's leg tabs have R 1.2 relief notches beside each root, so the router fillet can't hold the legs off the baseplate. The baseplate's leg cut-outs are 8.0 × 2.0 mm obrounds (R 1.0 ends) for the 6 × 1.6 mm tabs.

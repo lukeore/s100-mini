@@ -102,7 +102,7 @@ Ordered by saving versus effort. Options **A–C** need no design compromise; **
 
 Extended part types placed by JLCPCB on the controller (v0.9, option E applied): TPS2553, AHCT1G126, TCA9517A, XL9555 and SRV05-4, so **5 types** (4 with option G).
 
-**Tree boards (system spec v0.21, TREE-06):** ordered as bare boards; all 38 WS2812B-MINI-V3J LEDs (C22371519) and the tree passives are hand-fitted. JLC lists the LED as "Standard only", and Standard PCBA was not worth its fixed fees for this build.
+**Tree boards (system spec v0.22, TREE-06):** ordered as bare boards; all 38 WS2812B-Mini LEDs (C114583) and the tree passives are hand-fitted. JLC PCBA was not worth its fixed fees for this build.
 
 ## 5. Open items
 1. Confirm the RILIM value with the TPS2553 IOS equations; check the trip window against the 300 mA allowance and the 420 mA maximum.

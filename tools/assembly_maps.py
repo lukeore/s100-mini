@@ -47,7 +47,7 @@ RETAIL = {"C9900177322": "Seeed Studio XIAO RP2040 (Seeed part 102010428): buy f
 MPN_NAME = {"C18722940": "HanElectricity 2005FV-2x8P", "C2906014": "HCTL PZ200-2-08-W",
             "C9900177322": "Seeed XIAO RP2040"}
 # Hand-solder losses: extra parts per order line, as (fraction, minimum).
-SPARES = {"C22371519": (0.10, 3), "C49678": (0.10, 5), "C15850": (0, 2), "C17375": (0, 2)}
+SPARES = {"C114583": (0.10, 3), "C49678": (0.10, 5), "C15850": (0, 2), "C17375": (0, 2)}
 
 PX_PER_MM = 14
 MARGIN = 40

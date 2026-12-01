@@ -14,7 +14,7 @@ circuits, power limiting, the display and keys, the accessory port interface,
 the firmware, programming and the simulator, the tree, the build and bring-up,
 schematics and the tools used.
 
-- **[S100-Mini Project Manual, Issue 0 (PDF)](https://github.com/lukeore/s100-mini/releases/download/manual-issue-0/S100-Mini_Project_Manual.pdf)**:
+- **[S100-Mini Project Manual, Issue 1 (PDF)](https://github.com/lukeore/s100-mini/releases/download/manual-issue-1/S100-Mini_Project_Manual.pdf)**:
   A4 landscape, made to read on screen; pages tagged REFERENCE print cleanly.
   Every issue is on the [releases page](https://github.com/lukeore/s100-mini/releases);
   CI builds it from the sources here, so the PDF isn't committed.

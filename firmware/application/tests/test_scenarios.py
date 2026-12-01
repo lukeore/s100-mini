@@ -11,7 +11,7 @@ def test_power_up_sequence():
     assert s.hw.display_text() == '88.'                  # lamp test, all 16 with ANC off
     assert s.hw.anc_en == 0
     s.run(1000)
-    assert s.hw.display_text() == '0.1'                  # version
+    assert s.hw.display_text() == '0.2'                  # version
     assert s.hw.anc_en == 0
     s.run(1000)
     assert s.hw.anc_en == 1

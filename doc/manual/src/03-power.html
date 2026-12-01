@@ -257,7 +257,7 @@ out[GRB] = rgb × scale &gt;&gt; 8</pre>
         <div class="stat acc"><b>≈ 20<small>%</small></b><span>maximum white the limit allows</span></div>
       </div>
       <div class="note small"><h4>The model is still an estimate</h4>
-        12&nbsp;mA per channel and 0.7&nbsp;mA idle are provisional values for the WS2812B-MINI-V3J. Bring-up step 6 (<a href="#p{{page:ch9}}">chapter 9</a>) measures them and updates <code>board_constants.py</code>. Until then, the hardware limit is the backstop.</div>
+        12&nbsp;mA per channel and 0.7&nbsp;mA idle are provisional values for the WS2812B-Mini. Bring-up step 6 (<a href="#p{{page:ch9}}">chapter 9</a>) measures them and updates <code>board_constants.py</code>. Until then, the hardware limit is the backstop.</div>
       <div class="tip small"><h4>For application writers</h4>
         Render at full scale and let the limiter work. Don't pre-dim to "stay safe": the limiter is exact for its model and keeps colours consistent between functions. Live <code>PIX</code> frames are limited the same way.</div>
     </div>

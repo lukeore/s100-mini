@@ -201,8 +201,8 @@ class Sheet:
 
 # ------------------------------------------------------------------ parts
 FP_LED = 'LED_SMD:LED_WS2812B-Mini_PLCC4_3.5x3.5mm'
-LED_VALUE = 'WS2812B-MINI-V3J'
-LED_DATASHEET = 'https://www.lcsc.com/datasheet/C22371519.pdf'
+LED_VALUE = 'WS2812B-Mini'
+LED_DATASHEET = 'https://www.lcsc.com/datasheet/C114583.pdf'
 FP_C = 'Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder'   # tree is a bare board: everything hand-fit
 FP_R = 'Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder'
 FP_JOINT = 'tree:Joint_AB_4Pad'
@@ -217,7 +217,7 @@ def led(sh, n, x, y, back):
     assembly = ('Hand-fit on the back face after delivery (DNP at JLCPCB)'
                 if back else 'JLC Standard PCBA, front face (Extended part)')
     p = sh.sym('LED:WS2812B', 'D%d' % n, x, y, LED_VALUE, FP_LED, dnp=back, pos=not back,
-               fields=[('LCSC', 'C22371519'), ('Manufacturer', 'Worldsemi'), ('Assembly', assembly),
+               fields=[('LCSC', 'C114583'), ('Manufacturer', 'Worldsemi'), ('Assembly', assembly),
                        ('Pixel', note)])
     sh.power('ANC_5V', *p['1'][:2])
     sh.power('GND', *p['3'][:2])
@@ -322,8 +322,8 @@ A = Sheet('tree_a', 'S100-Mini Tree – board A',
            'Chain on this board: pixels 11–30 (D11–D30). Data in/out via joint JP1.',
            'Dn is pixel n of the 38-LED chain.'])
 A.text('S100-Mini Tree – board A', 25.4, 20.32, 2.54, True)
-A.text('- Front face (JLC Standard PCBA; C22371519 is an Extended part): D11–D21 WS2812B-MINI-V3J. D16 is the star, front.\n'
-       '- Back face (hand-fitted, DNP at JLC): D22–D30 WS2812B-MINI-V3J. D26 is the star, back.\n'
+A.text('- Front face (hand-fitted): D11–D21 WS2812B-Mini. D16 is the star, front.\n'
+       '- Back face (hand-fitted, DNP at JLC): D22–D30 WS2812B-Mini. D26 is the star, back.\n'
        '- C11–C30: one 100 nF X7R 0805 per LED (hand-fit), next to its LED on the same face.\n'
        '- Power and data come from board B through the joint JP1; there is no connector on board A.',
        25.4, 26.67)

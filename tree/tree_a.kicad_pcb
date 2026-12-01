@@ -308,7 +308,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 3.25 0)
 			(layer "F.Fab")
 			(uuid "cd194c8a-6a72-4eef-a1a8-4e934f446296")
@@ -319,7 +319,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -345,7 +345,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -634,7 +634,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 3.25 0)
 			(layer "F.Fab")
 			(uuid "662f2b74-9610-499d-98c4-1a2888c06685")
@@ -645,7 +645,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -671,7 +671,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1551,7 +1551,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 3.25 0)
 			(layer "F.Fab")
 			(uuid "d02d84bb-5258-47ce-b6ee-9383df2d4f9f")
@@ -1562,7 +1562,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1588,7 +1588,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2271,7 +2271,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 3.25 0)
 			(layer "F.Fab")
 			(uuid "fb994663-0a03-414d-9e6c-2877514851dd")
@@ -2282,7 +2282,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2308,7 +2308,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2794,7 +2794,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 3.25 0)
 			(layer "F.Fab")
 			(uuid "b5e4819d-b821-4792-821e-9d8872fbc2b2")
@@ -2805,7 +2805,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2831,7 +2831,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3317,7 +3317,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 3.25 0)
 			(layer "F.Fab")
 			(uuid "9eb1028e-2bcf-4e07-8833-c7f8cf4f946b")
@@ -3328,7 +3328,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3354,7 +3354,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3643,7 +3643,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 3.25 0)
 			(layer "F.Fab")
 			(uuid "8540d4d8-2745-46bc-8789-147d26bafd69")
@@ -3654,7 +3654,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3680,7 +3680,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4166,7 +4166,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 3.25 0)
 			(layer "F.Fab")
 			(uuid "00e76120-c346-4aa3-88d4-65da7bc7703d")
@@ -4177,7 +4177,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4203,7 +4203,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4689,7 +4689,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 3.25 0)
 			(layer "F.Fab")
 			(uuid "2056d122-fa4f-4a0e-9e48-18dd9d04af6d")
@@ -4700,7 +4700,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4726,7 +4726,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5212,7 +5212,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 3.25 0)
 			(layer "F.Fab")
 			(uuid "2f1b0424-4472-4280-84ed-7421e2969178")
@@ -5223,7 +5223,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5249,7 +5249,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5538,7 +5538,7 @@
 				)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 3.25 0)
 			(layer "F.Fab")
 			(uuid "ca03253c-77f6-477d-a5fc-b234636be105")
@@ -5549,7 +5549,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5575,7 +5575,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7198,7 +7198,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 -3.25 0)
 			(layer "B.Fab")
 			(uuid "17afccb6-73ff-42a3-bae1-b1cb710c130d")
@@ -7210,7 +7210,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -7238,7 +7238,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -7733,7 +7733,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 -3.25 0)
 			(layer "B.Fab")
 			(uuid "87e7e3be-ebc5-4b5f-96cc-19c087df6c5a")
@@ -7745,7 +7745,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -7773,7 +7773,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -8065,7 +8065,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 -3.25 0)
 			(layer "B.Fab")
 			(uuid "f13d5fb9-450b-41cd-bc9c-20afddfd34df")
@@ -8077,7 +8077,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -8105,7 +8105,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -8397,7 +8397,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 -3.25 0)
 			(layer "B.Fab")
 			(uuid "de240521-e834-4312-8f35-a3f83d81f085")
@@ -8409,7 +8409,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -8437,7 +8437,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -8729,7 +8729,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 -3.25 0)
 			(layer "B.Fab")
 			(uuid "76328e04-519a-419d-8ea3-de3ca23d51ca")
@@ -8741,7 +8741,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -8769,7 +8769,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -9061,7 +9061,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 -3.25 0)
 			(layer "B.Fab")
 			(uuid "8cd98273-076a-4889-83e7-ede658f9d4e6")
@@ -9073,7 +9073,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -9101,7 +9101,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -9596,7 +9596,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 -3.25 0)
 			(layer "B.Fab")
 			(uuid "607e88d5-2d91-4902-bf4f-33b4ccf2d45c")
@@ -9608,7 +9608,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -9636,7 +9636,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -10131,7 +10131,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 -3.25 0)
 			(layer "B.Fab")
 			(uuid "c0655fa0-d9fe-4dc3-a5d4-7f9f731f0c53")
@@ -10143,7 +10143,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -10171,7 +10171,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -10463,7 +10463,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "WS2812B-MINI-V3J"
+		(property "Value" "WS2812B-Mini"
 			(at 0 -3.25 0)
 			(layer "B.Fab")
 			(uuid "b92c7fe6-ce40-4e97-a749-37692e51a2e8")
@@ -10475,7 +10475,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22371519.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C114583.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -10503,7 +10503,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C22371519"
+		(property "LCSC" "C114583"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
